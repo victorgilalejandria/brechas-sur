@@ -14,7 +14,9 @@ export const SITE = {
   tagline: 'Registro ciudadano de brechas de seguridad en Argentina y Sudamérica',
   description:
     'Registro abierto y verificable de brechas de seguridad y filtraciones de datos personales en Argentina y Sudamérica. Fichas con fuentes públicas, estadísticas regionales, guías de acción, RSS y API abierta.',
-  url: 'https://brechassur.org',
+  url:
+    (typeof process !== 'undefined' && process.env?.SITE_URL) ||
+    'https://brechas-sur.brechas-sur.workers.dev',
   repoUrl: 'https://github.com/victorgilalejandria/brechas-sur',
 };
 

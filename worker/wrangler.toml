@@ -6,7 +6,6 @@ compatibility_date = "2026-01-01"
 directory = "../dist"
 binding = "ASSETS"
 
-# Descomenta y reemplaza con el ID de tu namespace KV para habilitar POST /api/aviso:
-# [[kv_namespaces]]
-# binding = "AVISOS_KV"
-# id = "REEMPLAZAR_CON_KV_NAMESPACE_ID"
+[[kv_namespaces]]
+binding = "AVISOS_KV"
+id = "00916983741d4198bb44eb73f8581e08"
