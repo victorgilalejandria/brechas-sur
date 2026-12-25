@@ -1,0 +1,43 @@
+{
+  "id": "br-neon-pagamentos-pix-2026",
+  "entity": "Neon Pagamentos (chaves Pix)",
+  "entitySlug": "neon-pagamentos",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2026-08-01",
+  "disclosureDate": "2026-12-22",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "471.843 claves Pix expuestas",
+  "affectedRecordsApprox": 471843,
+  "exposedData": ["identidad", "bancarios", "contacto"],
+  "summary": "El Banco Central do Brasil informó la exposición de datos cadastrales vinculados a 471.843 claves Pix de clientes de Neon Pagamentos por fallas puntuales en los sistemas de la institución.",
+  "details": "Según el comunicado oficial del Banco Central, las consultas irregulares en el directorio DICT se extendieron entre el 1 de agosto y el 27 de noviembre de 2026, exponiendo nombre, CPF, institución, agencia, número y tipo de cuenta, la clave Pix y estadísticas antifraude. No se expusieron contraseñas, saldos ni extractos bancarios, aunque los datos facilitan ataques de ingeniería social.",
+  "officialResponse": "El Banco Central determinó que las personas afectadas sean notificadas exclusivamente a través de la app o el internet banking oficial de Neon. La fintech informó haber detectado el patrón anómalo de consultas y reforzado sus controles de seguridad.",
+  "recommendations": [
+    "Verificá cualquier aviso sobre el incidente únicamente dentro de la aplicación oficial de Neon; ignorá mensajes por WhatsApp, SMS, correo o llamadas telefónicas.",
+    "Consultá periódicamente tus cuentas y claves Pix registradas a tu nombre en el sistema Registrato del Banco Central do Brasil."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "BC comunica vazamento de dados de mais de 400 mil chaves Pix de clientes da Neon Pagamentos",
+      "publisher": "G1 (Globo)",
+      "url": "https://g1.globo.com/economia/noticia/2026/12/22/bc-comunica-vazamento-de-dados-de-mais-de-400-mil-chaves-pix-de-clientes-da-neon-pagamentos.ghtml",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "BC alerta para vazamento de 471 mil chaves Pix da Neon Pagamentos",
+      "publisher": "Agência Brasil (EBC)",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2026-12/bc-alerta-para-vazamento-de-471-mil-chaves-pix-da-neon-pagamentos",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Neon sofre vazamento de dados de 471 mil chaves Pix",
+      "publisher": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/neon-sofre-vazamento-de-dados-de-471-mil-chaves-pix/",
+      "date": "2026-12-22"
+    }
+  ]
+}

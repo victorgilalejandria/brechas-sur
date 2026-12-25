@@ -1,0 +1,42 @@
+{
+  "id": "bo-viva-nuevatel-2026",
+  "entity": "Viva (Nuevatel PCS de Bolivia)",
+  "entitySlug": "viva-nuevatel-bolivia",
+  "entityType": "privado",
+  "country": "BO",
+  "sector": "telecomunicaciones",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-24",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Base de clientes y exclientes bajo fiscalización oficial de la ATT",
+  "exposedData": ["identidad", "contacto", "documentos"],
+  "summary": "La operadora telefónica Viva (Nuevatel) admitió un incidente de seguridad informática y la ATT abrió una fiscalización oficial en Bolivia tras la presunta filtración masiva de datos personales y técnicos de sus usuarios.",
+  "details": "Tras difundirse en foros clandestinos muestras atribuidas a clientes y exclientes de Viva con nombres completos, cédulas de identidad, fechas de nacimiento, correos electrónicos, números de línea, códigos IMEI, series USIM e historial de planes y facturación, el ente regulador boliviano activó un proceso de fiscalización para verificar el alcance real y el cumplimiento normativo de resguardo de datos.",
+  "officialResponse": "Viva reconoció haber sufrido un incidente de seguridad informática y afirmó que investiga su alcance sin afectación de servicios. El 24 de diciembre de 2026, la ATT anunció una fiscalización formal cuyos resultados publicará al concluir la indagación.",
+  "recommendations": [
+    "Si sos o fuiste cliente de Viva en Bolivia, protegé tu línea contra SIM swapping configurando un PIN de SIM y solicitando restricciones de cambio de chip o portabilidad sin verificación presencial.",
+    "Activá autenticación en dos pasos mediante aplicación (TOTP) en lugar de SMS en tus cuentas bancarias, correo y WhatsApp."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "ATT activa fiscalización tras presunta filtración de datos personales de clientes de empresa telefónica",
+      "publisher": "Agencia Boliviana de Información (ABI)",
+      "url": "https://abi.bo/att-activa-fiscalizacion-tras-presunta-filtracion-de-datos-personales-de-clientes-de-empresa-telefonica/",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "Viva admite un incidente de seguridad y reserva su alcance",
+      "publisher": "El País Bolivia",
+      "url": "https://elpais.bo/nacional/20261224_bolivialeaks2026-viva-admite-un-incidente-de-seguridad-y-reserva-su-alcance.html",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "ATT fiscaliza a Viva por presunta filtración de datos personales",
+      "publisher": "La Patria Bolivia",
+      "url": "https://lapatria.bo/enfoque-nacional/denuncia/att-fiscaliza-viva-presunta-filtracion-datos-personales/",
+      "date": "2026-12-24"
+    }
+  ]
+}

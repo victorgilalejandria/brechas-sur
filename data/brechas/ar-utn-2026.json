@@ -1,0 +1,37 @@
+{
+  "id": "ar-utn-2026",
+  "entity": "Universidad Tecnológica Nacional (UTN)",
+  "entitySlug": "utn-argentina",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "educacion",
+  "incidentDate": "2026-12-07",
+  "disclosureDate": "2026-12-18",
+  "risk": "alto",
+  "vector": "ransomware",
+  "threatActor": "DeadLock",
+  "affectedCountLabel": "Servidores centrales del Rectorado y sistemas de sus 30 facultades regionales",
+  "exposedData": ["documentos", "laborales", "identidad", "credenciales"],
+  "summary": "La Universidad Tecnológica Nacional (UTN) sufrió un ataque de ransomware atribuido a DeadLock que cifró servidores centrales y copias de seguridad en red, logrando restaurar sistemas críticos mediante respaldos en cintas magnéticas.",
+  "details": "El incidente comenzó el 7 de diciembre de 2026 y afectó servicios centrales del Rectorado utilizados por las 30 facultades regionales, incluyendo plataformas académicas (SYSACAD), administrativas y de recursos humanos (SYSADMIN), archivos de personal y controles de acceso. Debido a que el malware cifró también respaldos conectados a la red, la recuperación se apoyó en copias históricas almacenadas en cintas magnéticas desconectadas (air-gapped).",
+  "officialResponse": "Las autoridades de la UTN confirmaron el ataque, reactivaron progresivamente servicios críticos como liquidaciones y trámites de títulos, e iniciaron una investigación técnica para determinar si existió exfiltración previa al cifrado.",
+  "recommendations": [
+    "Si sos estudiante, docente o nodocente de la UTN, cambiá tu contraseña de SYSACAD, correo institucional y servicios asociados, especialmente si la reutilizabas en otros sitios.",
+    "Desconfiá de correos o mensajes de WhatsApp sobre trámites de títulos, inscripciones o recibos de sueldo que pidan credenciales o pagos urgentes."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "La UTN sufrió un ciberataque de ransomware: restauró sus sistemas centrales con copias de seguridad en cintas magnéticas",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/tecnologia/utn-sufrio-ciberataque-ransomware-restauro-sistemas-centrales-copias-seguridad-cintas-magneticas_0_XCAcfiYYVR.html",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Ciberataque a la UTN: un ransomware cifró sus sistemas y las cintas magnéticas salvaron los datos",
+      "publisher": "Makallé Digital",
+      "url": "https://makalledigital.com.ar/ciberataque-a-la-utn-un-ransomware-cifro-sus-sistemas-y-las-cintas-magneticas-salvaron-los-datos/",
+      "date": "2026-12-19"
+    }
+  ]
+}

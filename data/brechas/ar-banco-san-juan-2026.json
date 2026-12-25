@@ -1,0 +1,38 @@
+{
+  "id": "ar-banco-san-juan-2026",
+  "entity": "Banco San Juan",
+  "entitySlug": "banco-san-juan",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12-04",
+  "disclosureDate": "2026-12-16",
+  "risk": "alto",
+  "vector": "ransomware",
+  "threatActor": "The Gentlemen",
+  "affectedCountLabel": "1,1 millones de registros reivindicados (sin confirmación oficial)",
+  "affectedRecordsApprox": 1116128,
+  "exposedData": ["identidad", "contacto", "bancarios"],
+  "summary": "Reportes de inteligencia de amenazas alertaron sobre la reivindicación de un ciberataque del grupo The Gentlemen contra el Banco San Juan y el presunto ofrecimiento de una base de más de 1,1 millones de registros.",
+  "details": "El 4 de diciembre de 2026 el grupo de extorsión The Gentlemen incluyó al Banco San Juan en su listado público de presuntas víctimas, y el 14 de diciembre circuló un segundo reporte que mencionaba una base atribuida a la entidad con 1.116.128 registros de clientes y empresas. La autenticidad del conjunto ofertado no fue confirmada de manera independiente.",
+  "officialResponse": "Según reportes periodísticos locales basados en fuentes internas, la entidad reforzó preventivamente sus protocolos informáticos y restricciones de transferencia de archivos, sin confirmar una sustracción efectiva de datos.",
+  "recommendations": [
+    "Si sos cliente del Banco San Juan, revisá periódicamente tus movimientos y activá alertas de consumo y transferencias en la app oficial.",
+    "Desconfiá de llamadas o mensajes que invoquen un «bloqueo de seguridad» y pidan claves, tokens o códigos SMS: el banco nunca los solicita."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Dos reportes alertaron sobre un posible ciberataque al Banco San Juan y una filtración de datos de sus clientes",
+      "publisher": "La Mecha",
+      "url": "https://lamecha.ar/dos-reportes-alertaron-sobre-un-posible-ciberataque-al-banco-san-juan-y-una-filtracion-de-datos-de-sus-clientes/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "The Gentlemen reivindica ataque a Banco de San Juan en Argentina",
+      "publisher": "CISO Club",
+      "url": "https://cisoclub.mx/the-gentlemen-reivindica-ataque-a-banco-de-san-juan-en-argentina/",
+      "date": "2026-12-05"
+    }
+  ]
+}

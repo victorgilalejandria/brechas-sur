@@ -1,0 +1,42 @@
+{
+  "id": "uy-midinero-2026",
+  "entity": "MiDinero (Prosegur Cash)",
+  "entitySlug": "midinero-uruguay",
+  "entityType": "privado",
+  "country": "UY",
+  "sector": "finanzas",
+  "incidentDate": "2026-12-20",
+  "disclosureDate": "2026-12-21",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Suspensión preventiva de app, web y transferencias; saldos preservados",
+  "exposedData": ["credenciales", "contacto", "bancarios"],
+  "summary": "La emisora de dinero electrónico MiDinero sufrió un ciberataque que obligó a aislar sus plataformas digitales y suspender temporalmente la app, el sitio web y las transferencias bajo seguimiento del Banco Central del Uruguay.",
+  "details": "El incidente comenzó el 20 de diciembre de 2026 y fue reportado formalmente al Banco Central del Uruguay (BCU) el 21 de diciembre. Como medida de contención, MiDinero desconectó preventivamente sus enlaces con el sistema financiero, dejando inactivas la app móvil, la web y las transferencias, aunque las tarjetas físicas, cajeros y saldos permanecieron resguardados. En paralelo circularon en foros clandestinos presuntas filtraciones atribuidas al episodio cuya correspondencia con el incidente fue puesta en duda por analistas locales.",
+  "officialResponse": "MiDinero confirmó el ciberataque y aseguró que los saldos no resultaron afectados. El BCU dispuso seguimiento estricto del incidente, el BPS garantizó el cobro normal de prestaciones y legisladores citaron a autoridades del MEF y el BCU al Parlamento.",
+  "recommendations": [
+    "Cambiá tu contraseña de MiDinero en cuanto la app y la web estén plenamente restablecidas, y no la reutilices en otros servicios.",
+    "Desconfiá de enlaces por SMS o WhatsApp que ofrezcan «rehabilitar» tu cuenta o cobrar aguinaldos/prestaciones fuera de los canales oficiales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Comunicado del Banco Central del Uruguay sobre incidente en MiDinero",
+      "publisher": "Banco Central del Uruguay (BCU)",
+      "url": "https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=580&title=Comunicado-del-Banco-Central-del-Uruguay",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Qué se sabe de la supuesta filtración a MiDinero",
+      "publisher": "El Observador",
+      "url": "https://www.elobservador.com.uy/ciencia-y-tecnologia/que-se-sabe-la-supuesta-filtracion-midinero-la-que-aparecen-datos-orsi-n6068220",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "Autoridades del Ministerio de Economía y BCU fueron citadas al Parlamento por ciberataque a MiDinero",
+      "publisher": "El País Uruguay",
+      "url": "https://www.elpais.com.uy/informacion/politica/autoridades-del-ministerio-de-economia-y-bcu-fueron-citadas-al-parlamento-por-ciberataque-a-midinero",
+      "date": "2026-12-24"
+    }
+  ]
+}

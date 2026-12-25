@@ -1,0 +1,43 @@
+{
+  "id": "br-caixa-vida-previdencia-2026",
+  "entity": "Caixa Vida e Previdência (Caixa Seguridade)",
+  "entitySlug": "caixa-vida-previdencia",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2026-11-06",
+  "disclosureDate": "2026-11-12",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "7,6 millones de clientes y exclientes",
+  "affectedRecordsApprox": 7600000,
+  "exposedData": ["identidad", "contacto"],
+  "summary": "Caixa Seguridade confirmó un acceso no autorizado en su subsidiaria Caixa Vida e Previdência que expuso datos cadastrales de 7,6 millones de clientes activos y exclientes de seguros y previsión privada.",
+  "details": "El acceso irregular fue detectado el 6 de noviembre de 2026 y permitió la copia indebida de nombres completos y CPF de toda la base de Caixa Vida e Previdência, además de domicilios, teléfonos, correos electrónicos y fechas de nacimiento en parte de los registros. Según la compañía, el incidente no alcanzó cuentas corrientes, cajas de ahorro, contraseñas ni saldos bancarios de Caixa Econômica Federal.",
+  "officialResponse": "Caixa Seguridade comunicó el hecho relevante al mercado (CVM) y a la ANPD el 12 de noviembre, bloqueó la brecha explotada y contrató peritaje forense externo para investigar el incidente.",
+  "recommendations": [
+    "Extremá la precaución frente a llamadas, correos o mensajes de WhatsApp que mencionen tu CPF o pólizas de previsión/seguros de Caixa para pedir pagos o datos bancarios.",
+    "Revisá regularmente tu historial en Registrato y activá alertas de consulta de CPF."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Caixa Seguridade informa ataque cibernético e vazamento de dados",
+      "publisher": "Agência Brasil (EBC)",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/caixa-seguridade-informa-ataque-cibernetico-e-vazamento-de-dados",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Alerta: vazamento na Caixa expõe dados de 7,6 milhões de clientes",
+      "publisher": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/alerta-vazamento-na-caixa-expoe-dados-de-76-milhoes-de-clientes/",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "Caixa informa ataque cibernético com exposição de dados de clientes",
+      "publisher": "G1 (Globo)",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/11/12/caixa-ataque-dados-pix.ghtml",
+      "date": "2026-11-12"
+    }
+  ]
+}

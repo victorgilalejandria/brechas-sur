@@ -1,0 +1,42 @@
+{
+  "id": "br-gol-linhas-aereas-2026",
+  "entity": "GOL Linhas Aéreas",
+  "entitySlug": "gol-linhas-aereas",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "turismo",
+  "incidentDate": "2026-12-10",
+  "disclosureDate": "2026-12-15",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Pasajeros con reservas activas para vuelos futuros",
+  "exposedData": ["identidad", "contacto", "documentos"],
+  "summary": "GOL Linhas Aéreas confirmó un ataque cibernético con acceso no autorizado a datos personales y códigos de reserva de pasajeros con vuelos futuros, ya explotado en estafas dirigidas por WhatsApp.",
+  "details": "El acceso indebido fue detectado el 10 de diciembre de 2026 y comprometió nombre completo, CPF (o pasaporte en algunos casos), fecha de nacimiento, teléfono, correo electrónico e información de vuelos (código localizador, fecha, origen y destino). Aunque no se expusieron contraseñas ni tarjetas de pago, estafadores utilizaron los localizadores reales para enviar mensajes por WhatsApp exigiendo el pago por Pix de una falsa «tasa de embarque adicional».",
+  "officialResponse": "GOL notificó a la ANPD y a los pasajeros alcanzados el 15 de diciembre, aclaró que no hubo compromiso de datos de pago ni alteración de reservas, y recordó que nunca cobra tasas por WhatsApp o SMS.",
+  "recommendations": [
+    "No pagues tasas de embarque ni regularizaciones solicitadas por WhatsApp, SMS o enlaces externos, incluso si el mensaje incluye tu código localizador y fecha exacta de vuelo.",
+    "Verificá siempre el estado de tus pasajes ingresando directamente en la app oficial o el sitio voegol.com.br."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "GOL confirma ataque hacker e vazamento de dados de clientes",
+      "publisher": "Poder360",
+      "url": "https://www.poder360.com.br/poder-infra/gol-confirma-ataque-hacker-e-vazamento-de-dados-de-clientes/",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "GOL sofre ataque cibernético; hacker acessou CPF de clientes",
+      "publisher": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/gol-sofre-ataque-cibernetico-hacker-acessou-cpf-de-clientes/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Golpistas usam dados de passageiros da GOL para cobrar falsas taxas após vazamento de dados",
+      "publisher": "Estadão",
+      "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/golpistas-usam-dados-de-passageiros-da-gol-para-cobrar-falsas-taxas-apos-vazamento-de-dados/",
+      "date": "2026-12-22"
+    }
+  ]
+}

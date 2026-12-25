@@ -1,0 +1,37 @@
+{
+  "id": "br-mppr-pix-2026",
+  "entity": "Ministério Público do Paraná (MPPR — claves Pix)",
+  "entitySlug": "mppr-parana",
+  "entityType": "publico",
+  "country": "BR",
+  "sector": "estado",
+  "incidentDate": "2026-08-03",
+  "disclosureDate": "2026-12-16",
+  "risk": "medio",
+  "vector": "credenciales",
+  "affectedCountLabel": "530 personas físicas afectadas",
+  "affectedRecordsApprox": 530,
+  "exposedData": ["identidad", "bancarios", "contacto"],
+  "summary": "El Banco Central do Brasil informó el acceso indebido a datos cadastrales de claves Pix de 530 personas a través de credenciales institucionales comprometidas en un sistema del Ministério Público do Estado do Paraná.",
+  "details": "Entre el 3 y el 28 de agosto de 2026 se realizaron consultas anómalas usando credenciales legítimas de cuentas institucionales del MPPR, exponiendo nombre, CPF/CNPJ, claves Pix (teléfono o correo) y metadatos bancarios (entidad, agencia, número y tipo de cuenta). No se vieron comprometidos saldos, contraseñas ni movimientos financieros.",
+  "officialResponse": "El MPPR bloqueó las cuentas involucradas el 28 de agosto, restringió el acceso por VPN, rotó claves criptográficas, abrió una investigación penal y notificó a la ANPD, al CNMP y al Banco Central, que publicó el aviso el 16 de diciembre.",
+  "recommendations": [
+    "Consultá si tus datos estuvieron involucrados exclusivamente en el portal oficial del MPPR.",
+    "Ignorá cualquier contacto por teléfono, SMS, correo o WhatsApp que invoque este incidente: ni el Banco Central ni el MPPR contactan activamente a las personas afectadas."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "BC relata acesso indevido a dados de chaves Pix no sistema do MPPR",
+      "publisher": "UOL Economia",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/12/16/bc-relata-acesso-indevido-a-dados-de-chaves-pix-no-sistema-do-mppr.ghtm",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Acesso indevido a sistema do MPPR expõe dados de 530 pessoas vinculados ao Pix",
+      "publisher": "Security Leaders",
+      "url": "https://securityleaders.com.br/acesso-indevido-a-sistema-do-mppr-expoe-dados-de-530-pessoas-vinculados-ao-pix/",
+      "date": "2026-12-16"
+    }
+  ]
+}

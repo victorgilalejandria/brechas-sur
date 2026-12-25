@@ -12,6 +12,7 @@ Registro ciudadano abierto de brechas de seguridad y filtraciones de datos perso
 - **Guías de acción ciudadana (`/guias/`):** pasos prácticos por tipo de dato comprometido (DNI/CPF/RUT, biométricos, salud, banca/Pix/CBU, credenciales, fiscales).
 - **Mis entidades (`/mis-entidades/`):** lista de seguimiento 100% local en `localStorage`, sin cuentas ni rastreadores.
 - **Datos abiertos y sindicación:** `/datos/brechas.json`, `/datos/brechas.csv`, `/rss.xml` y `/sitemap.xml`.
+- **Radar de monitoreo regional (`npm run monitor`):** recolector sin dependencias que consulta prensa y medios de ciberseguridad de toda Sudamérica, agrupa notas sobre un mismo evento, cruza contra `data/brechas/*.json` y actualiza un Issue automático diario en GitHub Actions.
 - **Avisos cifrados en el navegador (`/avisar/`):** cifrado híbrido **AES-256-GCM + RSA-OAEP (4096 bits)** usando Web Crypto API.
 - **Worker opcional (`worker/`):** servidor **MCP** (`/mcp` con `search_breaches`, `get_breach`, `get_regional_stats`) y receptor cifrado (`/api/aviso`) sobre Cloudflare Workers + KV.
 
@@ -25,7 +26,19 @@ npm run verify   # valida todas las fichas de data/brechas/*.json
 npm run check    # verificación de tipos con astro check
 npm run dev      # servidor de desarrollo en http://localhost:4321
 npm run build    # valida datos y compila el sitio estático en dist/
+npm run monitor  # consulta noticias y avisos recientes de brechas en Sudamérica
 ```
+
+## Monitor de brechas (Sudamérica)
+
+Para detectar nuevos incidentes o actualizaciones de fichas ya publicadas:
+
+```bash
+npm run monitor                               # últimos 14 días, toda Sudamérica
+npm run monitor -- --days 7 --country AR,BR   # últimos 7 días, solo AR y BR
+```
+
+El script guarda un resumen en `monitor/latest.md` y datos estructurados en `monitor/latest.json` (ignorados por Git). Además, el workflow [`.github/workflows/monitor-breaches.yml`](.github/workflows/monitor-breaches.yml) corre todos los días a las `12:00 UTC` (o manualmente desde *Actions*) y mantiene actualizado un único Issue etiquetado `monitor` (**«Radar de brechas — Sudamérica»**) para revisar novedades sin ensuciar el historial del repositorio.
 
 ## Despliegue
 
