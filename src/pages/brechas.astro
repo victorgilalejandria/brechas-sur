@@ -8,6 +8,7 @@ import {
   ENTITY_TYPE_LABELS,
   RISK_META,
   SECTOR_LABELS,
+  SITE,
 } from '../lib/catalog';
 import { getAllBreaches, getRegionalStats } from '../lib/breaches';
 
@@ -120,7 +121,9 @@ const years = stats.byYear.map((y) => y.year).reverse();
     <h3>Sin resultados para esos filtros</h3>
     <p style="margin-top:8px">
       Probá ampliar la búsqueda o limpiar los filtros. Si conocés un incidente público que falta en
-      el registro, podés proponerlo por GitHub o mediante el buzón privado.
+      el registro, podés proponerlo por{' '}
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a> o mediante el
+      buzón privado.
     </p>
     <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button type="button" id="empty-reset" class="btn btn-primary">Ver todas las brechas</button>

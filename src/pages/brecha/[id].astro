@@ -9,6 +9,7 @@ import {
   ENTITY_TYPE_LABELS,
   RISK_META,
   SECTOR_LABELS,
+  SITE,
   STATUS_LABELS,
   VECTOR_LABELS,
   formatDateES,
@@ -193,8 +194,16 @@ const related = getRelatedBreaches(breach, 3);
       ))}
     </ul>
     <p style="margin-top:14px;font-size:13px;color:var(--muted)">
-      ID de ficha: <code>{breach.id}</code> · ¿Hay un error, actualización oficial o derecho a
-      réplica? <a href="/criterios/#correcciones">Consultá cómo solicitar una corrección</a>.
+      ID de ficha: <code>{breach.id}</code> ·{' '}
+      <a
+        href={`${SITE.repoUrl}/blob/main/data/brechas/${breach.id}.json`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ver JSON en GitHub
+      </a>{' '}
+      · ¿Hay un error, actualización oficial o derecho a réplica?{' '}
+      <a href="/criterios/#correcciones">Consultá cómo solicitar una corrección</a>.
     </p>
   </section>
 

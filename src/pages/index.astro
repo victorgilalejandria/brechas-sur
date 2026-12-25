@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BreachRow from '../components/BreachRow.astro';
 import SouthAmericaMap from '../components/SouthAmericaMap.astro';
-import { DATA_GUIDES, RISK_META } from '../lib/catalog';
+import { DATA_GUIDES, RISK_META, SITE } from '../lib/catalog';
 import { getAllBreaches, getRegionalStats } from '../lib/breaches';
 
 const breaches = getAllBreaches();
@@ -141,10 +141,13 @@ const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
   <section class="section">
     <div class="callout">
       <strong>Proyecto comunitario y código abierto:</strong> cada ficha vive como un archivo JSON
-      auditado en Git. Podés proponer incidentes públicos mediante <em>Pull Request</em>, consultar
-      el dataset en <a href="/datos/brechas.json">JSON</a> / <a href="/datos/brechas.csv">CSV</a>,
-      conectar asistentes por <a href="/conectar/">MCP</a> o enviar un{' '}
-      <a href="/avisar/">aviso cifrado de extremo a extremo</a>.
+      auditado en{' '}
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>. Podés proponer
+      incidentes públicos mediante{' '}
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer"><em>Pull Request</em></a>,
+      consultar el dataset en <a href="/datos/brechas.json">JSON</a> /{' '}
+      <a href="/datos/brechas.csv">CSV</a>, conectar asistentes por <a href="/conectar/">MCP</a> o
+      enviar un <a href="/avisar/">aviso cifrado de extremo a extremo</a>.
     </div>
   </section>
 </Layout>

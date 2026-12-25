@@ -61,4 +61,11 @@ assert((rss.match(/<item>/g) || []).length === jsonData.breaches.length, 'rss.xm
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf-8');
 assert(sitemap.includes('<urlset') && sitemap.includes('/brecha/ar-sudamericadata-2025/'), 'sitemap.xml incompleto');
 
+// 7. Validate GitHub repository link is rendered in global layout
+const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+assert(
+  homeHtml.includes('https://github.com/victorgilalejandria/brechas-sur'),
+  'index.html debe incluir enlaces al repositorio en GitHub',
+);
+
 console.log(`OK: ${requiredRoutes.length} rutas base + ${jsonData.breaches.length} fichas individuales + JSON/CSV/RSS/Sitemap verificados en dist/.`);

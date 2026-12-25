@@ -56,8 +56,11 @@ import { RISK_META, SITE } from '../lib/catalog';
     <p>
       Cualquier persona, investigador o representante de una entidad listada puede solicitar
       actualizaciones (por ejemplo, publicación del informe forense final, aclaración de alcance o
-      corrección de fechas) abriendo un <em>Pull Request</em> o incidencia en el repositorio abierto
-      de <strong>{SITE.name}</strong>, o mediante el <a href="/avisar/">buzón privado</a>. Todas
+      corrección de fechas) abriendo un <em>Pull Request</em> o incidencia en el{' '}
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
+        repositorio abierto de <strong>{SITE.name}</strong> en GitHub
+      </a>
+      , o mediante el <a href="/avisar/">buzón privado</a>. Todas
       las modificaciones quedan auditadas en el historial público de Git.
     </p>
   </div>

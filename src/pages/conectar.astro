@@ -45,8 +45,14 @@ import { SITE } from '../lib/catalog';
     <h2>3. Contribuir mediante Git</h2>
     <p>
       Cada incidente es un archivo JSON independiente dentro de <code>data/brechas/</code> validado
-      automáticamente por <code>npm run verify</code> en cada <em>Pull Request</em>. El validador
+      automáticamente por <code>npm run verify</code> en cada <em>Pull Request</em> en{' '}
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>. El validador
       exige fuentes públicas por HTTPS y bloquea enlaces a repositorios de datos robados.
+    </p>
+    <p style="margin-top:14px">
+      <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" class="btn">
+        Ver repositorio en GitHub &#8599;
+      </a>
     </p>
   </section>
 </Layout>

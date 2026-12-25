@@ -222,6 +222,23 @@ button {
   color: var(--muted);
 }
 
+.nav-link-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.nav-ext {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .nav-link.active .nav-pill {
   background: var(--paper);
   color: var(--accent);
