@@ -1,0 +1,50 @@
+{
+  "id": "ve-saime-2026",
+  "entity": "SAIME (Identificación, Migración y Extranjería)",
+  "entitySlug": "saime-venezuela",
+  "entityType": "publico",
+  "country": "VE",
+  "sector": "estado",
+  "incidentDate": "2026-11-29",
+  "disclosureDate": "2026-11-29",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "BlackHex Brotherhood",
+  "affectedCountLabel": "Datos biométricos y casi 2 millones de pasaportes reivindicados (muestra analizada por VE Sin Filtro)",
+  "affectedRecordsApprox": 2000000,
+  "exposedData": ["biometricos", "identidad", "documentos"],
+  "summary": "VE Sin Filtro alertó sobre un presunto ataque de ransomware contra el SAIME con amenaza de publicación de datos biométricos de ciudadanos venezolanos, respaldado por muestras con juegos completos de 10 huellas dactilares, registros migratorios e información verosímil de servidores.",
+  "details": "El 29 de noviembre de 2026 el actor de amenaza BlackHex Brotherhood reivindicó el acceso y cifrado de sistemas del Servicio Administrativo de Identificación, Migración y Extranjería (SAIME), dando un plazo de 15 días de extorsión. Según el análisis de VE Sin Filtro (actualizado el 30 de noviembre), las pruebas divulgadas incluyen juegos completos de 10 huellas dactilares por persona, detalles verosímiles de infraestructura, además de reclamos sobre casi 2 millones de pasaportes y registros de entradas y salidas del país; también habrían resultado alcanzados sistemas de la empresa Ex-Clé.",
+  "officialResponse": "Las autoridades del SAIME y del Estado venezolano mantuvieron silencio oficial sin emitir un comunicado técnico ni auditoría independiente que confirme o descarte el compromiso de los datos biométricos.",
+  "recommendations": [
+    "Si sos ciudadano venezolano (dentro o fuera del país), extremá controles de seguridad en bancos y plataformas que usen verificación biométrica o datos de cédula y pasaporte, activando segundo factor por app (TOTP) o clave física.",
+    "Desconfiá de correos, llamadas o trámites de pasaporte/identidad que citen datos exactos de viajes, documentos o familiares para solicitar pagos o códigos de verificación."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Domingo negro de ciberseguridad en Venezuela",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-29-domingo-negro-ciberseguridad/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "VE Sin Filtro alerta sobre presunto ciberataque al SAIME y otros entes del Estado",
+      "publisher": "Efecto Cocuyo",
+      "url": "https://efectococuyo.com/la-humanidad/ve-sin-filtro-alerta-sobre-presunto-ciberataque-al-saime-y-otros-entes-del-estado/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Cédulas, pasaportes y huellas en riesgo: VE Sin Filtro alerta sobre gravedad del ciberataque al SAIME",
+      "publisher": "El Nacional",
+      "url": "https://www.elnacional.com/2026/11/cedulas-pasaportes-y-huellas-en-riesgo-ve-sin-filtro-alerta-sobre-gravedad-del-ciberataque-al-saime/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Presunto hackeo al SAIME deja a venezolanos expuestos a suplantación de identidad y estafas",
+      "publisher": "Crónica Uno",
+      "url": "https://cronica.uno/presunto-hackeo-al-saime-deja-a-venezolanos-expuestos-a-suplantacion-de-identidad-y-estafas/",
+      "date": "2026-12-01"
+    }
+  ]
+}

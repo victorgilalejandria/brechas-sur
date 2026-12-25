@@ -1,0 +1,42 @@
+{
+  "id": "ve-csice-firmas-2026",
+  "entity": "Centro de Seguridad Informática y Certificación Electrónica (CSICE — FIIIDT)",
+  "entitySlug": "csice-fiiidt-venezuela",
+  "entityType": "publico",
+  "country": "VE",
+  "sector": "estado",
+  "incidentDate": "2026-11-29",
+  "disclosureDate": "2026-11-29",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Presunta extracción de llaves de firma electrónica oficial (alcance no confirmado)",
+  "exposedData": ["credenciales", "documentos"],
+  "summary": "Un actor de amenaza afirmó haber extraído del Centro de Seguridad Informática y Certificación Electrónica (CSICE, adscrito al MinCyT) llaves criptográficas empleadas para firmar electrónicamente apostillas, legalizaciones, certificados oficiales y código.",
+  "details": "El aviso fue documentado por VE Sin Filtro el 29 de noviembre de 2026 junto con otros incidentes contra organismos del Estado venezolano. La propia organización señaló que no pudo confirmar de forma independiente la extracción de las llaves ni determinar qué certificados o firmas electrónicas podrían estar comprometidos; se incluye en el registro con criterio preventivo ante la ausencia de transparencia institucional y por el impacto crítico que tendría un compromiso de infraestructura de certificación oficial.",
+  "officialResponse": "Ni el CSICE (Fundación Instituto de Ingeniería), ni SUSCERTE, ni el MinCyT publicaron informes de revocación o desmentidos técnicos verificables.",
+  "recommendations": [
+    "Si verificás apostillas, legalizaciones, certificados digitales o software firmado por entes públicos venezolanos, comprobá su validez por canales adicionales y revisá posibles listas de revocación de certificados (CRL).",
+    "Ante cualquier duda sobre documentos electrónicos emitidos en ese período, solicitá verificación directa ante la institución receptora."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Domingo negro de ciberseguridad en Venezuela",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-29-domingo-negro-ciberseguridad/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "SAIME, MinCyT y alcaldías: seis claves para entender los hackeos reportados por VE Sin Filtro",
+      "publisher": "El Pitazo",
+      "url": "https://elpitazo.net/tecnologia/saime-mincyt-y-alcaldias-seis-claves-para-entender-los-hackeos-reportados-por-ve-sin-filtro/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "ONG alerta sobre presunto ataque informático a sistemas del SAIME y entes públicos",
+      "publisher": "Primicia",
+      "url": "https://primicia.com.ve/nacion/ong-alerta-sobre-presunto-ataque-informatico-a-sistemas-del-saime/",
+      "date": "2026-11-29"
+    }
+  ]
+}

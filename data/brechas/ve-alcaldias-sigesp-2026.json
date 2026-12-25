@@ -1,0 +1,43 @@
+{
+  "id": "ve-alcaldias-sigesp-2026",
+  "entity": "Alcaldías de Caracas y Gran Sabana / Fundación del Niño (SIGESP)",
+  "entitySlug": "alcaldias-sigesp-venezuela",
+  "entityType": "publico",
+  "country": "VE",
+  "sector": "estado",
+  "incidentDate": "2026-11-29",
+  "disclosureDate": "2026-11-29",
+  "risk": "alto",
+  "vector": "defacement",
+  "supplyChainProvider": "SIGESP / SIGAT",
+  "affectedCountLabel": "3 portales administrativos desfigurados; acceso a bases de datos reivindicado",
+  "exposedData": ["documentos", "fiscales", "laborales"],
+  "summary": "Atacantes desfiguraron tres instancias públicas del software administrativo y contable SIGESP utilizadas por alcaldías y fundaciones estatales en Venezuela, reivindicando además acceso a las bases de datos de la Alcaldía de Caracas, la Alcaldía de Gran Sabana y la Fundación del Niño.",
+  "details": "El 29 de noviembre de 2026, VE Sin Filtro verificó la desfiguración (defacement) de los portales administrativos sigesp.sigat.net, gran-sabana.sigatplus.net y alcaldiaccs.sigatplus.net, basados en el sistema de gestión pública SIGESP. El mismo actor de amenaza que reivindicó el ataque al SAIME aseguró haber obtenido acceso a bases de datos administrativas y contables de la Alcaldía del municipio Libertador (Caracas), la Alcaldía del municipio Gran Sabana y la Fundación del Niño, extremo que no cuenta con auditoría pública independiente.",
+  "officialResponse": "Las alcaldías afectadas y la Fundación del Niño no publicaron informes técnicos sobre el alcance de la intrusión ni confirmaron si existió extracción de datos.",
+  "recommendations": [
+    "Si sos funcionario, proveedor o contratista de las alcaldías de Caracas (Libertador), Gran Sabana o la Fundación del Niño, verificá cualquier solicitud de cambio de cuenta bancaria o cobro por canales presenciales.",
+    "Rotá las contraseñas utilizadas en portales administrativos municipales y evitá reutilizarlas en correo o banca personal."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Domingo negro de ciberseguridad en Venezuela",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-29-domingo-negro-ciberseguridad/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "VE Sin Filtro alerta sobre ola de ataques informáticos a sistemas del SAIME y alcaldías",
+      "publisher": "Correo del Caroní",
+      "url": "https://correodelcaroni.com/sociedad/ve-sin-filtro-alerta-sobre-ola-de-ataques-informaticos-a-sistemas-del-saime-y-alcaldias/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "SAIME, MinCyT y alcaldías: seis claves para entender los hackeos reportados por VE Sin Filtro",
+      "publisher": "El Pitazo",
+      "url": "https://elpitazo.net/tecnologia/saime-mincyt-y-alcaldias-seis-claves-para-entender-los-hackeos-reportados-por-ve-sin-filtro/",
+      "date": "2026-11-30"
+    }
+  ]
+}

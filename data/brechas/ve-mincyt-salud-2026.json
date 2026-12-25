@@ -1,0 +1,43 @@
+{
+  "id": "ve-mincyt-salud-2026",
+  "entity": "Ministerio de Ciencia y Tecnología (MinCyT — plan de salud)",
+  "entitySlug": "mincyt-venezuela",
+  "entityType": "publico",
+  "country": "VE",
+  "sector": "estado",
+  "incidentDate": "2026-11-29",
+  "disclosureDate": "2026-11-29",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Aproximadamente 15.000 trabajadores y familiares",
+  "affectedRecordsApprox": 15000,
+  "exposedData": ["salud", "identidad", "laborales", "contacto"],
+  "summary": "Se publicó una base de datos con información personal de unas 15.000 personas extraída de sistemas del Ministerio de Ciencia y Tecnología (MinCyT) de Venezuela, preliminarmente evaluada como genuina por VE Sin Filtro y vinculada al plan de salud de empleados y familiares.",
+  "details": "Documentado el 29 de noviembre de 2026 dentro de la ola de ataques contra entes públicos venezolanos, un actor de amenaza difundió registros personales de aproximadamente 15.000 personas correspondientes a trabajadores del MinCyT y sus grupos familiares beneficiarios del plan de salud institucional. De acuerdo con la revisión preliminar de VE Sin Filtro, los datos publicados parecen genuinos.",
+  "officialResponse": "El MinCyT no emitió un comunicado público ni notificó formalmente a los trabajadores y familiares potencialmente afectados.",
+  "recommendations": [
+    "Si trabajás o trabajaste en el MinCyT o figurabas como familiar en su plan de salud, alertá a tu entorno frente a estafas médicas, pedidos falsos de copagos o suplantación institucional.",
+    "Cambiá contraseñas de correo y servicios vinculados y activá verificación en dos pasos en tus cuentas personales."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Domingo negro de ciberseguridad en Venezuela",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-29-domingo-negro-ciberseguridad/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "SAIME, MinCyT y alcaldías: seis claves para entender los hackeos reportados por VE Sin Filtro",
+      "publisher": "El Pitazo",
+      "url": "https://elpitazo.net/tecnologia/saime-mincyt-y-alcaldias-seis-claves-para-entender-los-hackeos-reportados-por-ve-sin-filtro/",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "Alertan sobre presunto hackeo al SAIME y filtración de datos en entes públicos",
+      "publisher": "Runrun.es",
+      "url": "https://runrun.es/noticias/626659/alertan-sobre-presunto-hackeo-al-saime-y-filtracion-de-datos-en-entes-publicos/",
+      "date": "2026-11-29"
+    }
+  ]
+}
