@@ -36,12 +36,12 @@ const MCP_TOOLS = [
   {
     name: 'search_breaches',
     description:
-      'Busca brechas de seguridad en Argentina y Sudamérica por texto, país (AR, BR, CL, CO, PE, UY, PY, EC, BO, REG), riesgo (critico, alto, medio, bajo), sector o tipo de dato expuesto.',
+      'Busca brechas de seguridad en Argentina y Sudamérica por texto, país (AR, BR, CL, CO, PE, UY, PY, EC, BO, VE, REG), riesgo (critico, alto, medio, bajo), sector o tipo de dato expuesto.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Texto libre (entidad, proveedor, actor o resumen)' },
-        country: { type: 'string', description: 'Código ISO de país (AR, BR, CL, CO, PE, UY, PY, EC, BO, REG)' },
+        country: { type: 'string', description: 'Código ISO de país (AR, BR, CL, CO, PE, UY, PY, EC, BO, VE, REG)' },
         risk: { type: 'string', enum: ['critico', 'alto', 'medio', 'bajo'] },
         dataType: { type: 'string', description: 'Tipo de dato expuesto (identidad, salud, bancarios, credenciales, etc.)' },
         limit: { type: 'number', description: 'Máximo de resultados (por defecto 10, máx 25)' },

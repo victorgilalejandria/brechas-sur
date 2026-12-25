@@ -1,0 +1,48 @@
+{
+  "id": "ve-intt-2026",
+  "entity": "Instituto Nacional de Transporte Terrestre (INTT)",
+  "entitySlug": "intt-venezuela",
+  "entityType": "publico",
+  "country": "VE",
+  "sector": "estado",
+  "incidentDate": "2026-12-22",
+  "disclosureDate": "2026-12-23",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma tecnológica estatal afectada; alcance sobre bases de datos sin verificación independiente",
+  "exposedData": ["identidad", "contacto", "documentos"],
+  "summary": "El Instituto Nacional de Transporte Terrestre (INTT) de Venezuela confirmó un ciberataque contra su plataforma tecnológica el 22 de diciembre de 2026. Aunque el organismo descartó filtración de datos, no existe auditoría independiente y el episodio ocurre semanas después de alertas de filtraciones sobre el propio INTT documentadas por VE Sin Filtro.",
+  "details": "La noche del 22 de diciembre de 2026 un ataque informático interrumpió la operatividad de los servicios y trámites en línea del INTT, entidad que administra registros de conductores, licencias y parque automotor en Venezuela. Si bien el comunicado oficial negó accesos a la base de datos principal, en ausencia de verificación técnica independiente —y tras antecedentes recientes de presuntas exposiciones masivas vinculadas al INTT y otros organismos estatales reportadas por VE Sin Filtro y medios independientes en noviembre de 2026— se registra el incidente con criterio preventivo para la ciudadanía.",
+  "officialResponse": "El 23 de diciembre de 2026 el INTT, respaldado por el Ministerio de Relaciones Interiores, Justicia y Paz, confirmó el ciberataque y afirmó que los protocolos de seguridad descartaron vulneraciones a su base de datos, sin publicar informe técnico ni auditoría independiente.",
+  "recommendations": [
+    "Si realizaste trámites o tenés cuenta en el portal del INTT, cambiá tu contraseña en el sistema y en cualquier otro servicio donde la hayas reutilizado.",
+    "Desconfiá de correos, mensajes de WhatsApp o gestores que mencionen tu cédula, placa vehicular o trámites del INTT para pedir pagos o datos personales."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "INTT reporta ciberataque a su plataforma tecnológica y asegura que la base de datos no fue vulnerada",
+      "publisher": "El Nacional",
+      "url": "https://www.elnacional.com/2026/12/intt-reporta-ciberataque-a-su-plataforma-tecnologica-y-asegura-que-la-base-de-datos-no-fue-vulnerada/",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "INTT confirma un ciberataque a su plataforma y asegura que no hubo acceso a la base de datos",
+      "publisher": "El Pitazo",
+      "url": "https://elpitazo.net/regiones/intt-confirma-un-ciberataque-a-su-plataforma-asegura-que-no-hubo-acceso-a-la-base-de-datos/",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Domingo negro de ciberseguridad en Venezuela",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-29-domingo-negro-ciberseguridad/",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Reportan presunta filtración de datos del INTT",
+      "publisher": "El Diario",
+      "url": "https://eldiario.com/2026/11/25/filtracion-datos-intt/",
+      "date": "2026-11-25"
+    }
+  ]
+}

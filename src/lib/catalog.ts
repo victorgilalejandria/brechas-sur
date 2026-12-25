@@ -165,6 +165,7 @@ export const COUNTRY_ORDER: CountryCode[] = [
   'PY',
   'EC',
   'BO',
+  'VE',
   'REG',
 ];
 
