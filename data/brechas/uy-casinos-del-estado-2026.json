@@ -1,0 +1,36 @@
+{
+  "id": "uy-casinos-del-estado-2026",
+  "entity": "Dirección General de Casinos del Estado (Uruguay)",
+  "entitySlug": "casinos-del-estado-uruguay",
+  "entityType": "publico",
+  "country": "UY",
+  "sector": "estado",
+  "incidentDate": "2026-11-21",
+  "disclosureDate": "2026-11-26",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Cierre preventivo de salas de Florida y Carmelo y aislamiento de red administrativa nacional",
+  "exposedData": ["documentos", "credenciales"],
+  "summary": "Un ciberataque desde el exterior contra sistemas de la Dirección General de Casinos del Estado (MEF) en Uruguay obligó a cerrar preventivamente las salas de Florida y Carmelo y aislar la red de todas las dependencias.",
+  "details": "Detectado el 21 de noviembre de 2026, el ataque impactó principalmente los servicios administrativos de la DGC y disparó alertas técnicas en las salas de Florida y Carmelo, que permanecieron cerradas varios días mientras se realizaban tareas de revisión forense y contención. El resto de las salas del país continuó operando de forma aislada.",
+  "officialResponse": "La Dirección General de Casinos y el Ministerio de Economía y Finanzas confirmaron el ciberataque, aseguraron que la recaudación y la operativa general de juego no se vieron afectadas y coordinaron el restablecimiento con organismos especializados en ciberseguridad.",
+  "recommendations": [
+    "Para funcionarios y proveedores de la Dirección General de Casinos: rotar credenciales administrativas y verificar por canales alternativos cualquier cambio de instrucciones de pago.",
+    "Desconfiar de comunicaciones por correo que invoquen la contingencia informática para solicitar credenciales o archivos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Uruguay: un ciberataque desde el exterior obliga a cerrar dos salas de Casinos del Estado",
+      "publisher": "Yogonet",
+      "url": "https://www.yogonet.com/latinoamerica/noticias/2026/11/27/111674-uruguay-un-ciberataque-desde-el-exterior-obliga-a-cerrar-dos-salas-de-casinos-del-estado",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Uruguay cierra preventivamente dos salas de casino tras detectar un ciberataque",
+      "publisher": "SoloAzar",
+      "url": "https://www.soloazar.com/es/categoria/casino/uruguay-cierra-preventivamente-dos-salas-de-casino-tras-detectar-un-ciberataque",
+      "date": "2026-11-26"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "bo-cancilleria-senarecom-2026",
+  "entity": "Cancillería de Bolivia y entidades estatales (Senarecom / AGETIC)",
+  "entitySlug": "cancilleria-bolivia",
+  "entityType": "publico",
+  "country": "BO",
+  "sector": "estado",
+  "incidentDate": "2026-11-15",
+  "disclosureDate": "2026-11-16",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Al menos 4 instituciones estatales alertadas; Cancillería y Senarecom confirmaron incidentes",
+  "exposedData": ["identidad", "documentos", "contacto"],
+  "summary": "El Ministerio de Relaciones Exteriores (Cancillería) y el Senarecom confirmaron incidentes informáticos en Bolivia tras una alerta roja de Hacking Bolivia sobre el presunto robo y venta de bases de datos de cuatro entidades públicas.",
+  "details": "El 15 de noviembre de 2026 el colectivo Hacking Bolivia denunció la oferta en foros clandestinos de presuntas bases de datos y expedientes pertenecientes a la Cancillería (incluyendo registros de pasaportes, visas y extranjeros), el Senarecom (plataforma Sinacom), el Ejército y la Cámara de Senadores. Al día siguiente la Cancillería reconoció oficialmente un incidente de seguridad informática y el Ejecutivo confirmó intentos y ataques coordinados contra plataformas estatales.",
+  "officialResponse": "La Cancillería y el Senarecom reconocieron los incidentes e informaron el trabajo conjunto con la AGETIC para reforzar cortafuegos y ejecutar auditorías forenses que determinen el alcance exacto de una eventual fuga de datos.",
+  "recommendations": [
+    "Si realizaste trámites consulares, de visas o pasaportes en la Cancillería de Bolivia o gestiones en Sinacom/Senarecom, desconfiá de correos o mensajes que citen datos de trámites para pedir pagos o descargas.",
+    "Cambiá las contraseñas utilizadas en portales estatales bolivianos y activá 2FA en tu correo personal."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Cancillería confirma un incidente de seguridad informática y activa protocolos de respuesta",
+      "publisher": "Correo del Sur",
+      "url": "https://correodelsur.com/seguridad/20261116/cancilleria-confirma-un-incidente-de-seguridad-informatica-y-activa-protocolos-de-respuesta.html",
+      "date": "2026-11-16"
+    },
+    {
+      "title": "Gobierno confirma ciberataque a entidades del Estado",
+      "publisher": "Los Tiempos",
+      "url": "https://www.lostiempos.com/actualidad/seguridad/20261117/gobierno-confirma-ciberataque-entidades-del-estado",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Denuncian robo y venta de datos de cuatro páginas estatales de Bolivia en la dark web",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/america/america-latina/2026/11/17/denuncian-robo-y-venta-de-datos-de-cuatro-paginas-estatales-de-bolivia-en-la-dark-web/",
+      "date": "2026-11-17"
+    }
+  ]
+}

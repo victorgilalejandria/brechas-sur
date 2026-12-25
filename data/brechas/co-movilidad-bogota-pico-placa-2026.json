@@ -1,0 +1,36 @@
+{
+  "id": "co-movilidad-bogota-pico-placa-2026",
+  "entity": "Secretaría Distrital de Movilidad de Bogotá (Pico y Placa Solidario)",
+  "entitySlug": "movilidad-bogota",
+  "entityType": "publico",
+  "country": "CO",
+  "sector": "estado",
+  "incidentDate": "2026-11-05",
+  "disclosureDate": "2026-11-05",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma distrital de pagos y permisos vehiculares afectada",
+  "exposedData": ["identidad", "contacto", "bancarios"],
+  "summary": "La Secretaría Distrital de Movilidad de Bogotá confirmó un ciberataque contra la plataforma digital del Pico y Placa Solidario en Colombia, activando protocolos de contención y alertas ante portales fraudulentos paralelos.",
+  "details": "Reportado el 5 de noviembre de 2026, el ataque de seguridad informática impactó la plataforma utilizada por conductores de Bogotá para tramitar y pagar permisos vehiculares. La entidad indicó que contuvo el incidente manteniendo operativo el canal y advirtió paralelamente sobre la proliferación de sitios web falsos que suplantaban el portal para robar dinero y datos de usuarios.",
+  "officialResponse": "La Secretaría Distrital de Movilidad confirmó la activación inmediata de protocolos de seguridad y análisis técnico de alcance, sin precisar inicialmente si existió exfiltración de datos de conductores, y recordó usar únicamente el dominio oficial movilidadbogota.gov.co.",
+  "recommendations": [
+    "Realizá trámites y pagos del Pico y Placa Solidario únicamente ingresando de forma directa a movilidadbogota.gov.co (verificá el dominio .gov.co) y nunca desde anuncios patrocinados o enlaces por SMS/WhatsApp.",
+    "Revisá tus extractos bancarios si realizaste un pago en la plataforma durante inicios de noviembre de 2026."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Plataforma de Pico y Placa Solidario en Bogotá sufrió un ciberataque que pondría en peligro el dinero de los usuarios: esto dijo la Secretaría de Movilidad",
+      "publisher": "Infobae Colombia",
+      "url": "https://www.infobae.com/colombia/2026/11/05/plataforma-de-pico-y-placa-solidario-en-bogota-sufrio-un-ciberataque-que-pondria-en-peligro-el-dinero-de-los-usuarios-esto-dijo-la-secretaria-de-movilidad/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Ciberataque golpea la plataforma de Pico y Placa Solidario en Bogotá: Alcaldía revela detalles de lo ocurrido",
+      "publisher": "Semana",
+      "url": "https://www.semana.com/vehiculos/articulo/ciberataque-golpea-la-plataforma-de-pico-y-placa-solidario-en-bogota-alcaldia-revela-detalles-de-lo-ocurrido/202653/",
+      "date": "2026-11-06"
+    }
+  ]
+}

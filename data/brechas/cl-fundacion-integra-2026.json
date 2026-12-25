@@ -1,0 +1,43 @@
+{
+  "id": "cl-fundacion-integra-2026",
+  "entity": "Fundación Integra",
+  "entitySlug": "fundacion-integra-chile",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "educacion",
+  "incidentDate": "2026-11-27",
+  "disclosureDate": "2026-12-01",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "WallStreet",
+  "affectedCountLabel": "96 GB de documentos y datos personales de personal de más de 1.200 jardines infantiles",
+  "exposedData": ["identidad", "laborales", "documentos", "contacto"],
+  "summary": "La institución pública chilena de educación parvularia Fundación Integra sufrió un ataque de ransomware del grupo WallStreet que mantuvo sus plataformas caídas durante semanas y culminó con la publicación de 96 GB de documentación interna y datos de trabajadores.",
+  "details": "Detectado el 27 de noviembre de 2026, el ataque paralizó el sitio web y sistemas administrativos, generando preocupación sindical por el pago de remuneraciones de diciembre. El 1 de diciembre el grupo WallStreet reivindicó la intrusión y el 8 de diciembre publicó unos 96 GB de archivos organizados por región y jardín infantil, incluyendo nóminas, nombres completos, RUT, copias de cédulas de identidad, títulos profesionales y certificados de antecedentes e inhabilidades del personal.",
+  "officialResponse": "Fundación Integra comunicó la contingencia y el restablecimiento paulatino de sus plataformas operativas, sin emitir una confirmación detallada pública sobre el volumen total de datos personales exfiltrados.",
+  "recommendations": [
+    "Si trabajás o trabajaste en Fundación Integra, extremá precauciones frente a suplantación de identidad y revisá periódicamente tu informe financiero y tu cuenta de ClaveÚnica.",
+    "Desconfiá de correos o mensajes sobre pagos de remuneraciones, contratos o trámites internos que soliciten datos bancarios o credenciales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataque a Fundación Integra Chile: datos expuestos por grupo de ransomware WallStreet",
+      "publisher": "OpenIT",
+      "url": "https://www.openit.cl/ciberataque-fundacion-integra-chile-datos-expuestos-por-grupo-ransomware/",
+      "date": "2026-12-13"
+    },
+    {
+      "title": "Ciberataque a Fundación Integra genera alerta por impacto en sistemas y pago de sueldos",
+      "publisher": "Nivel4",
+      "url": "https://blog.nivel4.com/ciberataque/fundacion-integra-ciberataque-pago-sueldos",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "Análisis del ciberataque a Fundación Integra en Chile",
+      "publisher": "Magno Security",
+      "url": "https://magnosecurity.com/ciberataque-fundacion-integra/",
+      "date": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cl-parque-solar-huatacondo-2026",
+  "entity": "Parque Fotovoltaico Huatacondo (Tarapacá)",
+  "entitySlug": "parque-solar-huatacondo",
+  "entityType": "privado",
+  "country": "CL",
+  "sector": "energia",
+  "incidentDate": "2026-08-27",
+  "disclosureDate": "2026-11-17",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Central solar de 103 MW y sistema BESS desconectados del Sistema Eléctrico Nacional durante casi 3 meses",
+  "exposedData": ["credenciales", "documentos"],
+  "summary": "Un ciberataque contra infraestructura crítica energética en Chile obligó a desconectar el parque fotovoltaico Huatacondo (103 MW) del Sistema Eléctrico Nacional, manteniéndolo fuera de servicio por casi tres meses y motivando oficios parlamentarios.",
+  "details": "El 27 de agosto de 2026 el Coordinador Eléctrico Nacional (CEN) detectó una intrusión en la central solar ubicada en Tarapacá y activó protocolos de desconexión forzosa. El episodio cobró fuerte repercusión pública en noviembre de 2026 al conocerse que, tras casi tres meses, tanto la planta como su sistema de almacenamiento por baterías (BESS) seguían fuera de línea por la complejidad de la investigación y remediación.",
+  "officialResponse": "El Coordinador Eléctrico Nacional mantuvo la desconexión por seguridad operativa mientras la Comisión de Minería y Energía de la Cámara de Diputados de Chile ofició al organismo para exigir informes detallados sobre la brecha.",
+  "recommendations": [
+    "Para operadores de infraestructura crítica y proveedores energéticos: segmentar estrictamente redes OT/SCADA respecto de redes corporativas y reportar alertas tempranas ante la ANCI en el plazo de 3 horas exigido por la Ley 21.663.",
+    "Auditar accesos remotos de mantenimiento y credenciales de contratistas en sistemas de control industrial."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataque mantiene desconectado hace casi tres meses al parque solar Huatacondo en Tarapacá",
+      "publisher": "24 Horas (TVN)",
+      "url": "https://www.24horas.cl/regiones/zona-norte/tarapaca/ciberataque-mantiene-desconectado-hace-casi-tres-meses-al-parque",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Ciberataque a parque solar Huatacondo en Tarapacá: diputados exigen informe al Coordinador Eléctrico",
+      "publisher": "El Desconcierto",
+      "url": "https://eldesconcierto.cl/actualidad/ciberataque-parque-solar-huatacondo-tarapaca-diputados-exigen-informe-al-coordinador-electrico-n5464291",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "Infraestructura crítica: de la respuesta a la investigación tras el incidente en Huatacondo",
+      "publisher": "BioBioChile",
+      "url": "https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2026/11/17/infraestructura-critica-de-la-respuesta-a-la-investigacion.shtml",
+      "date": "2026-11-17"
+    }
+  ]
+}

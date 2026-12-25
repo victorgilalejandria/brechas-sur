@@ -1,0 +1,42 @@
+{
+  "id": "ar-camara-diputados-2026",
+  "entity": "Cámara de Diputados de la Nación",
+  "entitySlug": "camara-diputados-argentina",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2026-11",
+  "disclosureDate": "2026-11-26",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Desconexión preventiva de sistemas públicos del Congreso y restricciones de acceso",
+  "exposedData": ["documentos", "credenciales"],
+  "summary": "La Cámara de Diputados de la Nación Argentina restringió el acceso externo a sus sistemas informáticos ante intentos recurrentes de intrusión atribuidos a ataques potenciados por IA, generando complicaciones en expedientes y una denuncia judicial.",
+  "details": "El 26 de noviembre de 2026, durante la sesión por el Presupuesto 2027, la presidencia de la Cámara informó formalmente la desconexión preventiva de plataformas expuestas a internet y la limitación de servicios críticos a la red interna del Congreso, obligando temporalmente a trámites en papel y cambios masivos de contraseñas con 2FA obligatorio. El episodio derivó además en una denuncia penal federal que pidió investigar el alcance real del incidente sobre servidores y registros legislativos.",
+  "officialResponse": "Las autoridades de la Cámara confirmaron los intentos de intrusión, justificaron el cierre preventivo por la escalada de ataques apoyados en inteligencia artificial, desplegaron doble factor obligatorio y sostuvieron que la amenaza fue contenida sin pérdida masiva de datos.",
+  "recommendations": [
+    "Si trabajás en el Congreso o interactuás con cuentas institucionales de Diputados, renová tu contraseña y verificá que el segundo factor de autenticación (2FA) esté activo.",
+    "Desconfiá de correos o archivos adjuntos sobre proyectos, expedientes o citaciones parlamentarias enviados fuera de los canales oficiales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Confirman incidente de seguridad en Diputados: sistemas restringidos, expedientes en papel y problemas de acceso",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/tecnologia/confirman-incidente-seguridad-diputados-sistemas-restringidos-expedientes-papel-problemas-acceso_0_5Fi9VIs3ah.html",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Menem anunció el cierre preventivo de sistemas de Diputados ante el riesgo de ciberataques con inteligencia artificial",
+      "publisher": "Perfil",
+      "url": "https://www.perfil.com/politica/menem-anuncio-el-cierre-preventivo-de-sistemas-de-diputados-ante-el-riesgo-de-ciberataques-con-inteligencia-artificial-a8q177v0yxIG",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "Diputados dispuso cierre preventivo de sistemas ante ciberataques con inteligencia artificial",
+      "publisher": "iProUP",
+      "url": "https://www.iproup.com/innovacion/73508-diputados-cierre-sistemas-ciberataques-inteligencia-artificial-noviembre-2026",
+      "date": "2026-11-27"
+    }
+  ]
+}

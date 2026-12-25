@@ -1,0 +1,43 @@
+{
+  "id": "ar-gobierno-formosa-2026",
+  "entity": "Gobierno de la Provincia de Formosa (UPSTI / REFSA / IASEP / ATP)",
+  "entitySlug": "gobierno-formosa",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2026-10-31",
+  "disclosureDate": "2026-11-02",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "NightSpire",
+  "affectedCountLabel": "Suspensión total preventiva de servicios digitales provinciales (salud, obra social, impuestos y energía)",
+  "exposedData": ["salud", "fiscales", "identidad", "documentos"],
+  "summary": "Un ciberataque contra la infraestructura digital de la provincia de Formosa obligó a suspender todos los servicios digitales estatales, afectando al Hospital Central, la obra social IASEP, la Administración Tributaria (ATP) y la distribuidora eléctrica REFSA.",
+  "details": "Detectado en la madrugada del 31 de octubre de 2026, el ataque llevó a la Unidad Provincial de Sistemas y Tecnologías de Información (UPSTI) a desconectar preventivamente los portales y sistemas de la administración pública formoseña. La interrupción provocó la atención de emergencia en el IASEP, complicaciones en hospitales, caída de portales fiscales —con pedidos de prórroga tributaria— y suspensión de canales de REFSA; posteriormente el grupo de ransomware NightSpire se atribuyó la intrusión sobre REFSA.",
+  "officialResponse": "El Gobierno de Formosa confirmó el ataque informático, dispuso el aislamiento preventivo y, con apoyo de especialistas externos, comunicó hacia el 5–6 de noviembre la recuperación de gran parte de los datos y el restablecimiento gradual de los servicios bajo auditoría.",
+  "recommendations": [
+    "Si sos afiliado al IASEP, contribuyente de ATP o usuario de REFSA en Formosa, desconfiá de mensajes de WhatsApp o correos que ofrezcan «regularizar deudas» o validar turnos médicos tras la caída de sistemas.",
+    "Cambiá contraseñas de portales provinciales y evitá reutilizarlas en banca o correo personal."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Tras el ataque informático se logró restaurar gran parte de los datos de la Administración Pública provincial",
+      "publisher": "Diario Norte",
+      "url": "https://www.diarionorte.com/336189-tras-el-ataque-informatico-se-logro-restaurar-gran-parte-de-los-datos-de-la-administracion-publica-provincial",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "El grupo de ransomware NightSpire se atribuyó el ataque informático a REFSA",
+      "publisher": "La Mañana Online",
+      "url": "https://www.xn--lamaanaonline-lkb.com.ar/noticia/108738/el-grupo-de-ransomware-nightspire-se-atribuy-el-ataque-informtico-a-refsa/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Ciberataque en Formosa: el IASEP reordena de emergencia la atención presencial tras la caída de sus sistemas digitales",
+      "publisher": "Diario Opinión Ciudadana",
+      "url": "https://www.diariopinion.com.ar/11827-ciberataque-en-formosa-el-iasep-reordena-de-emergencia-la-atencion-presencial-tras-la-caida-de-sus-sistemas-digitales",
+      "date": "2026-11-03"
+    }
+  ]
+}

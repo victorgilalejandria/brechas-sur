@@ -1,0 +1,42 @@
+{
+  "id": "ar-cnrt-pasajes-2026",
+  "entity": "CNRT (Sistema de Reserva de Pasajes para Personas con Discapacidad)",
+  "entitySlug": "cnrt-argentina",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2026-11",
+  "disclosureDate": "2026-12-10",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma nacional de pasajes CUD/INCUCAI fuera de servicio por más de dos semanas",
+  "exposedData": ["salud", "identidad", "contacto"],
+  "summary": "La Comisión Nacional de Regulación del Transporte (CNRT) admitió un hackeo a su portal de reserva de pasajes gratuitos para personas con discapacidad (CUD) y trasplantados (INCUCAI), dejándolo inactivo por más de dos semanas.",
+  "details": "Desde fines de noviembre y durante la primera mitad de diciembre de 2026, el sitio reservapasajes.cnrt.gob.ar quedó fuera de línea tras un ataque informático, obligando a personas usuarias de todo el país a realizar largas filas presenciales en terminales de ómnibus en plena previa de fiestas y verano. La Defensoría del Pueblo de la Nación intervino ante la falta de acceso y demoras en la atención telefónica.",
+  "officialResponse": "La CNRT reconoció el ciberataque, indicó que la baja temporal se dispuso para resguardar la información personal y sensible de los beneficiarios y anunció el restablecimiento del servicio web a mediados de diciembre de 2026.",
+  "recommendations": [
+    "Si utilizás el sistema de pasajes de la CNRT con CUD o credencial INCUCAI, desconfiá de llamadas o mensajes que soliciten pagos, datos bancarios o fotos del certificado para «rehabilitar» reservas.",
+    "Realizá tus gestiones únicamente en el dominio oficial reservapasajes.cnrt.gob.ar o en boleterías habilitadas."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Personas con discapacidad denuncian problemas para conseguir pasajes gratuitos: la CNRT admitió un hackeo a su sistema",
+      "publisher": "Chequeado",
+      "url": "https://chequeado.com/el-explicador/personas-con-discapacidad-denuncian-problemas-para-conseguir-pasajes-gratuitos-la-cnrt-admitio-un-hackeo-a-su-sistema/",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Hackearon el sistema de pasajes gratuitos para personas con discapacidad y no se pueden hacer reservas",
+      "publisher": "La Capital",
+      "url": "https://www.lacapital.com.ar/informacion-general/hackearon-el-sistema-pasajes-gratuitos-personas-discapacidad-y-no-se-pueden-hacer-reservas-n10297871.html",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "La CNRT restableció la reserva de pasajes gratuitos por discapacidad",
+      "publisher": "Mendoza Post",
+      "url": "https://www.mendozapost.com/sociedad/cnrt-restablecio-reserva-pasajes-gratuitos-discapacidad/",
+      "date": "2026-12-16"
+    }
+  ]
+}

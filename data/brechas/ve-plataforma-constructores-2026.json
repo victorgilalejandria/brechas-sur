@@ -1,0 +1,42 @@
+{
+  "id": "ve-plataforma-constructores-2026",
+  "entity": "Plataforma Constructores / Monitoreo Ciudadano (Vente Venezuela)",
+  "entitySlug": "plataforma-constructores-ve",
+  "entityType": "privado",
+  "country": "VE",
+  "sector": "tecnologia",
+  "incidentDate": "2026-11-21",
+  "disclosureDate": "2026-11-22",
+  "risk": "critico",
+  "vector": "configuracion",
+  "affectedCountLabel": "Base de usuarios y militantes expuesta vía 2 endpoints sin autenticación",
+  "exposedData": ["biometricos", "identidad", "contacto", "documentos"],
+  "summary": "VE Sin Filtro verificó una falla crítica en la plataforma política venezolana Constructores (hastaelfinal.app) donde dos endpoints sin autenticación permitían extraer datos personales, afiliación política y plantillas biométricas faciales.",
+  "details": "El 21 de noviembre de 2026 circularon en Telegram detalles de vulnerabilidades en el backend de hastaelfinal.app (vinculado a monitoreociudadano.net y venteavente.org). Investigadores de VE Sin Filtro confirmaron que dos endpoints respondían sin contraseña ni autenticación, exponiendo nombres, cédulas de identidad, correos, teléfonos, país de residencia, centros de votación, afiliación política y plantillas de reconocimiento facial derivadas de fotos de cédulas y selfies exigidas en el registro.",
+  "officialResponse": "Tras la notificación responsable de VE Sin Filtro en la mañana del 22 de noviembre de 2026, el equipo técnico de Constructores mitigó y bloqueó en pocas horas los vectores expuestos e informó el refuerzo de seguridad y actualización de servidores.",
+  "recommendations": [
+    "Si te registraste en Constructores o Monitoreo Ciudadano, extremá la seguridad digital en WhatsApp, correo y redes (2FA por app y contraseñas únicas) y mantenete alerta frente a intentos de suplantación o hostigamiento dirigido.",
+    "Evitá subir fotos de tu cédula o selfies a plataformas que no publiquen políticas claras de cifrado, minimización y borrado de datos biométricos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Vulnerabilidad crítica mitigada en plataforma Constructores",
+      "publisher": "VE Sin Filtro",
+      "url": "https://vesinfiltro.org/noticias/2026-11-22-vulnerabilidad-mitigada-constructores/",
+      "date": "2026-11-22"
+    },
+    {
+      "title": "Falla en la plataforma Constructores expuso datos personales de sus usuarios, alerta VE Sin Filtro",
+      "publisher": "El Nacional",
+      "url": "https://www.elnacional.com/2026/11/falla-en-la-plataforma-constructores-expuso-datos-personales-de-sus-usuarios-alerta-ve-sin-filtro/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "VE Sin Filtro alerta sobre exposición de datos personales y biométricos en plataforma Constructores",
+      "publisher": "Efecto Cocuyo",
+      "url": "https://efectococuyo.com/politica/ve-sin-filtro-alerta-sobre-exposicion-de-datos-personales-y-biometricos-en-plataforma-constructores/",
+      "date": "2026-11-23"
+    }
+  ]
+}

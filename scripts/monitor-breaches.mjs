@@ -489,6 +489,101 @@ function buildSources(days) {
         'AR:es-419'
       ),
     },
+    {
+      id: 'gnews-watchdogs-mentions',
+      name: 'Google News — Observatorios y ONG digitales (VE Sin Filtro, Karisma, TEDIC, etc.)',
+      tier: 'watchdog',
+      defaultCountry: 'REG',
+      requireSouthAmericaMatch: false,
+      url: gn(
+        '("VE Sin Filtro" OR "Derechos Digitales" OR "Fundación Karisma" OR Hiperderecho OR TEDIC OR "Data Privacy Brasil" OR "Internet Bolivia" OR "Vía Libre") (brecha OR filtración OR hackeo OR ciberataque OR ransomware OR vazamento)',
+        'es-419',
+        'AR',
+        'AR:es-419'
+      ),
+    },
+    {
+      id: 'gnews-vesinfiltro-site',
+      name: 'VE Sin Filtro (vía Google News)',
+      tier: 'watchdog',
+      defaultCountry: 'VE',
+      requireSouthAmericaMatch: false,
+      url: gn('site:vesinfiltro.org (ciberseguridad OR hackeo OR filtración OR ransomware OR datos OR brecha)', 'es-419', 'VE', 'VE:es-419'),
+    },
+
+    // Tier 1.5: Observatorios y ONG de derechos digitales y ciberseguridad en Sudamérica
+    {
+      id: 'watchdog-derechosdigitales',
+      name: 'Derechos Digitales (CL/LATAM)',
+      tier: 'watchdog',
+      defaultCountry: 'REG',
+      requireSouthAmericaMatch: false,
+      url: 'https://www.derechosdigitales.org/feed/',
+    },
+    {
+      id: 'watchdog-karisma',
+      name: 'Fundación Karisma (CO)',
+      tier: 'watchdog',
+      defaultCountry: 'CO',
+      requireSouthAmericaMatch: false,
+      url: 'https://web.karisma.org.co/feed/',
+    },
+    {
+      id: 'watchdog-hiperderecho',
+      name: 'Hiperderecho (PE)',
+      tier: 'watchdog',
+      defaultCountry: 'PE',
+      requireSouthAmericaMatch: false,
+      url: 'https://hiperderecho.org/feed/',
+    },
+    {
+      id: 'watchdog-tedic',
+      name: 'TEDIC (PY)',
+      tier: 'watchdog',
+      defaultCountry: 'PY',
+      requireSouthAmericaMatch: false,
+      url: 'https://www.tedic.org/feed/',
+    },
+    {
+      id: 'watchdog-adc',
+      name: 'ADC — Derechos Civiles (AR)',
+      tier: 'watchdog',
+      defaultCountry: 'AR',
+      requireSouthAmericaMatch: false,
+      url: 'https://adc.org.ar/feed/',
+    },
+    {
+      id: 'watchdog-vialibre',
+      name: 'Fundación Vía Libre (AR)',
+      tier: 'watchdog',
+      defaultCountry: 'AR',
+      requireSouthAmericaMatch: false,
+      url: 'https://www.vialibre.org.ar/feed/',
+    },
+    {
+      id: 'watchdog-internetlab',
+      name: 'InternetLab (BR)',
+      tier: 'watchdog',
+      defaultCountry: 'BR',
+      requireSouthAmericaMatch: false,
+      url: 'https://internetlab.org.br/pt/feed/',
+    },
+    {
+      id: 'watchdog-dataprivacybr',
+      name: 'Data Privacy Brasil (BR)',
+      tier: 'watchdog',
+      defaultCountry: 'BR',
+      requireSouthAmericaMatch: false,
+      url: 'https://dataprivacybr.org/feed/',
+    },
+    {
+      id: 'watchdog-internetbolivia',
+      name: 'Fundación Internet Bolivia (BO)',
+      tier: 'watchdog',
+      defaultCountry: 'BO',
+      requireSouthAmericaMatch: false,
+      url: 'https://internetbolivia.org/feed/',
+    },
 
     // Tier 2: Medios regionales / oficiales de ciberseguridad
     {
@@ -810,9 +905,9 @@ function scoreItem(item) {
     }
   }
 
-  // Bonus si el país sudamericano aparece explícitamente en el título o fuente oficial
+  // Bonus si el país sudamericano aparece explícitamente en el título o fuente oficial/observatorio
   if (geo.titleHasSouthAmerica) score += 2;
-  if (item.sourceTier === 'regulador') score += 1;
+  if (item.sourceTier === 'regulador' || item.sourceTier === 'watchdog') score += 1;
 
   // Sugerencia de sector y vector
   let suggestedSector = null;

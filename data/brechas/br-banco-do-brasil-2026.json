@@ -1,0 +1,36 @@
+{
+  "id": "br-banco-do-brasil-2026",
+  "entity": "Banco do Brasil",
+  "entitySlug": "banco-do-brasil",
+  "entityType": "publico",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2026-11-12",
+  "disclosureDate": "2026-11-18",
+  "risk": "alto",
+  "vector": "credenciales",
+  "affectedCountLabel": "Clientes notificados directamente (cantidad total no divulgada)",
+  "exposedData": ["identidad", "contacto", "bancarios"],
+  "summary": "Banco do Brasil notificó a clientes sobre el acceso no autorizado a datos cadastrales (nombre, CPF, correo electrónico, agencia y, en algunos casos, número de cuenta) debido al uso indebido de una credencial válida por terceros.",
+  "details": "Detectado el 12 de noviembre de 2026, el incidente se originó por el uso inadecuado de una credencial legítima que permitió consultar datos cadastrales de clientes. El banco aclaró que no hubo intrusión en sus sistemas centrales ni exposición de contraseñas, tokens o saldos bancarios, pero advirtió sobre el alto riesgo de campañas de phishing e ingeniería social dirigidas con esos datos.",
+  "officialResponse": "Banco do Brasil informó que revocó inmediatamente la credencial comprometida, activó los protocolos previstos en la LGPD, notificó a las personas afectadas y reiteró que nunca pide contraseñas ni transferencias por teléfono o enlaces.",
+  "recommendations": [
+    "Si sos cliente de Banco do Brasil, desconfiá de llamadas, SMS o mensajes de WhatsApp que mencionen tu CPF, agencia o cuenta para pedir claves, tokens o transferencias a «cuentas seguras».",
+    "Reportá mensajes sospechosos en el canal oficial abuse@bb.com.br y verificá avisos únicamente dentro de la aplicación oficial del banco."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Banco do Brasil comunica clientes sobre vazamento de dados cadastrais",
+      "publisher": "G1 (Globo)",
+      "url": "https://g1.globo.com/tecnologia/noticia/2026/11/18/banco-do-brasil-dados.ghtml",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Banco do Brasil comunica clientes sobre vazamento de dados",
+      "publisher": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/tecnologia/banco-do-brasil-comunica-clientes-sobre-vazamento-de-dados/",
+      "date": "2026-11-19"
+    }
+  ]
+}

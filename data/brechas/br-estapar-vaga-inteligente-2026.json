@@ -1,0 +1,42 @@
+{
+  "id": "br-estapar-vaga-inteligente-2026",
+  "entity": "Estapar (app Vaga Inteligente)",
+  "entitySlug": "estapar-brasil",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "retail",
+  "incidentDate": "2026-10-04",
+  "disclosureDate": "2026-12-01",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Usuarios de la base legada de la app Vaga Inteligente (número total no informado)",
+  "exposedData": ["bancarios", "identidad"],
+  "summary": "Un ciberataque contra una base legada de la app Vaga Inteligente de Estapar en Brasil expuso datos completos de tarjetas de crédito (número, vencimiento y CVV) junto a nombre y documento (RG/CPF), comunicado a la ANPD casi dos meses después.",
+  "details": "El ataque ocurrió el 4 de octubre de 2026 y la empresa concluyó el 26 de octubre que datos personales habían resultado alcanzados, pero las notificaciones individuales a clientes comenzaron recién el 1 de diciembre y el aviso formal a la ANPD el 2 de diciembre. La demora de casi dos meses abrió cuestionamientos bajo la LGPD y motivó una actuación de la Coordinación General de Incidentes de la ANPD.",
+  "officialResponse": "Estapar informó haber contratado especialistas forenses externos, alertado a los bancos emisores para prevención de fraudes y notificado a la ANPD el 2 de diciembre, señalando que aún investigaba si los datos fueron exfiltrados o publicados.",
+  "recommendations": [
+    "Si alguna vez cargaste una tarjeta en la app Vaga Inteligente de Estapar, solicitá de inmediato el bloqueo y reemplazo del plástico ante tu banco emisor, ya que se expuso numeración completa y código CVV.",
+    "Revisá tus últimos resúmenes de tarjeta para desconocer cualquier consumo no autorizado."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Estapar sofre ataque cibernético e expõe cartões de crédito e identidade de clientes",
+      "publisher": "Estadão",
+      "url": "https://www.estadao.com.br/tecmundo/ciberseguranca/estapar-sofre-ataque-cibernetico-e-expoe-cartoes-de-credito-e-identidade-de-clientes/",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Ataque hacker a Estapar demorou quase 2 meses para ser comunicado à ANPD",
+      "publisher": "UOL Tilt",
+      "url": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/05/anpd-incidente-ataque-cibernetico.ghtm",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "Hackers acessam dados de cartões de crédito de motoristas em base legada da Estapar",
+      "publisher": "Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/hackers-roubam-cartoes-de-credito-de-motoristas/",
+      "date": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "pe-banco-nacion-pagalo-2026",
+  "entity": "Banco de la Nación del Perú (Págalo.pe)",
+  "entitySlug": "banco-nacion-peru",
+  "entityType": "publico",
+  "country": "PE",
+  "sector": "finanzas",
+  "incidentDate": "2026-12-08",
+  "disclosureDate": "2026-12-16",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma nacional de pagos estatales Págalo.pe interrumpida durante dos semanas",
+  "exposedData": ["bancarios", "credenciales"],
+  "summary": "Un incidente de ciberseguridad obligó al Banco de la Nación del Perú a suspender de forma prolongada la plataforma estatal de pagos Págalo.pe entre el 8 y el 22 de diciembre de 2026.",
+  "details": "Detectado el 8 de diciembre de 2026, el ciberataque llevó a cerrar preventivamente Págalo.pe —utilizada por miles de ciudadanos para abonar tasas del Poder Judicial, Reniec y otros trámites públicos— con una breve reapertura el 12 de diciembre y un nuevo cierre el 14 para completar revisiones técnicas. El banco confirmó públicamente el ciberataque el 16 de diciembre y restableció la plataforma el 22 de diciembre.",
+  "officialResponse": "El Banco de la Nación aseguró que las evaluaciones preliminares no evidenciaron afectación a los fondos de clientes, derivó pagos a agencias y agentes autorizados durante la contingencia y rehabilitó Págalo.pe el 22 de diciembre tras reforzar controles.",
+  "recommendations": [
+    "Si tenés cuenta en Págalo.pe, cambiá tu contraseña —especialmente si la reutilizabas en otros sitios— y revisá tus últimos consumos con tarjeta.",
+    "Ingresá únicamente escribiendo pagalo.pe en tu navegador y desconfiá de enlaces por WhatsApp o SMS que ofrezcan «pagar tasas sin filas»."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataque deja fuera de servicio plataforma de pagos del Banco de la Nación de Perú: esto se sabe del incidente",
+      "publisher": "NTN24",
+      "url": "https://www.ntn24.com/noticias-actualidad/ciberataque-deja-fuera-servicio-plataforma-pagos-banco-nacion-peru-esto-sabe-incidente-674888",
+      "date": "2026-12-17"
+    },
+    {
+      "title": "Banco de la Nación restablece Págalo.pe tras incidente de ciberseguridad",
+      "publisher": "Nivel4",
+      "url": "https://blog.nivel4.com/incidente/banco-nacion-restablece-pagalo-incidente",
+      "date": "2026-12-22"
+    }
+  ]
+}
