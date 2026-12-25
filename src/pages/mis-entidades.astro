@@ -1,10 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BreachRow from '../components/BreachRow.astro';
+import { COUNTRIES, ENTITY_TYPE_LABELS, SECTOR_LABELS } from '../lib/catalog';
 import { getAllBreaches, getEntitiesSummary } from '../lib/breaches';
 
 const breaches = getAllBreaches();
 const entities = getEntitiesSummary();
+
+function normalizeSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
 ---
 
 <Layout
@@ -70,8 +78,26 @@ const entities = getEntitiesSummary();
   </section>
 
   <section class="section">
-    <h2>Agregar rápidamente</h2>
-    <div class="table-wrap" style="margin-top:12px">
+    <div class="section-head">
+      <h2>Agregar rápidamente</h2>
+      <span id="entity-search-count" style="font-size:13.5px;color:var(--muted)">
+        Mostrando {entities.length} de {entities.length} entidades
+      </span>
+    </div>
+
+    <div class="search-box" role="search" style="margin-top:0;margin-bottom:14px">
+      <label for="watch-entity-q" class="sr-only">Buscar entidad para seguir</label>
+      <input
+        id="watch-entity-q"
+        type="search"
+        class="search-input"
+        placeholder="Buscar por entidad, país o sector (ej. RENAPER, PAMI, Brasil, salud)..."
+        autocomplete="off"
+      />
+      <button type="button" id="watch-entity-reset" class="btn">Limpiar</button>
+    </div>
+
+    <div class="table-wrap" id="entity-table-wrap">
       <table>
         <thead>
           <tr>
@@ -83,9 +109,22 @@ const entities = getEntitiesSummary();
         </thead>
         <tbody>
           {entities.map((e) => (
-            <tr>
-              <td><strong>{e.name}</strong></td>
-              <td style="font-family:var(--mono);font-size:12.5px">{e.country}</td>
+            <tr
+              data-entity-row
+              data-entity-search={normalizeSearch(
+                `${e.name} ${e.slug} ${e.country} ${COUNTRIES[e.country].name} ${SECTOR_LABELS[e.sector]} ${ENTITY_TYPE_LABELS[e.entityType]}`,
+              )}
+            >
+              <td>
+                <strong>{e.name}</strong>
+                <div style="font-size:12px;color:var(--muted)">{SECTOR_LABELS[e.sector]}</div>
+              </td>
+              <td
+                style="font-family:var(--mono);font-size:12.5px"
+                title={COUNTRIES[e.country].name}
+              >
+                {e.country}
+              </td>
               <td style="font-family:var(--mono);font-size:12.5px">{e.count}</td>
               <td>
                 <button type="button" class="watch-btn" data-watch-slug={e.slug} aria-pressed="false">
@@ -97,6 +136,21 @@ const entities = getEntitiesSummary();
         </tbody>
       </table>
     </div>
+
+    <div id="entity-search-empty" class="card" hidden style="text-align:center;padding:28px">
+      <h3>Sin entidades para esa búsqueda</h3>
+      <p style="margin-top:8px">
+        No encontramos entidades registradas que coincidan con{' '}
+        <strong id="entity-search-term"></strong>. Si conocés una brecha pública que falta, podés
+        avisarnos.
+      </p>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button type="button" id="entity-empty-reset" class="btn btn-primary">
+          Ver todas las entidades
+        </button>
+        <a href="/avisar/" class="btn">Avisar de una brecha</a>
+      </div>
+    </div>
   </section>
 
   <script is:inline define:vars={{ entityNames: Object.fromEntries(entities.map((e) => [e.slug, e.name])) }}>
@@ -107,6 +161,65 @@ const entities = getEntitiesSummary();
       const resultsWrap = document.getElementById('watch-results-wrap');
       const countEl = document.getElementById('watch-breach-count');
       const rowWraps = Array.from(document.querySelectorAll('[data-watch-row-entity]'));
+
+      const entityQueryEl = document.getElementById('watch-entity-q');
+      const entityResetBtn = document.getElementById('watch-entity-reset');
+      const entityEmptyResetBtn = document.getElementById('entity-empty-reset');
+      const entityCountEl = document.getElementById('entity-search-count');
+      const entityTableWrap = document.getElementById('entity-table-wrap');
+      const entityEmptyEl = document.getElementById('entity-search-empty');
+      const entityTermEl = document.getElementById('entity-search-term');
+      const entityRows = Array.from(document.querySelectorAll('[data-entity-row]'));
+
+      const normalize = (value) =>
+        value
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+
+      const filterEntities = () => {
+        const raw = entityQueryEl ? entityQueryEl.value.trim() : '';
+        const terms = normalize(raw).split(/\s+/).filter(Boolean);
+
+        let visible = 0;
+        for (const row of entityRows) {
+          const hay = row.getAttribute('data-entity-search') || '';
+          const show = terms.length === 0 || terms.every((term) => hay.includes(term));
+          row.hidden = !show;
+          if (show) visible++;
+        }
+
+        if (entityCountEl) {
+          entityCountEl.textContent = `Mostrando ${visible} de ${entityRows.length} entidades`;
+        }
+        if (entityTableWrap) {
+          entityTableWrap.hidden = visible === 0;
+        }
+        if (entityEmptyEl) {
+          entityEmptyEl.hidden = visible > 0;
+        }
+        if (entityTermEl) {
+          entityTermEl.textContent = `«${raw}»`;
+        }
+      };
+
+      const resetEntitySearch = () => {
+        if (!entityQueryEl) return;
+        entityQueryEl.value = '';
+        filterEntities();
+        entityQueryEl.focus();
+      };
+
+      entityQueryEl?.addEventListener('input', filterEntities);
+      entityQueryEl?.addEventListener('search', filterEntities);
+      entityResetBtn?.addEventListener('click', resetEntitySearch);
+      entityEmptyResetBtn?.addEventListener('click', resetEntitySearch);
+
+      const initialQuery = new URLSearchParams(window.location.search).get('q');
+      if (initialQuery && entityQueryEl) {
+        entityQueryEl.value = initialQuery;
+      }
+      filterEntities();
 
       const render = () => {
         const list = window.__brechasWatchlist ? window.__brechasWatchlist.get() : [];
