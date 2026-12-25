@@ -1,0 +1,31 @@
+{
+  "id": "co-dian-agendamiento-2026",
+  "entity": "DIAN — Dirección de Impuestos y Aduanas Nacionales",
+  "entitySlug": "dian-colombia",
+  "entityType": "publico",
+  "country": "CO",
+  "sector": "estado",
+  "incidentDate": "2026-03",
+  "disclosureDate": "2026-03-17",
+  "risk": "alto",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "Proveedor externo de agendamiento de citas",
+  "affectedCountLabel": "Datos de contribuyentes del sistema de agendamiento de citas",
+  "exposedData": ["identidad", "fiscales", "contacto"],
+  "summary": "Confirmación de un incidente de filtración de datos y extorsión en la plataforma de agendamiento de citas de la DIAN en Colombia, operada a través de un proveedor tecnológico externo.",
+  "details": "La brecha no se produjo sobre el núcleo tributario principal sino sobre un servicio tercerizado de gestión de turnos, exponiendo datos personales y de contacto de ciudadanos que habían agendado trámites ante la autoridad fiscal.",
+  "officialResponse": "La DIAN confirmó la afectación sobre el servicio operado por el tercero, restringió integraciones y dio aviso a las autoridades competentes.",
+  "recommendations": [
+    "No abras enlaces ni adjuntos de supuestos «requerimientos de la DIAN» recibidos por correo o WhatsApp; ingresá siempre manualmente a dian.gov.co.",
+    "Verificá tu buzón oficial y el estado de tu RUT directamente en el portal institucional."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataques en Colombia 2026: incidente en el sistema de agendamiento de la DIAN",
+      "publisher": "NSIT Colombia",
+      "url": "https://www.nsit.com.co/ciberataques-en-colombia-2026/",
+      "date": "2026-03-19"
+    }
+  ]
+}

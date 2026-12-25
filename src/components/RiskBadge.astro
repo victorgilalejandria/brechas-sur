@@ -1,0 +1,16 @@
+---
+import type { RiskLevel } from '../lib/types';
+import { RISK_META } from '../lib/catalog';
+
+interface Props {
+  risk: RiskLevel;
+}
+
+const { risk } = Astro.props;
+const meta = RISK_META[risk];
+---
+
+<span class:list={['risk-badge', `risk-${risk}`]} title={meta.description}>
+  <span class="risk-dot" aria-hidden="true"></span>
+  {meta.label}
+</span>

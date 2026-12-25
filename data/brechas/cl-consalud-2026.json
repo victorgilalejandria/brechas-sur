@@ -1,0 +1,31 @@
+{
+  "id": "cl-consalud-2026",
+  "entity": "Isapre Consalud",
+  "entitySlug": "isapre-consalud",
+  "entityType": "privado",
+  "country": "CL",
+  "sector": "salud",
+  "incidentDate": "2026-06",
+  "disclosureDate": "2026-06-24",
+  "risk": "alto",
+  "vector": "ransomware",
+  "threatActor": "Qilin",
+  "affectedCountLabel": "Incidente listado en portal de extorsión (sector asegurador de salud)",
+  "exposedData": ["salud", "identidad", "contacto"],
+  "summary": "La aseguradora de salud chilena Isapre Consalud fue listada por el grupo de ransomware Qilin, exponiendo la persistente presión de grupos de doble extorsión sobre el sector sanitario y de seguros en Chile.",
+  "details": "El caso se enmarcó en una campaña de 2026 en la que grupos como Qilin y The Gentlemen concentraron más del 60% de las reivindicaciones públicas de extorsión contra organizaciones chilenas, incluyendo prestadores de salud y empresas tecnológicas.",
+  "officialResponse": "Se activaron evaluaciones internas de seguridad y los canales regulatorios de ciberseguridad establecidos en Chile.",
+  "recommendations": [
+    "Afiliados deben revisar notificaciones de su sucursal virtual y cambiar contraseñas reutilizadas.",
+    "Desconfiar de correos sobre devoluciones de excesos o bonos de salud con enlaces externos."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Ransomware en Chile: 41 publicaciones ligadas a grupos de extorsión",
+      "publisher": "CiberLatam",
+      "url": "https://ciberlatam.com/noticias/ransomware-chile-41-publicaciones-ligadas",
+      "date": "2026-07-02"
+    }
+  ]
+}

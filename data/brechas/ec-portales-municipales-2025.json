@@ -1,0 +1,43 @@
+{
+  "id": "ec-portales-municipales-2025",
+  "entity": "Registros de identidad ciudadana y cooperativas en Ecuador (alertas 2025–2026)",
+  "entitySlug": "registros-identidad-ecuador",
+  "entityType": "publico",
+  "country": "EC",
+  "sector": "estado",
+  "incidentDate": "2026-05",
+  "disclosureDate": "2026-05-06",
+  "risk": "alto",
+  "vector": "configuracion",
+  "affectedCountLabel": "~15 millones de registros de identidad reportados y clientes de cooperativas",
+  "affectedRecordsApprox": 15000000,
+  "exposedData": ["identidad", "biometricos", "bancarios", "contacto"],
+  "summary": "Autoridades ecuatorianas investigan la aparición de casi 15 millones de registros de identidad ciudadana en foros clandestinos, junto a alertas de filtración de datos en cooperativas vía proveedores externos.",
+  "details": "En mayo de 2026 plataformas de inteligencia de amenazas detectaron una base con cédulas, fotografías y firmas de ciudadanos ecuatorianos; la Dirección General de Registro Civil (Digercic) descartó una intrusión directa a su infraestructura actual y apuntó a integraciones con terceros o registros previos. En paralelo, la Superintendencia de Protección de Datos Personales (SPDP) inició indagaciones por posibles filtraciones en cooperativas de ahorro y crédito vinculadas a proveedores tecnológicos.",
+  "officialResponse": "El Registro Civil descartó un hackeo directo a su núcleo y activó protocolos de contingencia, mientras la SPDP abrió investigaciones sobre el alcance de las filtraciones en cooperativas.",
+  "recommendations": [
+    "Activá alertas bancarias en Ecuador y desconfiá de llamadas o mensajes que citen tu número de cédula y domicilio para validar trámites.",
+    "Habilitá autenticación en dos pasos (2FA) en banca en línea y canales gubernamentales, y denunciá estafas ante la línea 1800-DELITO."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "Casi 15 millones de datos de identidad de ecuatorianos aparecieron en redes y foros clandestinos",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/america/america-latina/2026/05/06/casi-15-millones-de-datos-de-identidad-de-ecuatorianos-aparecieron-en-redes-y-foros-clandestinos-autoridades-investigan-una-nueva-filtracion-masiva/",
+      "date": "2026-05-06"
+    },
+    {
+      "title": "Ciberataques en Ecuador: investigación por filtración de datos en cooperativas",
+      "publisher": "El Comercio (Ecuador)",
+      "url": "https://www.elcomercio.com/actualidad/ecuador/ciberataques-ecuador-filtracion-datos-cooperativas/",
+      "date": "2026-05-10"
+    },
+    {
+      "title": "Las filtraciones de datos crecieron en Ecuador según el Plan Nacional de Seguridad",
+      "publisher": "Diario Expreso (Ecuador)",
+      "url": "https://www.expreso.ec/ciencia-y-tecnologia/filtraciones-datos-crecieron-ecuador-nuevo-plan-nacional-seguridad-289220.html",
+      "date": "2026-04-20"
+    }
+  ]
+}

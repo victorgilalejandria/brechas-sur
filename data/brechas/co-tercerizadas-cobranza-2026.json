@@ -1,0 +1,31 @@
+{
+  "id": "co-tercerizadas-cobranza-2026",
+  "entity": "Empresas tercerizadas de cobranza bancaria en Colombia",
+  "entitySlug": "tercerizadas-cobranza-colombia",
+  "entityType": "proveedor",
+  "country": "CO",
+  "sector": "finanzas",
+  "incidentDate": "2026-04",
+  "disclosureDate": "2026-04-28",
+  "risk": "alto",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "Múltiples proveedores externos de cobranza",
+  "affectedCountLabel": "Bases masivas de titulares y deudores bancarios",
+  "exposedData": ["identidad", "bancarios", "contacto"],
+  "summary": "Múltiples brechas en proveedores tercerizados de cobranza vinculados a la banca colombiana expusieron nombres, cédulas, teléfonos y montos exactos de deuda usados luego en fraudes dirigidos.",
+  "details": "El acceso a listados actualizados de cartera vencida permitió a redes de estafadores ofrecer falsos «acuerdos de pago» y descuentos bancarios por WhatsApp y llamadas telefónicas con cifras reales de las víctimas.",
+  "officialResponse": "Entidades financieras y especialistas reforzaron alertas a clientes y exigencias de auditoría sobre contratistas de recuperación de cartera ante la SIC.",
+  "recommendations": [
+    "Nunca transfieras a cuentas personales ni mediante enlaces enviados por WhatsApp para saldar una deuda bancaria: validá todo acuerdo en la app o línea oficial del banco.",
+    "Consultá periódicamente tu historial en Datacrédito / TransUnion."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Colombia enfrenta más de 7.000 millones de ciberataques al año",
+      "publisher": "Forbes Colombia",
+      "url": "https://forbes.co/actualidad/colombia-enfrenta-mas-de-7-000-millones-de-ciberataques-al-ano",
+      "date": "2026-05-02"
+    }
+  ]
+}

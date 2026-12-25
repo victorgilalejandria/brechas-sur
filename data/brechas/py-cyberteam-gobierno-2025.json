@@ -1,0 +1,37 @@
+{
+  "id": "py-cyberteam-gobierno-2025",
+  "entity": "Portales del Gobierno de Paraguay (oleada «CyberTeam»)",
+  "entitySlug": "gobierno-paraguay-cyberteam",
+  "entityType": "publico",
+  "country": "PY",
+  "sector": "estado",
+  "incidentDate": "2025-05",
+  "disclosureDate": "2025-05-28",
+  "risk": "alto",
+  "vector": "defacement",
+  "threatActor": "CyberTeam",
+  "affectedCountLabel": ">20 portales estatales y ministerios comprometidos",
+  "exposedData": ["documentos", "contacto", "identidad"],
+  "summary": "El colectivo «CyberTeam» lanzó una oleada coordinada contra más de 20 portales estatales de Paraguay —incluidos Presidencia, Salud, Economía, Diputados y TSJE— con desfiguraciones y presuntas filtraciones.",
+  "details": "Además de dejar temporalmente fuera de línea o alterados numerosos sitios oficiales, el episodio incluyó la vulneración temporal de la cuenta en X del presidente Santiago Peña y reportes de extracción de bases en carteras como Salud y Agricultura, exponiendo debilidades estructurales de endurecimiento en servidores estatales.",
+  "officialResponse": "El MITIC y CERT-PY activaron protocolos de emergencia, dieron de baja preventivamente portales vulnerables e iniciaron mesas técnicas de revisión.",
+  "recommendations": [
+    "Ciudadanos y funcionarios que hayan operado en portales públicos afectados deben rotar contraseñas reutilizadas.",
+    "Verificar comunicados oficiales únicamente cuando los dominios .gov.py confirmen su restablecimiento."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Identifican a grupo que atacó las páginas web del Gobierno paraguayo",
+      "publisher": "Diario Hoy (Paraguay)",
+      "url": "https://www.hoy.com.py/nacionales/2025/05/19/identifican-a-grupo-que-ataco-las-paginas-web-del-gobierno",
+      "date": "2025-05-19"
+    },
+    {
+      "title": "CyberTeam dice que hackeó página del Ministerio de Salud",
+      "publisher": "ABC Color (Paraguay)",
+      "url": "https://www.abc.com.py/nacionales/2025/09/03/cyberteam-dice-que-hackeo-pagina-del-ministerio-de-salud/",
+      "date": "2025-09-03"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/catalog';
+---
+
+<Layout
+  title="Manifiesto"
+  description="Por qué existe Brechas Sur: transparencia ciudadana ante las filtraciones de datos en Argentina y Sudamérica."
+  currentPath="/manifiesto/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Principios</p>
+    <h1>Manifiesto</h1>
+    <p class="lead">
+      Cuando tus datos se filtran, el silencio solo protege al atacante — nunca a las personas
+      afectadas.
+    </p>
+  </header>
+
+  <div class="prose">
+    <p>
+      En Argentina y el resto de Sudamérica, millones de personas conviven hoy con consecuencias
+      reales de brechas de seguridad: préstamos sacados con DNI robados, estafas telefónicas contra
+      jubilados con historias clínicas filtradas, vaciamiento de cuentas bancarias y caída de
+      servicios municipales o sanitarios por ataques de ransomware.
+    </p>
+
+    <p>
+      Sin embargo, la información pública sobre qué ocurrió, qué datos quedaron expuestos y qué
+      medidas conviene tomar suele quedar dispersa entre noticias pasajeras, hilos de redes
+      sociales o comunicados tardíos. A diferencia de Europa, en nuestra región las obligaciones de
+      notificación pública todavía son desiguales.
+    </p>
+
+    <p>
+      <strong>{SITE.name}</strong> nace inspirado en el proyecto abierto español{' '}
+      <a href="https://brechas.es" target="_blank" rel="noopener noreferrer">brechas.es</a>,
+      adaptado a la realidad institucional, regulatoria y lingüística del Cono Sur y Sudamérica:
+    </p>
+
+    <ul>
+      <li><strong>Memoria pública verificable:</strong> un archivo ordenado, buscable y con fuentes abiertas.</li>
+      <li><strong>Utilidad ciudadana primero:</strong> cada ficha conecta directamente con pasos concretos para protegerte.</li>
+      <li><strong>Datos y código abiertos (MIT):</strong> cualquier persona, periodista, universidad o equipo técnico puede auditar, descargar y colaborar mediante Git.</li>
+      <li><strong>Cero rastreo y cero morbo:</strong> no vendemos alertas, no instalamos cookies de seguimiento y jamás enlazamos datos robados.</li>
+    </ul>
+  </div>
+</Layout>

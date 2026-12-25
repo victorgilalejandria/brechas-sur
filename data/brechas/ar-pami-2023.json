@@ -1,0 +1,38 @@
+{
+  "id": "ar-pami-2023",
+  "entity": "PAMI — Obra Social de Jubilados y Pensionados",
+  "entitySlug": "pami",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "salud",
+  "incidentDate": "2023-08",
+  "disclosureDate": "2023-08-02",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "Rhysida",
+  "affectedCountLabel": ">800 GB de historias clínicas, recetas y datos de afiliados",
+  "affectedRecordsApprox": 5000000,
+  "exposedData": ["salud", "identidad", "contacto", "documentos"],
+  "summary": "Un ataque de ransomware del grupo Rhysida paralizó los sistemas del PAMI y derivó en la filtración de más de 800 GB de historias clínicas, estudios, recetas y datos personales de millones de afiliados.",
+  "details": "El ataque afectó la emisión de recetas electrónicas, turnos y sistemas administrativos de la mayor obra social de Argentina. Tras el vencimiento del plazo de extorsión sin pago de rescate, los atacantes publicaron cientos de gigabytes de documentación médica sensible, lo que disparó campañas de estafas telefónicas y por WhatsApp dirigidas a personas mayores.",
+  "officialResponse": "El PAMI confirmó el ciberataque, implementó recetas en papel de contingencia, rechazó el pago de extorsión y realizó denuncias judiciales; operativos posteriores desbarataron bandas que explotaban estos datos.",
+  "recommendations": [
+    "Alertá a familiares afiliados al PAMI que el organismo nunca solicita claves bancarias, fotos de tarjetas ni descargas de apps remotas por teléfono o WhatsApp.",
+    "Validá turnos, traslados o entrega de medicamentos únicamente a través de los canales oficiales de PAMI."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Alerta por posibles estafas tras la filtración de datos del PAMI",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.eset.com/blog/es/hogar/seguridad-digital/alerta-posible-estafas-datos-pami/",
+      "date": "2023-08-22"
+    },
+    {
+      "title": "Hackeo al PAMI: ciberdelincuentes publican información robada de historias clínicas y datos personales",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/tecnologia/hackeo-pami-ciberdelincuentes-publican-informacion-robada-historias-clinicas-estudios-datos-personales_0_oVEAPipTS0.html",
+      "date": "2023-08-23"
+    }
+  ]
+}

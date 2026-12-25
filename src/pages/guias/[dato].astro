@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RiskBadge from '../../components/RiskBadge.astro';
+import BreachRow from '../../components/BreachRow.astro';
+import { DATA_GUIDES } from '../../lib/catalog';
+import { getAllBreaches } from '../../lib/breaches';
+import type { DataGuide, DataTypeId } from '../../lib/types';
+
+export function getStaticPaths() {
+  return (Object.keys(DATA_GUIDES) as DataTypeId[]).map((id) => ({
+    params: { dato: id },
+    props: { guide: DATA_GUIDES[id] },
+  }));
+}
+
+interface Props {
+  guide: DataGuide;
+}
+
+const { guide } = Astro.props;
+const matching = getAllBreaches().filter((b) => b.exposedData.includes(guide.id));
+---
+
+<Layout
+  title={`Guía: ${guide.shortLabel}`}
+  description={guide.summary}
+  currentPath={`/guias/${guide.id}/`}
+>
+  <p style="margin:0 0 14px;font-size:13.5px">
+    <a href="/guias/" class="section-link">&larr; Todas las guías</a>
+  </p>
+
+  <header class="page-header">
+    <div style="margin-bottom:10px">
+      <RiskBadge risk={guide.severity} />
+    </div>
+    <h1>{guide.label}</h1>
+    <p class="lead">{guide.summary}</p>
+  </header>
+
+  <section class="prose">
+    <h2>Por qué importa</h2>
+    <p style="margin-top:8px">{guide.whyItMatters}</p>
+  </section>
+
+  <section class="section prose">
+    <h2>Acciones inmediatas</h2>
+    <ol style="margin-top:10px">
+      {guide.immediateSteps.map((step) => <li>{step}</li>)}
+    </ol>
+  </section>
+
+  <section class="section prose">
+    <h2>A mediano plazo</h2>
+    <ul style="margin-top:10px">
+      {guide.mediumTermSteps.map((step) => <li>{step}</li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout">
+      <strong>Claves regionales en Sudamérica:</strong>
+      <ul style="margin:8px 0 0;padding-left:18px">
+        {guide.regionalTips.map((tip) => <li>{tip}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {matching.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Brechas registradas con este tipo de dato ({matching.length})</h2>
+        <a href={`/brechas/?dato=${guide.id}`} class="section-link">Filtrar en el registro &rarr;</a>
+      </div>
+      <div class="breach-list">
+        {matching.map((b) => <BreachRow breach={b} />)}
+      </div>
+    </section>
+  )}
+</Layout>

@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CountryBadge from '../components/CountryBadge.astro';
+import RiskBadge from '../components/RiskBadge.astro';
+import { ENTITY_TYPE_LABELS, SECTOR_LABELS, formatDateES } from '../lib/catalog';
+import { getEntitiesSummary } from '../lib/breaches';
+
+const entities = getEntitiesSummary();
+---
+
+<Layout
+  title="Entidades"
+  description="Listado de organismos públicos, empresas privadas y proveedores tecnológicos registrados en Brechas Sur."
+  currentPath="/entidades/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Directorio</p>
+    <h1>Entidades registradas</h1>
+    <p class="lead">
+      Organismos públicos, empresas y proveedores tecnológicos con incidentes documentados. Podés
+      seguir cualquiera para monitorearla desde <a href="/mis-entidades/">Mis entidades</a>.
+    </p>
+  </header>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Entidad</th>
+          <th>País</th>
+          <th>Tipo / Sector</th>
+          <th>Mayor riesgo</th>
+          <th>Última ficha</th>
+          <th>Seguimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entities.map((e) => (
+          <tr>
+            <td>
+              <a href={`/brecha/${e.breaches[0].id}/`} style="font-weight:600;text-decoration:none">
+                {e.name}
+              </a>
+              <div style="font-size:12px;color:var(--muted)">
+                {e.count} {e.count === 1 ? 'incidente registrado' : 'incidentes registrados'}
+              </div>
+            </td>
+            <td>
+              <CountryBadge code={e.country} href={`/brechas/?pais=${e.country}`} />
+            </td>
+            <td>
+              <div>{ENTITY_TYPE_LABELS[e.entityType]}</div>
+              <div style="font-size:12px;color:var(--muted)">{SECTOR_LABELS[e.sector]}</div>
+            </td>
+            <td>
+              <RiskBadge risk={e.highestRisk} />
+            </td>
+            <td style="font-family:var(--mono);font-size:12.5px;white-space:nowrap">
+              {formatDateES(e.latestDate)}
+            </td>
+            <td>
+              <button
+                type="button"
+                class="watch-btn"
+                data-watch-slug={e.slug}
+                aria-pressed="false"
+              >
+                + Seguir
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Layout>

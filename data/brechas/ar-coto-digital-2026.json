@@ -1,0 +1,30 @@
+{
+  "id": "ar-coto-digital-2026",
+  "entity": "Coto (Coto Digital)",
+  "entitySlug": "coto-digital",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "retail",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-20",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma de e-commerce suspendida preventivamente",
+  "exposedData": ["contacto", "credenciales"],
+  "summary": "La cadena de supermercados Coto suspendió preventivamente su plataforma Coto Digital en plena temporada de fiestas tras detectar un incidente informático y accesos no autorizados.",
+  "details": "El episodio obligó a activar protocolos de contención de crisis y revisión de seguridad sobre los sistemas de comercio electrónico de la compañía, en paralelo con otros incidentes reportados en el sector minorista argentino hacia fines de 2026.",
+  "officialResponse": "La compañía dispuso la suspensión preventiva del canal online para auditar y restablecer la operación con controles reforzados.",
+  "recommendations": [
+    "Si tenés cuenta en Coto Digital, cambiá tu contraseña en cuanto el servicio esté operativo —especialmente si la reutilizabas en otros sitios.",
+    "Desconfiá de correos o mensajes sobre pedidos cancelados que pidan volver a cargar datos de tarjeta en enlaces externos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataques a Coto, La Anónima y Woolworths antes de Navidad: qué se sabe",
+      "publisher": "iProfesional",
+      "url": "https://www.iprofesional.com/tecnologia/472987-ciberataques-a-coto-la-anonima-y-woolworths-antes-de-navidad-que-se-sabe",
+      "date": "2026-12-21"
+    }
+  ]
+}

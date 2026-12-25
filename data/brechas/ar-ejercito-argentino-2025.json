@@ -1,0 +1,43 @@
+{
+  "id": "ar-ejercito-argentino-2025",
+  "entity": "Ejército Argentino",
+  "entitySlug": "ejercito-argentino",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "seguridad",
+  "incidentDate": "2025-05",
+  "disclosureDate": "2025-05-14",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "~50.000 registros de personal",
+  "affectedRecordsApprox": 50000,
+  "exposedData": ["identidad", "laborales", "contacto"],
+  "summary": "El Ejército Argentino presentó una denuncia formal tras detectarse la presunta exposición de alrededor de 50.000 registros pertenecientes a personal de la fuerza.",
+  "details": "La filtración reportada comprendió información identificatoria y administrativa de personal militar y civil, motivando la intervención judicial y medidas internas de auditoría sobre bases institucionales.",
+  "officialResponse": "El Ejército Argentino radicó una denuncia penal y dio intervención a áreas de ciberdefensa e investigación federal.",
+  "recommendations": [
+    "Si sos personal activo o retirado, extremá precauciones frente a campañas de phishing dirigido o suplantación institucional.",
+    "Activá autenticación en dos pasos en cuentas de correo y mensajería personal."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "Investigan el posible hackeo de los datos de 50 mil militares del Ejército",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/politica/2025/05/15/investigan-el-posible-hackeo-de-los-datos-de-50-mil-militares-del-ejercito-el-alerta-llego-por-un-mail-anonimo/",
+      "date": "2025-05-15"
+    },
+    {
+      "title": "Investigan un supuesto hackeo al Ejército: qué datos están en venta",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/tecnologia/investigan-supuesto-hackeo-ejercito-datos-venta-sirven_0_F8Ddu1pYEL.html",
+      "date": "2025-05-15"
+    },
+    {
+      "title": "Argentina cyber attacks timeline 2025",
+      "publisher": "KonBriefing Cyber Incidents",
+      "url": "https://konbriefing.com/en-topics/cyber-attacks-2025-cny-argentina.html",
+      "date": "2025-05-16"
+    }
+  ]
+}

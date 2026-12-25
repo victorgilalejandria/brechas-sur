@@ -1,0 +1,31 @@
+{
+  "id": "uy-antel-tuid-2026",
+  "entity": "Antel / Plataforma de identidad digital TuID",
+  "entitySlug": "antel-tuid-uruguay",
+  "entityType": "publico",
+  "country": "UY",
+  "sector": "telecomunicaciones",
+  "incidentDate": "2026-05",
+  "disclosureDate": "2026-05-27",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "threatActor": "DeadPresidents / PampaLeaks (reivindicaciones reportadas)",
+  "affectedCountLabel": "Miles de cuentas de usuario y registros de verificación",
+  "exposedData": ["identidad", "biometricos", "contacto", "credenciales"],
+  "summary": "Incidentes de seguridad y filtraciones vinculadas a la plataforma de identidad digital TuID de la estatal Antel y subsidiarias regionales en Uruguay, exponiendo cuentas y datos de verificación.",
+  "details": "La exposición afectó a servicios vinculados a la autenticación ciudadana y despertó pedidos de informes y debates parlamentarios sobre la resiliencia de la infraestructura estatal de identidad digital en Uruguay.",
+  "officialResponse": "El episodio derivó en revisiones técnicas, intervención de equipos de respuesta estatal (CERTuy / AGESIC) y discusión legislativa sobre auditorías de ciberseguridad.",
+  "recommendations": [
+    "Si utilizás TuID o servicios de Antel, renová tu contraseña y verificá el historial de accesos a tu identidad digital.",
+    "Mantené activo un segundo factor independiente en tus trámites de gub.uy y cuentas bancarias."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "Latin American Cybercriminals Target Government and Digital Identity Data (2026)",
+      "publisher": "Aviatrix Threat Research Center",
+      "url": "https://aviatrix.ai/threat-research-center/latin-american-cybercriminals-government-data-2026/",
+      "date": "2026-05-30"
+    }
+  ]
+}

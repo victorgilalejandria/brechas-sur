@@ -1,0 +1,31 @@
+{
+  "id": "ar-program-consultores-pgm-2026",
+  "entity": "Program Consultores S.A. (Plataforma PGM — +250 municipios)",
+  "entitySlug": "program-consultores-pgm",
+  "entityType": "proveedor",
+  "country": "AR",
+  "sector": "tecnologia",
+  "incidentDate": "2026-10",
+  "disclosureDate": "2026-10-15",
+  "risk": "critico",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "Program Consultores S.A.",
+  "affectedCountLabel": ">250 municipios en al menos 11 provincias",
+  "exposedData": ["fiscales", "identidad", "documentos"],
+  "summary": "Un ataque de ransomware contra el proveedor cordobés Program Consultores S.A. paralizó portales de recaudación, pagos y gestión tributaria en más de 250 municipios argentinos.",
+  "details": "El incidente golpeó la infraestructura de la Plataforma de Gestión Municipal (PGM), dejando fuera de servicio sistemas de cobro de tasas, emisión de boletas y expedientes locales en municipios distribuidos en al menos 11 provincias. El caso expuso el riesgo sistémico de la concentración de software municipal tercerizado sin segmentación ni planes de continuidad independientes.",
+  "officialResponse": "Numerosos municipios declararon prórrogas de vencimientos tributarios mientras el proveedor ejecutó tareas de contención y recuperación de respaldos.",
+  "recommendations": [
+    "Si pagás tasas municipales en jurisdicciones alcanzadas, confirmá los canales oficiales habilitados antes de transferir a cuentas nuevas.",
+    "Desconfiá de boletas o links de pago enviados por WhatsApp con supuestos descuentos por «reapertura del sistema»."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Program Consultores PGM ransomware attack affecting Argentine municipalities",
+      "publisher": "Safeguard",
+      "url": "https://safeguard.sh/resources/blog/program-consultores-pgm-ransomware-argentina-municipalities-october-2026",
+      "date": "2026-10-18"
+    }
+  ]
+}

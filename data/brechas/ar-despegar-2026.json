@@ -1,0 +1,43 @@
+{
+  "id": "ar-despegar-2026",
+  "entity": "Despegar",
+  "entitySlug": "despegar",
+  "entityType": "privado",
+  "country": "AR",
+  "affectedCountries": ["AR", "BR", "CL", "CO", "PE", "UY"],
+  "sector": "turismo",
+  "incidentDate": "2026-11",
+  "disclosureDate": "2026-12-05",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Notificación directa a usuarios alcanzados",
+  "exposedData": ["contacto"],
+  "summary": "La plataforma de viajes Despegar notificó a personas usuarias sobre un acceso no autorizado que expuso datos de contacto.",
+  "details": "La compañía informó a clientes afectados sobre el acceso indebido a información de contacto, un tipo de exposición que suele ser aprovechada en temporada alta de vacaciones para enviar confirmaciones falsas de vuelos, hoteles o pedidos de reemisión de pasajes.",
+  "officialResponse": "Despegar notificó directamente a los usuarios involucrados y comunicó medidas de contención y monitoreo.",
+  "recommendations": [
+    "Verificá cualquier cambio de vuelo, reembolso o pago pendiente únicamente desde la app oficial o iniciando sesión manualmente en despegar.com.",
+    "Cambiá tu contraseña si la compartías con otras plataformas y activá 2FA en tu correo asociado."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Despegar sufre ciberataque y alerta a clientes por posible robo de datos de contacto",
+      "publisher": "Rosario Finanzas",
+      "url": "https://rosariofinanzas.ar/noticias/despegar-sufre-ciberataque-y-alerta-a-clientes-por-posible-robo-de-datos-de-contacto",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "Filtración de datos de Despegar y recomendaciones frente a estafas",
+      "publisher": "Turismo y Derecho",
+      "url": "https://www.turismoyderecho.com.ar/filtracion-de-datos-de-despegar-estafas/",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Despegar avisa sobre filtración de datos de sus pasajeros",
+      "publisher": "InfoViajera",
+      "url": "https://www.infoviajera.com/2026/12/atentos-la-gigante-despegar-avisa-sobre-filtracion-de-datos-de-sus-pasajeros/",
+      "date": "2026-12-06"
+    }
+  ]
+}

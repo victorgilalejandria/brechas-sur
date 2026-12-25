@@ -1,0 +1,42 @@
+{
+  "id": "pe-dirin-leaks-2025",
+  "entity": "Dirección de Inteligencia de la Policía Nacional del Perú (caso «Dirin Leaks»)",
+  "entitySlug": "dirin-pnp-peru",
+  "entityType": "publico",
+  "country": "PE",
+  "sector": "seguridad",
+  "incidentDate": "2025-09",
+  "disclosureDate": "2025-09-10",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Documentación reservada de inteligencia y seguridad",
+  "exposedData": ["documentos", "identidad", "laborales"],
+  "summary": "Vulneración de sistemas de la Dirección de Inteligencia de la Policía Nacional del Perú (PNP) conocida como «Dirin Leaks», con filtración de protocolos de seguridad presidencial e información sensible de agentes.",
+  "details": "Considerado uno de los incidentes institucionales más graves de la región en 2025, la filtración expuso documentación operativa reservada y datos de personal policial y de seguridad del Estado, generando una profunda crisis de ciberseguridad nacional en Perú.",
+  "officialResponse": "Las autoridades peruanas iniciaron investigaciones penales y auditorías internas de emergencia junto con la Secretaría de Gobierno y Transformación Digital.",
+  "recommendations": [
+    "Organismos estatales deben auditar accesos privilegiados, segmentación de redes clasificadas y rotación forzosa de credenciales.",
+    "El personal alcanzado debe reforzar la seguridad de sus cuentas personales y comunicaciones."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Dirin Leaks: crónica de una filtración escandalosa",
+      "publisher": "ComputerWeekly en Español",
+      "url": "https://www.computerweekly.com/es/cronica/Diri-Leaks-cronica-de-una-filtracion-escandalosa",
+      "date": "2025-09-15"
+    },
+    {
+      "title": "Dirin Leaks: filtran documentos clasificados de la Policía Nacional del Perú",
+      "publisher": "La Tercera",
+      "url": "https://www.latercera.com/mundo/noticia/dirin-leaks-filtran-documentos-clasificados-de-la-policia-nacional-del-peru/",
+      "date": "2025-09-12"
+    },
+    {
+      "title": "DIRIN Leaks — documentación de contexto y cronología",
+      "publisher": "Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/DIRIN_Leaks",
+      "date": "2025-09-20"
+    }
+  ]
+}

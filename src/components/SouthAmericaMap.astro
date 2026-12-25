@@ -1,0 +1,298 @@
+---
+import { COUNTRIES } from '../lib/catalog';
+import { getBreachesForCountry } from '../lib/breaches';
+import {
+  MAP_VIEWBOX,
+  SOUTH_AMERICA_CONTEXT,
+  SOUTH_AMERICA_COUNTRIES,
+} from '../data/south-america-map';
+
+const enriched = SOUTH_AMERICA_COUNTRIES.map((mc) => {
+  const list = getBreachesForCountry(mc.code);
+  const critical = list.filter((b) => b.risk === 'critico').length;
+  const tier = list.length === 0 ? 0 : list.length <= 2 ? 1 : list.length <= 5 ? 2 : 3;
+  return {
+    ...mc,
+    name: COUNTRIES[mc.code].shortName,
+    count: list.length,
+    critical,
+    tier,
+  };
+});
+
+// Fine-tune narrow/small country labels so they sit cleanly in ocean space with a leader line
+const labelOffsets: Record<string, { dx: number; dy: number }> = {
+  CL: { dx: -22, dy: 4 },
+  EC: { dx: -22, dy: 2 },
+  UY: { dx: 24, dy: 10 },
+};
+
+const labels = enriched.map((c) => {
+  const offset = labelOffsets[c.code] || { dx: 0, dy: 0 };
+  const tx = Number((c.labelX + offset.dx).toFixed(1));
+  const ty = Number((c.labelY + offset.dy).toFixed(1));
+  const hasLeader = offset.dx !== 0 || offset.dy !== 0;
+  return { ...c, tx, ty, offset, hasLeader };
+});
+---
+
+<div class="map-card">
+  <div class="map-head">
+    <div>
+      <p class="map-title">Mapa regional</p>
+      <p class="map-sub" id="map-readout">Seleccioná un país para filtrar el registro</p>
+    </div>
+    <div class="map-legend" aria-label="Escala de intensidad de brechas">
+      <span class="legend-caption">Fichas</span>
+      <span class="legend-swatch tier-0" title="0 fichas"></span>
+      <span class="legend-swatch tier-1" title="1–2 fichas"></span>
+      <span class="legend-swatch tier-2" title="3–5 fichas"></span>
+      <span class="legend-swatch tier-3" title="6 o más fichas"></span>
+    </div>
+  </div>
+
+  <div class="map-stage">
+    <svg
+      viewBox={MAP_VIEWBOX}
+      class="sa-map"
+      role="img"
+      aria-label="Mapa interactivo de brechas de seguridad en Sudamérica"
+    >
+      <g class="map-context-layer" aria-hidden="true">
+        {SOUTH_AMERICA_CONTEXT.map((ctx) => (
+          <path d={ctx.path} class="map-context-land" />
+        ))}
+      </g>
+
+      <g class="map-countries-layer">
+        {enriched.map((c) => (
+          <a
+            href={`/brechas/?pais=${c.code}`}
+            class:list={['map-country', `tier-${c.tier}`]}
+            data-map-name={c.name}
+            data-map-code={c.code}
+            data-map-count={c.count}
+            data-map-critical={c.critical}
+            aria-label={`${c.name}: ${c.count} ${c.count === 1 ? 'ficha' : 'fichas'}`}
+          >
+            <path d={c.path} class="country-shape" />
+          </a>
+        ))}
+      </g>
+
+      <g class="map-labels-layer" aria-hidden="true">
+        {labels.map((c) => (
+          <>
+            {c.hasLeader && (
+              <line
+                x1={c.labelX}
+                y1={c.labelY}
+                x2={c.tx + (c.offset.dx < 0 ? 10 : -10)}
+                y2={c.ty - 3}
+                class="map-leader"
+              />
+            )}
+            <text x={c.tx} y={c.ty} text-anchor="middle" class="map-code">
+              {c.code}
+            </text>
+          </>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <div class="map-chips">
+    {enriched
+      .filter((c) => c.count > 0)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6)
+      .map((c) => (
+        <a href={`/brechas/?pais=${c.code}`} class="tag map-chip">
+          <span class="chip-code">{c.code}</span>
+          <span>{c.name}</span>
+          <span class="chip-num">{c.count}</span>
+        </a>
+      ))}
+  </div>
+</div>
+
+<style>
+  .map-card {
+    --map-border: light-dark(#ffffff, #141311);
+    --map-context: light-dark(#e9e6e0, #23211e);
+    --map-tier-0: light-dark(#e3dfd8, #282522);
+    --map-tier-1: light-dark(#f0b7b1, #5a2a26);
+    --map-tier-2: light-dark(#dc6b60, #9a3730);
+    --map-tier-3: light-dark(#c32a21, #e8584d);
+    --map-halo: light-dark(rgba(255, 255, 255, 0.88), rgba(14, 13, 12, 0.88));
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+
+  .map-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .map-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .map-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    min-height: 1.4em;
+  }
+
+  .map-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .legend-caption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 3px;
+  }
+
+  .legend-swatch {
+    width: 12px;
+    height: 8px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .legend-swatch.tier-0 { background: var(--map-tier-0); }
+  .legend-swatch.tier-1 { background: var(--map-tier-1); }
+  .legend-swatch.tier-2 { background: var(--map-tier-2); }
+  .legend-swatch.tier-3 { background: var(--map-tier-3); }
+
+  .map-stage {
+    position: relative;
+    padding: 4px 0 8px;
+  }
+
+  .sa-map {
+    width: 100%;
+    max-height: 335px;
+    display: block;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .map-context-land {
+    fill: var(--map-context);
+    stroke: var(--map-border);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+
+  .map-country .country-shape {
+    stroke: var(--map-border);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: fill 0.16s var(--ease), stroke 0.16s var(--ease), filter 0.16s var(--ease);
+  }
+
+  .map-country.tier-0 .country-shape { fill: var(--map-tier-0); }
+  .map-country.tier-1 .country-shape { fill: var(--map-tier-1); }
+  .map-country.tier-2 .country-shape { fill: var(--map-tier-2); }
+  .map-country.tier-3 .country-shape { fill: var(--map-tier-3); }
+
+  .map-country:hover .country-shape,
+  .map-country:focus-visible .country-shape {
+    filter: brightness(1.16);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  .map-country:focus-visible {
+    outline: none;
+  }
+
+  .map-leader {
+    stroke: var(--muted);
+    stroke-width: 0.9;
+    stroke-dasharray: 2 2;
+    pointer-events: none;
+  }
+
+  .map-code {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--map-halo);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .map-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .map-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+  }
+
+  .chip-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .chip-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const readout = document.getElementById('map-readout');
+    if (!readout) return;
+    const defaultText = readout.textContent;
+    document.querySelectorAll('.map-country').forEach((el) => {
+      const show = () => {
+        const name = el.getAttribute('data-map-name');
+        const count = Number(el.getAttribute('data-map-count') || '0');
+        const crit = Number(el.getAttribute('data-map-critical') || '0');
+        const word = count === 1 ? 'ficha' : 'fichas';
+        readout.textContent = crit > 0
+          ? `${name}: ${count} ${word} (${crit} críticas)`
+          : `${name}: ${count} ${word}`;
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('focus', show);
+      el.addEventListener('mouseleave', () => { readout.textContent = defaultText; });
+      el.addEventListener('blur', () => { readout.textContent = defaultText; });
+    });
+  })();
+</script>

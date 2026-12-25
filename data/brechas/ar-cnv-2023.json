@@ -1,0 +1,38 @@
+{
+  "id": "ar-cnv-2023",
+  "entity": "Comisión Nacional de Valores (CNV)",
+  "entitySlug": "cnv-argentina",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "finanzas",
+  "incidentDate": "2023-06",
+  "disclosureDate": "2023-06-09",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "Medusa",
+  "affectedCountLabel": "~1,5 TB (~500.000 documentos internos y regulatorios)",
+  "affectedRecordsApprox": 500000,
+  "exposedData": ["documentos", "fiscales", "contacto"],
+  "summary": "El regulador del mercado de capitales argentino sufrió un ataque de ransomware atribuido a Medusa, con exfiltración y publicación de cerca de 1,5 TB de expedientes, correos y comunicaciones con entidades reguladas.",
+  "details": "Los atacantes cifraron equipos internos y exigieron un rescate en criptomonedas. Ante la negativa del organismo, el grupo liberó los archivos exfiltrados, que incluían expedientes administrativos, reportes de agentes del mercado y correspondencia institucional.",
+  "officialResponse": "La CNV desconectó sistemas afectados, habilitó canales de contingencia para la Autopista de la Información Financiera, no pagó el rescate y radicó denuncias ante la Justicia.",
+  "recommendations": [
+    "Empresas emisoras y agentes regulados deben monitorear campañas de phishing corporativo (BEC) que citen expedientes reales de la CNV.",
+    "Verificá cualquier notificación regulatoria directamente en los portales oficiales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ransomware Medusa ataca a la Comisión Nacional de Valores de Argentina",
+      "publisher": "ESET WeLiveSecurity",
+      "url": "https://www.eset.com/blog/es/empresas/panorama-amenazas/ransomware-medusa-ataca-comision-nacional-valores-argentina/",
+      "date": "2023-06-15"
+    },
+    {
+      "title": "Ciberataque a la CNV: no se pagó el rescate y los hackers liberaron información sensible",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/economia/2023/06/28/ciberataque-a-la-cnv-no-se-pago-el-rescate-y-los-hackers-liberaron-informacion-sensible-sobre-el-mercado/",
+      "date": "2023-06-28"
+    }
+  ]
+}

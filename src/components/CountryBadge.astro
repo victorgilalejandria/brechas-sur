@@ -1,0 +1,24 @@
+---
+import type { CountryCode } from '../lib/types';
+import { COUNTRIES } from '../lib/catalog';
+
+interface Props {
+  code: CountryCode;
+  href?: string;
+}
+
+const { code, href } = Astro.props;
+const info = COUNTRIES[code];
+---
+
+{href ? (
+  <a href={href} class="country-badge" style="text-decoration:none">
+    <span class="country-code">{code}</span>
+    <span>{info.shortName}</span>
+  </a>
+) : (
+  <span class="country-badge">
+    <span class="country-code">{code}</span>
+    <span>{info.shortName}</span>
+  </span>
+)}

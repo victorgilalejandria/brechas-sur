@@ -1,0 +1,45 @@
+{
+  "id": "latam-ifx-networks-2023",
+  "entity": "IFX Networks (proveedor regional de nube y telecomunicaciones)",
+  "entitySlug": "ifx-networks",
+  "entityType": "proveedor",
+  "country": "REG",
+  "affectedCountries": ["CO", "CL", "AR"],
+  "sector": "telecomunicaciones",
+  "incidentDate": "2023-09",
+  "disclosureDate": "2023-09-12",
+  "risk": "critico",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "IFX Networks",
+  "threatActor": "RansomHouse",
+  "affectedCountLabel": "Decenas de ministerios, juzgados y empresas en 3+ países",
+  "exposedData": ["documentos", "identidad", "fiscales"],
+  "summary": "Uno de los ataques de ransomware de mayor impacto sistémico en Sudamérica: el compromiso de máquinas virtuales de IFX Networks paralizó portales gubernamentales y tribunales en Colombia, Mercado Público en Chile y empresas en Argentina.",
+  "details": "El incidente demostró el riesgo de concentración en proveedores de servicios gestionados (MSP) y nubes regionales. Decenas de organismos públicos —incluyendo ministerios y la Rama Judicial de Colombia, así como el sistema de compras públicas de Chile y proveedores de software empresarial en Argentina— sufrieron días de indisponibilidad y exposición operativa.",
+  "officialResponse": "IFX Networks declaró haber activado planes de contención y recuperación; las autoridades de Colombia y Chile abrieron investigaciones y revisaron cláusulas de continuidad de servicios críticos.",
+  "recommendations": [
+    "Organizaciones y organismos públicos deben auditar respaldos fuera de línea (inmutables) y planes de salida independientes de su proveedor de nube.",
+    "Ciudadanos con trámites judiciales o compras públicas pendientes deben validar comunicaciones solo en dominios oficiales restablecidos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ransomware cyber-attack against IFX Networks",
+      "publisher": "INCIBE-CERT",
+      "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/ransomware-cyber-attack-against-ifx-networks",
+      "date": "2023-09-18"
+    },
+    {
+      "title": "Lo que se sabe y lo que no del ciberataque que afectó a Mercado Público en Chile",
+      "publisher": "Interferencia Chile",
+      "url": "https://interferencia.cl/articulos/lo-que-se-sabe-y-lo-que-no-del-ciberataque-que-afecto-mercado-publico-en-chile",
+      "date": "2023-09-15"
+    },
+    {
+      "title": "IFX Networks: ciberataque a la multinacional afecta a pymes y grandes empresas argentinas",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/tecnologia/ifx-networks-ciberataque-multinacional-afecta-pymes-grandes-empresas-argentinas_0_73JfZR8VLr.html",
+      "date": "2023-09-16"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ar-banco-nacion-catamarca-2026",
+  "entity": "Banco de la Nación Argentina (sucursal Catamarca)",
+  "entitySlug": "banco-nacion-argentina",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-03",
+  "risk": "alto",
+  "vector": "acceso-interno",
+  "affectedCountLabel": "Clientes de la sucursal bajo investigación judicial",
+  "exposedData": ["bancarios", "identidad", "contacto"],
+  "summary": "Fuerzas federales allanaron la sucursal Catamarca del Banco Nación en el marco de una investigación por presunta filtración interna de datos bancarios de clientes para fraudes financieros.",
+  "details": "La causa investiga la extracción indebida de información de clientes desde el interior de la entidad para facilitar maniobras de estafa y desvío de fondos, ilustrando el peso de la amenaza interna (insider threat) dentro del sector bancario regional.",
+  "officialResponse": "La investigación quedó en manos de la Justicia Federal con allanamientos y secuestro de dispositivos y registros.",
+  "recommendations": [
+    "Si operás con la sucursal involucrada, revisá tus movimientos recientes, límites de transferencia y alertas push en BNA+.",
+    "Recordá que el banco nunca solicita claves, códigos Token ni transferencias de validación por teléfono o WhatsApp."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "Allanaron la sucursal del Banco Nación en Catamarca por una filtración de datos",
+      "publisher": "El Esquiú",
+      "url": "https://www.elesquiu.com/policiales/2026/12/3/allanaron-la-sucursal-del-banco-nacion-en-catamarca-por-una-filtracion-de-datos-605690.html",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "Investigan una presunta filtración de datos de clientes y allanaron el Banco Nación en Catamarca",
+      "publisher": "Catamarca a Diario",
+      "url": "https://www.catamarcaadiario.com.ar/articulo/investigan-una-presunta-filtracion-de-datos-de-clientes-y-allanaron-el-banco-nacion-en-catamarca.php",
+      "date": "2026-12-03"
+    }
+  ]
+}

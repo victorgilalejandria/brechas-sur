@@ -1,0 +1,31 @@
+{
+  "id": "cl-hospital-clinico-uchile-2026",
+  "entity": "Hospital Clínico de la Universidad de Chile",
+  "entitySlug": "hospital-clinico-uchile",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "salud",
+  "incidentDate": "2026-08",
+  "disclosureDate": "2026-08-19",
+  "risk": "critico",
+  "vector": "ransomware",
+  "threatActor": "Direwolf",
+  "affectedCountLabel": "~240 GB de datos exfiltrados",
+  "exposedData": ["salud", "identidad", "documentos"],
+  "summary": "El Hospital Clínico de la Universidad de Chile sufrió una exfiltración masiva de aproximadamente 240 GB atribuida al grupo cibercriminal Direwolf, comprometiendo la privacidad de pacientes y procesos internos.",
+  "details": "El incidente puso a prueba los protocolos de notificación temprana bajo la Ley Marco de Ciberseguridad de Chile y la coordinación con la Agencia Nacional de Ciberseguridad (ANCI), evidenciando la alta exposición del sector hospitalario frente a grupos de extorsión.",
+  "officialResponse": "Se activaron medidas de contención tecnológica, notificación a las autoridades competentes bajo el marco de la ANCI y resguardo de la continuidad asistencial.",
+  "recommendations": [
+    "Pacientes atendidos en el recinto deben mantenerse atentos a comunicaciones oficiales del hospital y desconfiar de llamados que pidan pagos urgentes o datos bancarios.",
+    "Ante cualquier intento de extorsión o suplantación médica, denunciar ante la PDI (Brigada del Cibercrimen)."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Chile bajo ataque: agosto 2026 rompe todos los récords de ransomware en la historia del país",
+      "publisher": "Cronup",
+      "url": "https://www.cronup.com/chile-bajo-ataque-agosto-2026-rompe-todos-los-records-de-ransomware-en-la-historia-del-pais/",
+      "date": "2026-08-21"
+    }
+  ]
+}

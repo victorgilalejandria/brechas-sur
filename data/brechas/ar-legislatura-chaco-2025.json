@@ -1,0 +1,30 @@
+{
+  "id": "ar-legislatura-chaco-2025",
+  "entity": "Cámara de Diputados de la Provincia del Chaco",
+  "entitySlug": "legislatura-chaco",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2025-07",
+  "disclosureDate": "2025-07-19",
+  "risk": "alto",
+  "vector": "ransomware",
+  "affectedCountLabel": "Portal institucional, base legislativa y sistemas internos",
+  "exposedData": ["documentos", "laborales", "contacto"],
+  "summary": "Un ataque de ransomware afectó a la Legislatura provincial del Chaco, interrumpiendo su sitio oficial, el sistema de seguimiento parlamentario y bases documentales.",
+  "details": "El cifrado de servidores dejó temporalmente inaccesibles herramientas de consulta legislativa y trámites internos, sumándose a una serie de incidentes contra gobiernos y poderes provinciales en Argentina.",
+  "officialResponse": "El organismo activó tareas de recuperación técnica y contención junto a equipos de sistemas provinciales.",
+  "recommendations": [
+    "Si sos proveedor, empleado o presentaste trámites ante la Legislatura, verificá por canales presenciales o telefónicos cualquier comunicación inusual.",
+    "Rotá credenciales si operabas con portales internos afectados."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Cyber attacks in Argentina 2025 — Cámara de Diputados de la Provincia del Chaco",
+      "publisher": "KonBriefing Cyber Incidents",
+      "url": "https://konbriefing.com/en-topics/cyber-attacks-2025-cny-argentina.html",
+      "date": "2025-07-21"
+    }
+  ]
+}

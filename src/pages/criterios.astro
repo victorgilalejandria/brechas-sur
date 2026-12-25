@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { RISK_META, SITE } from '../lib/catalog';
+---
+
+<Layout
+  title="Criterios editoriales y verificación"
+  description="Cómo se verifican, clasifican y corrigen los incidentes en Brechas Sur."
+  currentPath="/criterios/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Metodología</p>
+    <h1>Criterios editoriales y verificación</h1>
+    <p class="lead">
+      La credibilidad de un registro ciudadano depende de reglas estrictas: solo publicamos hechos
+      contrastados con fuentes públicas y nunca amplificamos material filtrado.
+    </p>
+  </header>
+
+  <div class="prose">
+    <h2>1. Qué entra en el registro</h2>
+    <ul>
+      <li>
+        <strong>Incidentes confirmados oficialmente:</strong> notificaciones de la propia entidad,
+        comunicados de autoridades de protección de datos (AAIP, ANPD, ANCI, SIC, URCDP, SPDP) o
+        boletines de equipos CERT/CSIRT nacionales.
+      </li>
+      <li>
+        <strong>Incidentes con cobertura periodística o técnica contrastada:</strong> reportes de
+        medios independientes o investigadores de ciberseguridad con evidencia verificable.
+      </li>
+      <li>
+        <strong>Incidentes en investigación o reivindicados:</strong> se etiquetan explícitamente
+        como <em>En investigación oficial</em> o <em>Reivindicado por atacantes</em> para no
+        presentar hipótesis como certezas cerradas.
+      </li>
+    </ul>
+
+    <h2>2. Qué NO publicamos jamás</h2>
+    <ul>
+      <li>Archivos filtrados, muestras de datos personales, contraseñas ni capturas con datos de terceros.</li>
+      <li>Enlaces a foros de compraventa de datos, canales de Telegram de filtraciones ni direcciones <code>.onion</code>.</li>
+      <li>Rumores no verificados o vulnerabilidades activas aún no corregidas (zero-days sin divulgación coordinada).</li>
+    </ul>
+
+    <h2>3. Niveles de riesgo</h2>
+    <ul>
+      {(['critico', 'alto', 'medio', 'bajo'] as const).map((r) => (
+        <li>
+          <strong>{RISK_META[r].label}:</strong> {RISK_META[r].description}
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="correcciones">4. Correcciones y derecho a réplica</h2>
+    <p>
+      Cualquier persona, investigador o representante de una entidad listada puede solicitar
+      actualizaciones (por ejemplo, publicación del informe forense final, aclaración de alcance o
+      corrección de fechas) abriendo un <em>Pull Request</em> o incidencia en el repositorio abierto
+      de <strong>{SITE.name}</strong>, o mediante el <a href="/avisar/">buzón privado</a>. Todas
+      las modificaciones quedan auditadas en el historial público de Git.
+    </p>
+  </div>
+</Layout>

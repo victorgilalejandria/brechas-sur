@@ -1,0 +1,44 @@
+{
+  "id": "ar-sudamericadata-2025",
+  "entity": "SudamericaData / Work Management",
+  "entitySlug": "sudamericadata",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "tecnologia",
+  "incidentDate": "2025-12",
+  "disclosureDate": "2026-01-12",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": ">1 TB / decenas de millones de registros",
+  "affectedRecordsApprox": 60000000,
+  "exposedData": ["identidad", "fiscales", "laborales", "contacto"],
+  "summary": "Exposición masiva de más de 1 TB de bases de perfiles comerciales y crediticios en Argentina, consolidando millones de registros vinculados a datos fiscales, laborales, automotores y telefonía.",
+  "details": "Considerada una de las mayores filtraciones de información personal en la historia argentina, la brecha comprometió repositorios pertenecientes a una firma intermediaria de perfiles comerciales y crediticios. El volumen incluía cruces masivos de bases con datos equivalentes a registros fiscales (ARCA, ex AFIP), relaciones laborales y salarios (ANSES), propiedad automotor (DNRPA) y líneas móviles, lo que permite construir perfiles hiperdetallados para suplantación de identidad y fraude dirigido.",
+  "officialResponse": "El caso generó alertas de especialistas en ciberseguridad y reavivó el reclamo ante la AAIP y el Congreso sobre el control a intermediarios de datos y la actualización de la Ley 25.326.",
+  "recommendations": [
+    "Revisá periódicamente tu informe en la Central de Deudores del BCRA y en burós crediticios para detectar préstamos o tarjetas no solicitadas.",
+    "Activá doble factor (app autenticadora) en ARCA, Mi ANSES, bancos y billeteras virtuales.",
+    "Desconfiá de llamadas o mensajes que citen tu CUIL, sueldo o patente como supuesta prueba de identidad."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Filtración masiva de datos argentinos: la más grande de la historia",
+      "publisher": "El Economista Argentina",
+      "url": "https://eleconomista.com.ar/actualidad/filtracion-masiva-datos-argentinos-es-mas-grande-historia-n91435",
+      "date": "2026-01-16"
+    },
+    {
+      "title": "Crecen las filtraciones de datos personales: por qué la ciberseguridad dejó de ser un tema solo técnico",
+      "publisher": "Tiempo Argentino",
+      "url": "https://www.tiempoar.com.ar/ta_article/crecen-las-filtraciones-de-datos-personales-por-que-la-ciberseguridad-dejo-de-ser-un-tema-solo-tecnico/",
+      "date": "2026-01-14"
+    },
+    {
+      "title": "La mayor filtración de datos en la historia de Argentina: qué pasó y qué significa",
+      "publisher": "Safe-U",
+      "url": "https://safe-u.com/blog/la-mayor-filtracion-de-datos-en-la-historia-de-argentina-que-paso-y-que-significa-para-la-seguridad-nacional/",
+      "date": "2026-01-15"
+    }
+  ]
+}

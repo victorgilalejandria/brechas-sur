@@ -1,0 +1,33 @@
+{
+  "id": "ar-esquelesquad-2026",
+  "entity": "Portales estatales y universitarios (caso Skull1172 / EsqueleSquad)",
+  "entitySlug": "portales-estatales-ar-esquelesquad",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2026-05",
+  "disclosureDate": "2026-05-18",
+  "risk": "critico",
+  "vector": "credenciales",
+  "threatActor": "Skull1172 / EsqueleSquad",
+  "affectedCountLabel": ">80 millones de registros / ~50 GB",
+  "affectedRecordsApprox": 80000000,
+  "exposedData": ["identidad", "credenciales", "contacto", "documentos"],
+  "summary": "Un actor de amenazas reivindicó y expuso un repositorio consolidado de más de 80 millones de registros y 50 GB afectando a más de 900 dominios gubernamentales, universitarios y de medios en Argentina.",
+  "details": "El conjunto publicado incluyó credenciales y datos asociados a plataformas de autenticación estatales y servicios públicos como ARCA, ANSES, Mi Argentina, GDE (Gestión Documental Electrónica), SUBE, portales de la Ciudad de Buenos Aires (MiBA, AGIP) y plataformas de universidades nacionales, además de correos corporativos estatales, DNI, CUIL y patentes.",
+  "officialResponse": "Se emitieron recomendaciones urgentes de rotación de contraseñas y revisión de accesos en organismos alcanzados y dependencias universitarias.",
+  "recommendations": [
+    "Cambiá de inmediato la contraseña de Mi Argentina, MiBA, cuentas universitarias y cualquier correo donde hayas reutilizado la misma clave.",
+    "Habilitá el segundo factor de autenticación (2FA) en todos los portales estatales y fiscales.",
+    "Ignorá correos o mensajes que pidan «revalidar» tu tarjeta SUBE o clave fiscal mediante enlaces externos."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Nueva filtración masiva de datos en Argentina: ARCA, ANSES y organismos bajo la mira",
+      "publisher": "DEF Online",
+      "url": "https://defonline.com.ar/seguridad/nueva-filtracion-masiva-de-datos-en-argentina-arca-anses-y-cronica-bajo-la-mira/",
+      "date": "2026-05-19"
+    }
+  ]
+}

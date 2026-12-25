@@ -1,0 +1,50 @@
+{
+  "id": "bo-entidades-publicas-cooperativas-2025",
+  "entity": "Entidades estatales, UAGRM y operadora Viva en Bolivia (oleada 2025–2026)",
+  "entitySlug": "entidades-bolivia-2026",
+  "entityType": "publico",
+  "country": "BO",
+  "sector": "estado",
+  "incidentDate": "2026-11",
+  "disclosureDate": "2026-12-03",
+  "risk": "critico",
+  "vector": "credenciales",
+  "threatActor": "KonataIzumiLeaks / MortemTeam",
+  "affectedCountLabel": "4 entidades estatales, >300.000 registros de UAGRM y base atribuida a Viva",
+  "affectedRecordsApprox": 300000,
+  "exposedData": ["identidad", "contacto", "documentos", "credenciales"],
+  "summary": "Oleada de filtraciones en Bolivia que afectó a cuatro instituciones estatales (Senarecom, Cancillería, Ejército y Senado), a más de 300.000 estudiantes de la UAGRM y a una base atribuida a la telefónica Viva, sumada al incidente previo admitido por Agetic.",
+  "details": "Entre octubre de 2025 y diciembre de 2026 se documentaron múltiples brechas de alto impacto en Bolivia: primero la admisión por parte de Agetic de una filtración documental ligada a credenciales comprometidas; luego la denuncia de robo y venta de datos de cuatro entidades públicas en noviembre de 2026; y finalmente en diciembre de 2026 la exposición de más de 300.000 registros universitarios de la UAGRM y una base de líneas móviles, IMEI y facturación atribuida a Viva (BoliviaLeaks2026).",
+  "officialResponse": "Agetic reconoció el incidente previo como falla por credenciales comprometidas, mientras entidades afectadas y colectivos locales como Hacking Bolivia emitieron alertas sobre la falta de monitoreo y endurecimiento.",
+  "recommendations": [
+    "Estudiantes de la UAGRM, clientes de Viva y usuarios de portales públicos bolivianos deben cambiar contraseñas reutilizadas y activar 2FA.",
+    "Extremá precaución frente a intentos de suplantación de chip (SIM swapping) o mensajes que mencionen tu número de línea y facturación."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Denuncian robo y venta de datos de cuatro páginas estatales de Bolivia en la dark web",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/america/america-latina/2026/11/17/denuncian-robo-y-venta-de-datos-de-cuatro-paginas-estatales-de-bolivia-en-la-dark-web/",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Grupo Konata se atribuye filtración de datos de 300.000 universitarios en Santa Cruz (UAGRM)",
+      "publisher": "Los Tiempos (Bolivia)",
+      "url": "https://www.lostiempos.com/actualidad/seguridad/20261203/grupo-konata-se-atribuye-filtracion-datos-300000-universitarios-santa",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "BoliviaLeaks2026: venden datos atribuidos a Viva y su muestra parece auténtica",
+      "publisher": "El País (Bolivia)",
+      "url": "https://elpais.bo/nacional/20261223_bolivialeaks2026-konata-vende-datos-de-viva-y-su-muestra-parece-autentica.html",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Agetic admite filtración de documentos pero asegura que son de bajo riesgo",
+      "publisher": "Agencia de Noticias Fides (ANF)",
+      "url": "https://www.noticiasfides.com/nacional/seguridad/agetic-admite-filtracion-de-documentos-pero-asegura-que-son-de-bajo-riesgo",
+      "date": "2025-10-15"
+    }
+  ]
+}

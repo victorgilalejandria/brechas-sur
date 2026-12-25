@@ -1,0 +1,282 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/catalog';
+import { getAllBreaches, getSupplyChainBreaches } from '../lib/breaches';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const totalBreaches = getAllBreaches().length;
+const supplyCount = getSupplyChainBreaches().length;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('brechas-sur-tema');
+          if (saved === 'claro' || saved === 'oscuro') {
+            document.documentElement.setAttribute('data-tema', saved);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only">Ir al contenido principal</a>
+
+    <div class="app-shell">
+      <header class="mobile-bar">
+        <a href="/" class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="currentColor" fill-opacity="0.08" />
+            <path d="M16 5L25 9.5V16.5C25 22 21.2 26 16 27.5C10.8 26 7 22 7 16.5V9.5L16 5Z" stroke="var(--accent)" stroke-width="2.2" />
+            <path d="M11 16H21M16 11V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-sub">Argentina &amp; Sudamérica</span>
+          </span>
+        </a>
+        <button type="button" class="menu-toggle" id="open-menu" aria-controls="sidebar-nav" aria-expanded="false">
+          Menú
+        </button>
+      </header>
+
+      <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+      <aside class="sidebar" id="sidebar-nav" aria-label="Navegación principal">
+        <a href="/" class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="currentColor" fill-opacity="0.08" />
+            <path d="M16 5L25 9.5V16.5C25 22 21.2 26 16 27.5C10.8 26 7 22 7 16.5V9.5L16 5Z" stroke="var(--accent)" stroke-width="2.2" />
+            <path d="M11 16H21M16 11V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="2.2" fill="var(--accent)" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-sub">Argentina &amp; Sudamérica</span>
+          </span>
+        </a>
+
+        <nav>
+          <div class="nav-group">
+            <p class="nav-label">Registro</p>
+            <ul class="nav-list">
+              <li>
+                <a href="/" class:list={['nav-link', { active: isActive('/') }]}>
+                  <span>Portada</span>
+                </a>
+              </li>
+              <li>
+                <a href="/brechas/" class:list={['nav-link', { active: isActive('/brechas') || isActive('/brecha/') }]}>
+                  <span>Todas las brechas</span>
+                  <span class="nav-pill">{totalBreaches}</span>
+                </a>
+              </li>
+              <li>
+                <a href="/entidades/" class:list={['nav-link', { active: isActive('/entidades') }]}>
+                  <span>Entidades</span>
+                </a>
+              </li>
+              <li>
+                <a href="/proveedores/" class:list={['nav-link', { active: isActive('/proveedores') }]}>
+                  <span>Cadena de suministro</span>
+                  <span class="nav-pill">{supplyCount}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="nav-group">
+            <p class="nav-label">Análisis y ciudadanía</p>
+            <ul class="nav-list">
+              <li>
+                <a href="/estadisticas/" class:list={['nav-link', { active: isActive('/estadisticas') }]}>
+                  <span>Estadísticas y leyes</span>
+                </a>
+              </li>
+              <li>
+                <a href="/guias/" class:list={['nav-link', { active: isActive('/guias') }]}>
+                  <span>Guías de acción</span>
+                </a>
+              </li>
+              <li>
+                <a href="/mis-entidades/" class:list={['nav-link', { active: isActive('/mis-entidades') }]}>
+                  <span>Mis entidades</span>
+                  <span class="nav-pill" id="nav-watch-count">0</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="nav-group">
+            <p class="nav-label">Proyecto abierto</p>
+            <ul class="nav-list">
+              <li>
+                <a href="/criterios/" class:list={['nav-link', { active: isActive('/criterios') }]}>
+                  <span>Criterios</span>
+                </a>
+              </li>
+              <li>
+                <a href="/manifiesto/" class:list={['nav-link', { active: isActive('/manifiesto') }]}>
+                  <span>Manifiesto</span>
+                </a>
+              </li>
+              <li>
+                <a href="/conectar/" class:list={['nav-link', { active: isActive('/conectar') }]}>
+                  <span>MCP, RSS y datos</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="/avisar/" class="sidebar-cta">Avisar en privado</a>
+          <button type="button" class="theme-btn" id="theme-toggle">
+            <span>Tema</span>
+            <span id="theme-label">Sistema</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <main id="contenido" class="container">
+          <slot />
+        </main>
+
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <div>
+              <strong>{SITE.name}</strong> · Registro ciudadano independiente bajo licencia MIT. Nunca alojamos datos filtrados.
+            </div>
+            <div class="footer-links">
+              <a href="/criterios/">Criterios</a>
+              <a href="/datos/brechas.json">JSON</a>
+              <a href="/datos/brechas.csv">CSV</a>
+              <a href="/rss.xml">RSS</a>
+              <a href="/conectar/">MCP</a>
+              <a href="/avisar/">Avisar</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        // Mobile drawer
+        const sidebar = document.getElementById('sidebar-nav');
+        const backdrop = document.getElementById('drawer-backdrop');
+        const openBtn = document.getElementById('open-menu');
+        const closeMenu = () => {
+          sidebar?.classList.remove('open');
+          backdrop?.classList.remove('open');
+          openBtn?.setAttribute('aria-expanded', 'false');
+        };
+        openBtn?.addEventListener('click', () => {
+          const opening = !sidebar?.classList.contains('open');
+          sidebar?.classList.toggle('open', opening);
+          backdrop?.classList.toggle('open', opening);
+          openBtn.setAttribute('aria-expanded', String(opening));
+        });
+        backdrop?.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMenu();
+        });
+
+        // Theme cycle: sistema -> claro -> oscuro
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeLabel = document.getElementById('theme-label');
+        const labels = { '': 'Sistema', claro: 'Claro', oscuro: 'Oscuro' };
+        const applyTheme = (val) => {
+          if (val) {
+            document.documentElement.setAttribute('data-tema', val);
+            try { localStorage.setItem('brechas-sur-tema', val); } catch {}
+          } else {
+            document.documentElement.removeAttribute('data-tema');
+            try { localStorage.removeItem('brechas-sur-tema'); } catch {}
+          }
+          if (themeLabel) themeLabel.textContent = labels[val] || 'Sistema';
+        };
+        const current = document.documentElement.getAttribute('data-tema') || '';
+        if (themeLabel) themeLabel.textContent = labels[current] || 'Sistema';
+        themeBtn?.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-tema') || '';
+          const next = cur === '' ? 'oscuro' : cur === 'oscuro' ? 'claro' : '';
+          applyTheme(next);
+        });
+
+        // Watchlist ("Mis entidades") global state sync
+        const WATCH_KEY = 'brechas-sur-watchlist';
+        const getWatchlist = () => {
+          try {
+            const raw = localStorage.getItem(WATCH_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch {
+            return [];
+          }
+        };
+        const saveWatchlist = (items) => {
+          try {
+            localStorage.setItem(WATCH_KEY, JSON.stringify(items));
+          } catch {}
+          syncWatchUI(items);
+          window.dispatchEvent(new CustomEvent('watchlist-change', { detail: items }));
+        };
+        const syncWatchUI = (items) => {
+          const set = new Set(items);
+          const countEl = document.getElementById('nav-watch-count');
+          if (countEl) countEl.textContent = String(items.length);
+          document.querySelectorAll('[data-watch-slug]').forEach((btn) => {
+            const slug = btn.getAttribute('data-watch-slug');
+            const label = btn.getAttribute('data-watch-label');
+            const active = slug ? set.has(slug) : false;
+            btn.setAttribute('aria-pressed', String(active));
+            btn.textContent = label
+              ? (active ? `✓ ${label}` : `+ ${label}`)
+              : (active ? 'Siguiendo' : '+ Seguir');
+          });
+        };
+        document.addEventListener('click', (e) => {
+          const target = e.target instanceof Element ? e.target.closest('[data-watch-slug]') : null;
+          if (!target) return;
+          const slug = target.getAttribute('data-watch-slug');
+          if (!slug) return;
+          const list = getWatchlist();
+          const idx = list.indexOf(slug);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(slug);
+          saveWatchlist(list);
+        });
+        syncWatchUI(getWatchlist());
+        window.__brechasWatchlist = { get: getWatchlist, save: saveWatchlist };
+      })();
+    </script>
+  </body>
+</html>

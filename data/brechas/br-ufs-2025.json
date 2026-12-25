@@ -1,0 +1,30 @@
+{
+  "id": "br-ufs-2025",
+  "entity": "Universidad Federal de Sergipe (UFS)",
+  "entitySlug": "universidad-federal-sergipe",
+  "entityType": "publico",
+  "country": "BR",
+  "sector": "educacion",
+  "incidentDate": "2025-03",
+  "disclosureDate": "2025-03-26",
+  "risk": "alto",
+  "vector": "ransomware",
+  "affectedCountLabel": "Cientos de GB de datos internos y académicos",
+  "exposedData": ["identidad", "documentos", "contacto", "laborales"],
+  "summary": "Ataque de ransomware y exfiltración de cientos de gigabytes de archivos institucionales y registros universitarios de la Universidad Federal de Sergipe en Brasil.",
+  "details": "El episodio reflejó el fuerte incremento de ataques de extorsión contra universidades públicas sudamericanas, que suelen custodiar extensas bases de estudiantes, docentes, investigadores y proyectos con presupuestos limitados de ciberseguridad.",
+  "officialResponse": "La institución activó protocolos de contingencia, comunicó el incidente a su comunidad académica y dio intervención a equipos de respuesta a incidentes.",
+  "recommendations": [
+    "Estudiantes y personal deben cambiar contraseñas de portales universitarios y cualquier cuenta donde hayan reutilizado la misma clave.",
+    "Extremar alertas ante correos falsos de becas, reinscripciones o constancias."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "América Latina supera el millón de ataques de ransomware en solo 12 meses, alerta Kaspersky",
+      "publisher": "Kaspersky LATAM",
+      "url": "https://latam.kaspersky.com/about/press-releases/america-latina-supera-el-millon-de-ataques-de-ransomware-en-solo-12-meses-alerta-kaspersky",
+      "date": "2025-04-10"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreachRow from '../components/BreachRow.astro';
+import {
+  COUNTRIES,
+  COUNTRY_ORDER,
+  DATA_GUIDES,
+  ENTITY_TYPE_LABELS,
+  RISK_META,
+  SECTOR_LABELS,
+} from '../lib/catalog';
+import { getAllBreaches, getRegionalStats } from '../lib/breaches';
+
+const breaches = getAllBreaches();
+const stats = getRegionalStats();
+const years = stats.byYear.map((y) => y.year).reverse();
+---
+
+<Layout
+  title="Registro de brechas"
+  description="Buscador y filtros de brechas de seguridad y filtraciones de datos personales en Argentina y Sudamérica."
+  currentPath="/brechas/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Registro público</p>
+    <h1>Todas las brechas</h1>
+    <p class="lead">
+      Buscá por entidad, país, riesgo, sector, tipo de dato comprometido o año. Todos los filtros
+      se reflejan en la URL para compartir consultas exactas.
+    </p>
+
+    <div class="search-box">
+      <label for="f-q" class="sr-only">Buscar</label>
+      <input
+        id="f-q"
+        type="search"
+        class="search-input"
+        placeholder="Filtrar por entidad, resumen, proveedor o actor..."
+        autocomplete="off"
+      />
+      <button type="button" id="f-reset" class="btn">Limpiar</button>
+    </div>
+
+    <div class="filter-grid">
+      <div class="filter-field">
+        <label for="f-pais">País</label>
+        <select id="f-pais" class="filter-select">
+          <option value="">Todos los países</option>
+          {COUNTRY_ORDER.map((code) => (
+            <option value={code}>{COUNTRIES[code].shortName} ({code})</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="f-riesgo">Riesgo</label>
+        <select id="f-riesgo" class="filter-select">
+          <option value="">Todos los niveles</option>
+          {(['critico', 'alto', 'medio', 'bajo'] as const).map((r) => (
+            <option value={r}>{RISK_META[r].label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="f-anio">Año</label>
+        <select id="f-anio" class="filter-select">
+          <option value="">Todos los años</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="f-sector">Sector</label>
+        <select id="f-sector" class="filter-select">
+          <option value="">Todos los sectores</option>
+          {Object.entries(SECTOR_LABELS).map(([k, label]) => (
+            <option value={k}>{label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="f-dato">Dato expuesto</label>
+        <select id="f-dato" class="filter-select">
+          <option value="">Cualquier dato</option>
+          {Object.entries(DATA_GUIDES).map(([k, g]) => (
+            <option value={k}>{g.shortLabel}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="f-tipo">Entidad</label>
+        <select id="f-tipo" class="filter-select">
+          <option value="">Públicas, privadas y proveedores</option>
+          {Object.entries(ENTITY_TYPE_LABELS).map(([k, label]) => (
+            <option value={k}>{label}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+    <p id="results-count" style="margin:0;font-size:14px;color:var(--muted)">
+      Mostrando {breaches.length} de {breaches.length} fichas
+    </p>
+    <div style="display:flex;gap:10px;font-size:13px">
+      <a href="/datos/brechas.json" class="section-link">Descargar JSON</a>
+      <a href="/datos/brechas.csv" class="section-link">Descargar CSV</a>
+    </div>
+  </div>
+
+  <div class="breach-list" id="breach-list">
+    {breaches.map((breach) => <BreachRow breach={breach} />)}
+  </div>
+
+  <div id="empty-state" class="card" hidden style="margin-top:20px;text-align:center;padding:32px">
+    <h3>Sin resultados para esos filtros</h3>
+    <p style="margin-top:8px">
+      Probá ampliar la búsqueda o limpiar los filtros. Si conocés un incidente público que falta en
+      el registro, podés proponerlo por GitHub o mediante el buzón privado.
+    </p>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" id="empty-reset" class="btn btn-primary">Ver todas las brechas</button>
+      <a href="/avisar/" class="btn">Avisar de una brecha</a>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const qEl = document.getElementById('f-q');
+      const paisEl = document.getElementById('f-pais');
+      const riesgoEl = document.getElementById('f-riesgo');
+      const anioEl = document.getElementById('f-anio');
+      const sectorEl = document.getElementById('f-sector');
+      const datoEl = document.getElementById('f-dato');
+      const tipoEl = document.getElementById('f-tipo');
+      const resetBtn = document.getElementById('f-reset');
+      const emptyResetBtn = document.getElementById('empty-reset');
+      const countEl = document.getElementById('results-count');
+      const emptyEl = document.getElementById('empty-state');
+      const rows = Array.from(document.querySelectorAll('[data-breach-row]'));
+
+      const readParams = () => {
+        const p = new URLSearchParams(window.location.search);
+        qEl.value = p.get('q') || '';
+        paisEl.value = (p.get('pais') || '').toUpperCase();
+        riesgoEl.value = p.get('riesgo') || '';
+        anioEl.value = p.get('anio') || '';
+        sectorEl.value = p.get('sector') || '';
+        datoEl.value = p.get('dato') || '';
+        tipoEl.value = p.get('tipo') || '';
+      };
+
+      const syncUrl = () => {
+        const p = new URLSearchParams();
+        if (qEl.value.trim()) p.set('q', qEl.value.trim());
+        if (paisEl.value) p.set('pais', paisEl.value);
+        if (riesgoEl.value) p.set('riesgo', riesgoEl.value);
+        if (anioEl.value) p.set('anio', anioEl.value);
+        if (sectorEl.value) p.set('sector', sectorEl.value);
+        if (datoEl.value) p.set('dato', datoEl.value);
+        if (tipoEl.value) p.set('tipo', tipoEl.value);
+        const qs = p.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState({}, '', nextUrl);
+      };
+
+      const applyFilters = () => {
+        const q = qEl.value.trim().toLowerCase();
+        const pais = paisEl.value;
+        const riesgo = riesgoEl.value;
+        const anio = anioEl.value;
+        const sector = sectorEl.value;
+        const dato = datoEl.value;
+        const tipo = tipoEl.value;
+
+        let visible = 0;
+        for (const row of rows) {
+          const rowCountry = row.getAttribute('data-country') || '';
+          const affected = (row.getAttribute('data-affected-countries') || '').split(',').filter(Boolean);
+          const exposed = (row.getAttribute('data-exposed') || '').split(',').filter(Boolean);
+          const hay = row.getAttribute('data-search') || '';
+
+          const matchQ = !q || hay.includes(q);
+          const matchPais = !pais || rowCountry === pais || affected.includes(pais);
+          const matchRiesgo = !riesgo || row.getAttribute('data-risk') === riesgo;
+          const matchAnio = !anio || row.getAttribute('data-year') === anio;
+          const matchSector = !sector || row.getAttribute('data-sector') === sector;
+          const matchDato = !dato || exposed.includes(dato);
+          const matchTipo = !tipo || row.getAttribute('data-entity-type') === tipo;
+
+          const show = matchQ && matchPais && matchRiesgo && matchAnio && matchSector && matchDato && matchTipo;
+          row.hidden = !show;
+          if (show) visible++;
+        }
+
+        if (countEl) {
+          countEl.textContent = `Mostrando ${visible} de ${rows.length} fichas`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+        syncUrl();
+      };
+
+      const resetAll = () => {
+        qEl.value = '';
+        paisEl.value = '';
+        riesgoEl.value = '';
+        anioEl.value = '';
+        sectorEl.value = '';
+        datoEl.value = '';
+        tipoEl.value = '';
+        applyFilters();
+      };
+
+      [qEl, paisEl, riesgoEl, anioEl, sectorEl, datoEl, tipoEl].forEach((el) => {
+        el?.addEventListener('input', applyFilters);
+        el?.addEventListener('change', applyFilters);
+      });
+      resetBtn?.addEventListener('click', resetAll);
+      emptyResetBtn?.addEventListener('click', resetAll);
+
+      readParams();
+      applyFilters();
+    })();
+  </script>
+</Layout>

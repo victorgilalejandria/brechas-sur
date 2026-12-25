@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreachRow from '../components/BreachRow.astro';
+import SouthAmericaMap from '../components/SouthAmericaMap.astro';
+import { DATA_GUIDES, RISK_META } from '../lib/catalog';
+import { getAllBreaches, getRegionalStats } from '../lib/breaches';
+
+const breaches = getAllBreaches();
+const stats = getRegionalStats();
+const latest = breaches.slice(0, 8);
+const maxYear = Math.max(...stats.byYear.map((y) => y.count), 1);
+const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
+---
+
+<Layout currentPath="/">
+  <section class="hero-split">
+    <div>
+      <p class="eyebrow">Registro ciudadano abierto · MIT</p>
+      <h1>Brechas de seguridad y filtraciones de datos en Argentina y Sudamérica</h1>
+      <p class="lead">
+        Archivo público y verificable de incidentes de ciberseguridad que afectan a personas,
+        empresas y organismos estatales de la región. Sin paywalls, sin rastreadores y sin alojar
+        datos filtrados.
+      </p>
+
+      <form class="search-box" action="/brechas/" method="get" role="search">
+        <label for="home-q" class="sr-only">Buscar entidad, país o tipo de dato</label>
+        <input
+          id="home-q"
+          name="q"
+          type="search"
+          class="search-input"
+          placeholder="Buscar entidad, país, proveedor o actor (ej. RENAPER, Pix, PAMI, DIAN)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <a href="/brechas/?pais=AR" class="tag">Argentina</a>
+        <a href="/brechas/?riesgo=critico" class="tag">Riesgo crítico</a>
+        <a href="/proveedores/" class="tag">Cadena de suministro</a>
+        <a href="/guias/identidad/" class="tag">¿Se filtró tu DNI / CPF?</a>
+      </div>
+    </div>
+
+    <SouthAmericaMap />
+  </section>
+
+  <section class="kpi-grid" aria-label="Resumen del registro">
+    <div class="kpi-card">
+      <div class="kpi-value">{stats.totalBreaches}</div>
+      <div class="kpi-label">Brechas documentadas con fuentes públicas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value accent">{stats.criticalCount}</div>
+      <div class="kpi-label">Incidentes de riesgo crítico</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{stats.countriesCovered}</div>
+      <div class="kpi-label">Países sudamericanos cubiertos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{stats.supplyChainCount}</div>
+      <div class="kpi-label">Casos vía proveedores / terceros</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Últimas brechas registradas</h2>
+      <a href="/brechas/" class="section-link">Ver las {stats.totalBreaches} fichas &rarr;</a>
+    </div>
+    <div class="breach-list">
+      {latest.map((breach) => <BreachRow breach={breach} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Pulso regional</h2>
+      <a href="/estadisticas/" class="section-link">Estadísticas y marco legal &rarr;</a>
+    </div>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr))">
+      <div class="card">
+        <h3>Incidentes por año</h3>
+        <div class="bar-list" style="margin-top:14px">
+          {stats.byYear.map((row) => (
+            <div class="bar-item">
+              <a href={`/brechas/?anio=${row.year}`} class="bar-label" style="text-decoration:none">
+                {row.year}
+              </a>
+              <div class="bar-track">
+                <div class="bar-fill" style={`width:${Math.round((row.count / maxYear) * 100)}%`} />
+              </div>
+              <span class="bar-count">{row.count}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Datos más expuestos</h3>
+        <div class="bar-list" style="margin-top:14px">
+          {stats.byDataType.slice(0, 6).map((row) => (
+            <div class="bar-item">
+              <a href={`/guias/${row.dataType}/`} class="bar-label" style="text-decoration:none">
+                {DATA_GUIDES[row.dataType].shortLabel}
+              </a>
+              <div class="bar-track">
+                <div class="bar-fill" style={`width:${Math.round((row.count / maxData) * 100)}%`} />
+              </div>
+              <span class="bar-count">{row.count}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Qué hacer si tus datos aparecen en una brecha</h2>
+      <a href="/guias/" class="section-link">Ver todas las guías &rarr;</a>
+    </div>
+    <div class="card-grid">
+      {(['identidad', 'bancarios', 'salud', 'credenciales'] as const).map((id) => {
+        const g = DATA_GUIDES[id];
+        return (
+          <a href={`/guias/${id}/`} class="card" style="text-decoration:none;display:block">
+            <p class="eyebrow" style="margin-bottom:4px">{RISK_META[g.severity].label}</p>
+            <h3>{g.shortLabel}</h3>
+            <p style="margin-top:6px">{g.summary}</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="callout">
+      <strong>Proyecto comunitario y código abierto:</strong> cada ficha vive como un archivo JSON
+      auditado en Git. Podés proponer incidentes públicos mediante <em>Pull Request</em>, consultar
+      el dataset en <a href="/datos/brechas.json">JSON</a> / <a href="/datos/brechas.csv">CSV</a>,
+      conectar asistentes por <a href="/conectar/">MCP</a> o enviar un{' '}
+      <a href="/avisar/">aviso cifrado de extremo a extremo</a>.
+    </div>
+  </section>
+</Layout>

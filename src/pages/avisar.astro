@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import publicKey from '../data/tip-public-key.json';
+import { SITE } from '../lib/catalog';
+---
+
+<Layout
+  title="Avisar en privado"
+  description="Canal cifrado en el navegador para avisar sobre brechas de seguridad en Argentina y Sudamérica sin nombre ni correo."
+  currentPath="/avisar/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Cifrado de extremo a extremo en el navegador</p>
+    <h1>Avisar en privado</h1>
+    <p class="lead">
+      Si conocés un incidente público que falta en el registro o una aclaración verificable, podés
+      enviar un aviso cifrado directamente desde tu navegador (AES-256-GCM + RSA-OAEP) sin indicar
+      nombre ni correo.
+    </p>
+  </header>
+
+  <div class="callout">
+    <strong>Importante:</strong> nunca adjuntes ni pegues datos personales de víctimas, contraseñas
+    ni enlaces a descargas de bases filtradas. Si el incidente ya es público y tenés la fuente,
+    también podés abrir un <em>Pull Request</em> directo en el repositorio Git de{' '}
+    <strong>{SITE.name}</strong>.
+  </div>
+
+  <form id="tip-form" class="card" style="margin-top:20px;max-width:720px">
+    <div id="tip-compose">
+      <div class="filter-field" style="margin-bottom:14px">
+        <label for="tip-country">País o ámbito (opcional)</label>
+        <select id="tip-country" class="filter-select">
+          <option value="AR">Argentina (AR)</option>
+          <option value="BR">Brasil (BR)</option>
+          <option value="CL">Chile (CL)</option>
+          <option value="CO">Colombia (CO)</option>
+          <option value="PE">Perú (PE)</option>
+          <option value="UY">Uruguay (UY)</option>
+          <option value="PY">Paraguay (PY)</option>
+          <option value="EC">Ecuador (EC)</option>
+          <option value="BO">Bolivia (BO)</option>
+          <option value="REG">Regional / múltiples países</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="tip-text">Detalle del aviso y fuentes públicas</label>
+        <textarea
+          id="tip-text"
+          rows="7"
+          minlength="25"
+          maxlength="4000"
+          class="search-input"
+          style="width:100%;resize:vertical;line-height:1.5"
+          placeholder="Indicá la entidad, fecha aproximada, qué tipo de datos se expusieron y los enlaces públicos que respaldan el caso..."
+          required
+        ></textarea>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:12.5px;color:var(--muted)">
+        <span id="tip-hint">Mínimo 25 caracteres · Solo texto</span>
+        <span id="tip-chars">0 / 4.000</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button type="submit" id="tip-submit" class="btn btn-accent" disabled>
+          Cifrar y enviar aviso
+        </button>
+        <span id="tip-status" style="font-size:13px;color:var(--muted)" role="status"></span>
+      </div>
+    </div>
+
+    <div id="tip-receipt" hidden>
+      <h3>Aviso cifrado correctamente</h3>
+      <p id="tip-receipt-msg" style="margin-top:8px"></p>
+      <div id="tip-offline-box" hidden style="margin-top:14px">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px">
+          Esta instancia está desplegada en modo estático sin el Worker de recepción activo
+          (<code>/api/aviso</code>). Tu mensaje ya fue cifrado localmente con la clave pública
+          RSA-OAEP; podés copiar el paquete cifrado abajo o desplegar el Worker incluido en
+          <code>worker/</code>:
+        </p>
+        <pre id="tip-cipher-preview" style="max-height:160px;word-break:break-all;white-space:pre-wrap"></pre>
+        <button type="button" id="tip-copy" class="btn btn-sm" style="margin-top:8px">
+          Copiar paquete cifrado (Base64)
+        </button>
+      </div>
+      <div style="margin-top:16px">
+        <button type="button" id="tip-another" class="btn">Enviar otro aviso</button>
+      </div>
+    </div>
+  </form>
+
+  <section class="section prose">
+    <h2>Cómo funciona el cifrado</h2>
+    <p>
+      Antes de salir de tu navegador, el texto se cifra con una clave simétrica efímera{' '}
+      <strong>AES-256-GCM</strong> generada vía Web Crypto API. Esa clave se envuelve con la clave
+      pública <strong>RSA-OAEP (4096 bits, SHA-256)</strong> del proyecto, de modo que ningún
+      intermediario —ni siquiera el servidor que recibe el paquete— puede leer el contenido sin la
+      clave privada fuera de línea.
+    </p>
+    <p>
+      Si desplegás tu propia instancia de Brechas Sur, ejecutá <code>npm run keygen</code> para
+      generar tu propio par de claves antes de habilitar el buzón en producción.
+    </p>
+  </section>
+
+  <script is:inline define:vars={{ publicKeyJwk: publicKey }}>
+    (() => {
+      const form = document.getElementById('tip-form');
+      const compose = document.getElementById('tip-compose');
+      const receipt = document.getElementById('tip-receipt');
+      const receiptMsg = document.getElementById('tip-receipt-msg');
+      const offlineBox = document.getElementById('tip-offline-box');
+      const cipherPreview = document.getElementById('tip-cipher-preview');
+      const copyBtn = document.getElementById('tip-copy');
+      const anotherBtn = document.getElementById('tip-another');
+      const countryEl = document.getElementById('tip-country');
+      const textEl = document.getElementById('tip-text');
+      const submitBtn = document.getElementById('tip-submit');
+      const hintEl = document.getElementById('tip-hint');
+      const charsEl = document.getElementById('tip-chars');
+      const statusEl = document.getElementById('tip-status');
+
+      const cryptoOk = Boolean(window.crypto && window.crypto.subtle);
+      let lastBase64 = '';
+
+      const updateState = () => {
+        const len = textEl.value.trim().length;
+        charsEl.textContent = `${textEl.value.length} / 4.000`;
+        if (!cryptoOk) {
+          submitBtn.disabled = true;
+          statusEl.textContent = 'Web Crypto requiere HTTPS o localhost para cifrar el mensaje.';
+          return;
+        }
+        const rem = 25 - len;
+        hintEl.textContent = rem > 0 ? `Faltan ${rem} caracteres` : 'Listo para cifrar localmente';
+        submitBtn.disabled = rem > 0 || textEl.value.length > 4000;
+      };
+
+      textEl?.addEventListener('input', updateState);
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitBtn.disabled) return;
+        submitBtn.disabled = true;
+        statusEl.textContent = 'Cifrando en tu navegador...';
+
+        try {
+          const payload = JSON.stringify({
+            country: countryEl.value,
+            message: textEl.value.trim(),
+            sentAt: new Date().toISOString(),
+          });
+
+          const pub = await crypto.subtle.importKey(
+            'jwk',
+            publicKeyJwk,
+            { name: 'RSA-OAEP', hash: 'SHA-256' },
+            false,
+            ['wrapKey'],
+          );
+          const aesKey = await crypto.subtle.generateKey(
+            { name: 'AES-GCM', length: 256 },
+            true,
+            ['encrypt'],
+          );
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const encoded = new TextEncoder().encode(payload);
+          const [wrapped, encrypted] = await Promise.all([
+            crypto.subtle.wrapKey('raw', aesKey, pub, 'RSA-OAEP'),
+            crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded),
+          ]);
+
+          const blob = new Blob([wrapped, iv, encrypted], { type: 'application/octet-stream' });
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          lastBase64 = btoa(bin);
+
+          let delivered = false;
+          try {
+            const res = await fetch('/api/aviso', {
+              method: 'POST',
+              credentials: 'omit',
+              body: blob,
+            });
+            delivered = res.status === 201 || res.status === 409;
+          } catch {
+            delivered = false;
+          }
+
+          compose.hidden = true;
+          receipt.hidden = false;
+          if (delivered) {
+            offlineBox.hidden = true;
+            receiptMsg.textContent =
+              'Tu mensaje cifrado fue recibido y guardado temporalmente (30 días) sin registrar datos personales.';
+          } else {
+            offlineBox.hidden = false;
+            cipherPreview.textContent = lastBase64;
+            receiptMsg.textContent =
+              'El cifrado híbrido AES-256-GCM + RSA-OAEP se completó en tu navegador.';
+          }
+          textEl.value = '';
+          statusEl.textContent = '';
+        } catch (err) {
+          statusEl.textContent = 'No se pudo cifrar el mensaje. Verificá que tu navegador soporte Web Crypto.';
+          submitBtn.disabled = false;
+        }
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!lastBase64) return;
+        await navigator.clipboard.writeText(lastBase64);
+        copyBtn.textContent = 'Copiado';
+        setTimeout(() => { copyBtn.textContent = 'Copiar paquete cifrado (Base64)'; }, 2000);
+      });
+
+      anotherBtn?.addEventListener('click', () => {
+        receipt.hidden = true;
+        compose.hidden = false;
+        updateState();
+      });
+
+      updateState();
+    })();
+  </script>
+</Layout>

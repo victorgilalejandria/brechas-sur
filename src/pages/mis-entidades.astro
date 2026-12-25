@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreachRow from '../components/BreachRow.astro';
+import { getAllBreaches, getEntitiesSummary } from '../lib/breaches';
+
+const breaches = getAllBreaches();
+const entities = getEntitiesSummary();
+---
+
+<Layout
+  title="Mis entidades"
+  description="Seguimiento local y privado de las empresas y organismos que te interesan, sin cuentas ni servidores."
+  currentPath="/mis-entidades/"
+>
+  <header class="page-header">
+    <p class="eyebrow">100% local en tu navegador</p>
+    <h1>Mis entidades</h1>
+    <p class="lead">
+      Guardá organismos públicos, bancos, prestadores o empresas que usás. La lista se guarda
+      únicamente en el almacenamiento local de tu dispositivo: no pedimos registro, correo ni
+      enviamos tus elecciones a ningún servidor.
+    </p>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>Entidades seguidas</h2>
+      <button type="button" id="clear-watch" class="btn btn-sm" hidden>Vaciar lista</button>
+    </div>
+
+    <div id="watch-pills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px"></div>
+
+    <div id="watch-empty" class="card" style="padding:26px">
+      <h3>Todavía no seguís ninguna entidad</h3>
+      <p style="margin-top:8px">
+        Hacé clic en <strong>+ Seguir</strong> en cualquier ficha o elegí entidades rápidas abajo
+        para monitorearlas desde aquí.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        {entities.slice(0, 8).map((e) => (
+          <button
+            type="button"
+            class="watch-btn"
+            data-watch-slug={e.slug}
+            data-watch-label={e.name}
+            aria-pressed="false"
+          >
+            + {e.name}
+          </button>
+        ))}
+      </div>
+      <div style="margin-top:14px">
+        <a href="/entidades/" class="section-link">Explorar todas las entidades &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="watch-results-wrap" hidden>
+    <div class="section-head">
+      <h2>Brechas de tus entidades seguidas</h2>
+      <span id="watch-breach-count" style="font-size:13.5px;color:var(--muted)"></span>
+    </div>
+    <div class="breach-list" id="watch-breach-list">
+      {breaches.map((b) => (
+        <div data-watch-row-entity={b.entitySlug} hidden>
+          <BreachRow breach={b} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Agregar rápidamente</h2>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead>
+          <tr>
+            <th>Entidad</th>
+            <th>País</th>
+            <th>Fichas</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entities.map((e) => (
+            <tr>
+              <td><strong>{e.name}</strong></td>
+              <td style="font-family:var(--mono);font-size:12.5px">{e.country}</td>
+              <td style="font-family:var(--mono);font-size:12.5px">{e.count}</td>
+              <td>
+                <button type="button" class="watch-btn" data-watch-slug={e.slug} aria-pressed="false">
+                  + Seguir
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ entityNames: Object.fromEntries(entities.map((e) => [e.slug, e.name])) }}>
+    (() => {
+      const pillsEl = document.getElementById('watch-pills');
+      const emptyEl = document.getElementById('watch-empty');
+      const clearBtn = document.getElementById('clear-watch');
+      const resultsWrap = document.getElementById('watch-results-wrap');
+      const countEl = document.getElementById('watch-breach-count');
+      const rowWraps = Array.from(document.querySelectorAll('[data-watch-row-entity]'));
+
+      const render = () => {
+        const list = window.__brechasWatchlist ? window.__brechasWatchlist.get() : [];
+        const set = new Set(list);
+        if (emptyEl) emptyEl.hidden = list.length > 0;
+        if (clearBtn) clearBtn.hidden = list.length === 0;
+        if (resultsWrap) resultsWrap.hidden = list.length === 0;
+
+        if (pillsEl) {
+          pillsEl.innerHTML = '';
+          for (const slug of list) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tag';
+            btn.textContent = `${entityNames[slug] || slug} ×`;
+            btn.title = 'Dejar de seguir';
+            btn.addEventListener('click', () => {
+              const next = list.filter((x) => x !== slug);
+              window.__brechasWatchlist?.save(next);
+            });
+            pillsEl.appendChild(btn);
+          }
+        }
+
+        let matches = 0;
+        for (const wrap of rowWraps) {
+          const slug = wrap.getAttribute('data-watch-row-entity');
+          const show = slug ? set.has(slug) : false;
+          wrap.hidden = !show;
+          if (show) matches++;
+        }
+        if (countEl) {
+          countEl.textContent = `${matches} ${matches === 1 ? 'ficha encontrada' : 'fichas encontradas'}`;
+        }
+      };
+
+      clearBtn?.addEventListener('click', () => {
+        window.__brechasWatchlist?.save([]);
+      });
+      window.addEventListener('watchlist-change', render);
+      render();
+    })();
+  </script>
+</Layout>

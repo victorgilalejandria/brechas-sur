@@ -1,0 +1,70 @@
+---
+import type { BreachRecord } from '../lib/types';
+import { DATA_GUIDES, ENTITY_TYPE_LABELS, SECTOR_LABELS, formatDateES } from '../lib/catalog';
+import RiskBadge from './RiskBadge.astro';
+import CountryBadge from './CountryBadge.astro';
+
+interface Props {
+  breach: BreachRecord;
+}
+
+const { breach } = Astro.props;
+---
+
+<article
+  class="breach-row"
+  data-breach-row
+  data-id={breach.id}
+  data-country={breach.country}
+  data-affected-countries={(breach.affectedCountries || []).join(',')}
+  data-risk={breach.risk}
+  data-sector={breach.sector}
+  data-entity-type={breach.entityType}
+  data-vector={breach.vector}
+  data-year={breach.disclosureDate.slice(0, 4)}
+  data-exposed={breach.exposedData.join(',')}
+  data-search={`${breach.entity} ${breach.summary} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${SECTOR_LABELS[breach.sector]}`.toLowerCase()}
+>
+  <div>
+    <div class="breach-meta-top">
+      <CountryBadge code={breach.country} href={`/brechas/?pais=${breach.country}`} />
+      <RiskBadge risk={breach.risk} />
+      <span class="breach-date" title="Fecha de divulgación pública">
+        {formatDateES(breach.disclosureDate)}
+      </span>
+      <span class="breach-date">· {ENTITY_TYPE_LABELS[breach.entityType]}</span>
+    </div>
+
+    <h3 class="breach-title">
+      <a href={`/brecha/${breach.id}/`}>{breach.entity}</a>
+    </h3>
+
+    <p class="breach-summary">{breach.summary}</p>
+
+    <div class="breach-tags">
+      {breach.exposedData.map((dt) => (
+        <a href={`/guias/${dt}/`} class="tag" title={`Qué hacer si se expuso: ${DATA_GUIDES[dt].label}`}>
+          {DATA_GUIDES[dt].shortLabel}
+        </a>
+      ))}
+      {breach.supplyChainProvider && (
+        <a href="/proveedores/" class="tag">Proveedor: {breach.supplyChainProvider}</a>
+      )}
+    </div>
+  </div>
+
+  <div class="breach-actions">
+    <button
+      type="button"
+      class="watch-btn"
+      data-watch-slug={breach.entitySlug}
+      aria-pressed="false"
+      title={`Seguir a ${breach.entity} en Mis entidades`}
+    >
+      + Seguir
+    </button>
+    <a href={`/brecha/${breach.id}/`} class="section-link" style="font-size:13px">
+      Ver ficha &rarr;
+    </a>
+  </div>
+</article>

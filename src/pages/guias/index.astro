@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RiskBadge from '../../components/RiskBadge.astro';
+import { DATA_GUIDES } from '../../lib/catalog';
+import { getAllBreaches } from '../../lib/breaches';
+import type { DataTypeId } from '../../lib/types';
+
+const breaches = getAllBreaches();
+const guides = Object.values(DATA_GUIDES).map((g) => ({
+  ...g,
+  breachCount: breaches.filter((b) => b.exposedData.includes(g.id as DataTypeId)).length,
+}));
+---
+
+<Layout
+  title="Guías de acción ciudadana"
+  description="Pasos concretos qué hacer en Argentina y Sudamérica si tus datos personales, bancarios, médicos o credenciales quedaron expuestos."
+  currentPath="/guias/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Autoprotección</p>
+    <h1>Guías de acción por tipo de dato expuesto</h1>
+    <p class="lead">
+      Saber qué dato se filtró determina qué medidas conviene tomar primero. Elegí la categoría para
+      ver acciones inmediatas y recomendaciones adaptadas a Sudamérica.
+    </p>
+  </header>
+
+  <div class="card-grid">
+    {guides.map((g) => (
+      <a href={`/guias/${g.id}/`} class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <RiskBadge risk={g.severity} />
+          <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">
+            {g.breachCount} {g.breachCount === 1 ? 'ficha' : 'fichas'}
+          </span>
+        </div>
+        <h3>{g.shortLabel}</h3>
+        <p>{g.summary}</p>
+        <span style="margin-top:auto;font-size:13px;color:var(--accent);font-weight:500">
+          Leer guía completa &rarr;
+        </span>
+      </a>
+    ))}
+  </div>
+</Layout>

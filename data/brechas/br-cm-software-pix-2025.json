@@ -1,0 +1,37 @@
+{
+  "id": "br-cm-software-pix-2025",
+  "entity": "C&M Software (infraestructura conectada a Pix)",
+  "entitySlug": "cm-software-pix",
+  "entityType": "proveedor",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2025-07",
+  "disclosureDate": "2025-07-02",
+  "risk": "critico",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "C&M Software",
+  "affectedCountLabel": "Desvío estimado de R$ 400M a R$ 800M+ en cuentas de reserva",
+  "exposedData": ["bancarios", "credenciales"],
+  "summary": "Compromiso del proveedor tecnológico C&M Software (PSTI conectado al Banco Central de Brasil) mediante credenciales vendidas internamente, permitiendo desvíos multimillonarios vía Pix desde cuentas de reserva de entidades financieras.",
+  "details": "En lugar de vulnerar el núcleo criptográfico de Pix, los atacantes emplearon ingeniería social y soborno para obtener credenciales legítimas de un desarrollador/contratista de C&M Software. Con ese acceso privilegiado movilizaron cientos de millones de reales desde cuentas de reserva de bancos pequeños y fintechs, generando una de las mayores crisis cibernéticas del sistema financiero brasileño.",
+  "officialResponse": "El Banco Central de Brasil ordenó la desconexión inmediata del proveedor afectado, congeló cuentas receptoras vinculadas, inició investigaciones policiales y endureció los requisitos de seguridad para PSTI.",
+  "recommendations": [
+    "En Brasil, revisá en Registrato (Banco Central) todas las cuentas y llaves Pix registradas bajo tu CPF.",
+    "Fintechs e instituciones financieras deben reforzar controles de acceso privilegiado (PAM), separación de funciones y monitoreo anómalo en tiempo real sobre cuentas de reserva."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ataque hacker à C&M Software: 1 ano depois, o que mudou no ecossistema Pix",
+      "publisher": "Finsiders Brasil",
+      "url": "https://finsidersbrasil.com.br/reportagem-exclusiva-fintechs/ataque-hacker-cm-software-1-ano-depois-o-que-mudou/",
+      "date": "2026-07-02"
+    },
+    {
+      "title": "The Perfect Storm: The Largest Cyberattack on Brazil's Financial System",
+      "publisher": "LACNIC Blog",
+      "url": "https://blog.lacnic.net/en/the-perfect-storm-the-largest-cyberattack-on-brazils-financial-system/",
+      "date": "2025-07-10"
+    }
+  ]
+}

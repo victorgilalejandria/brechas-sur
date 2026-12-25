@@ -1,0 +1,214 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RiskBadge from '../../components/RiskBadge.astro';
+import CountryBadge from '../../components/CountryBadge.astro';
+import BreachRow from '../../components/BreachRow.astro';
+import {
+  COUNTRIES,
+  DATA_GUIDES,
+  ENTITY_TYPE_LABELS,
+  RISK_META,
+  SECTOR_LABELS,
+  STATUS_LABELS,
+  VECTOR_LABELS,
+  formatDateES,
+} from '../../lib/catalog';
+import { getAllBreaches, getRelatedBreaches } from '../../lib/breaches';
+import type { BreachRecord } from '../../lib/types';
+
+export function getStaticPaths() {
+  return getAllBreaches().map((breach) => ({
+    params: { id: breach.id },
+    props: { breach },
+  }));
+}
+
+interface Props {
+  breach: BreachRecord;
+}
+
+const { breach } = Astro.props;
+const country = COUNTRIES[breach.country];
+const related = getRelatedBreaches(breach, 3);
+---
+
+<Layout
+  title={`${breach.entity} (${breach.country})`}
+  description={breach.summary}
+  currentPath={`/brecha/${breach.id}/`}
+>
+  <p style="margin:0 0 14px;font-size:13.5px">
+    <a href="/brechas/" class="section-link">&larr; Volver al registro</a>
+  </p>
+
+  <header class="page-header">
+    <div class="breach-meta-top" style="margin-bottom:10px">
+      <CountryBadge code={breach.country} href={`/brechas/?pais=${breach.country}`} />
+      <RiskBadge risk={breach.risk} />
+      <span class="tag">{ENTITY_TYPE_LABELS[breach.entityType]}</span>
+      <span class="tag">{SECTOR_LABELS[breach.sector]}</span>
+      <span class="tag">{STATUS_LABELS[breach.status]}</span>
+    </div>
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <h1>{breach.entity}</h1>
+      <button
+        type="button"
+        class="watch-btn"
+        data-watch-slug={breach.entitySlug}
+        aria-pressed="false"
+      >
+        + Seguir
+      </button>
+    </div>
+
+    <p class="lead">{breach.summary}</p>
+  </header>
+
+  <section class="kpi-grid" aria-label="Datos clave del incidente">
+    <div class="kpi-card">
+      <div class="kpi-label" style="margin-top:0">Fecha del incidente</div>
+      <div style="font-family:var(--mono);font-size:15px;font-weight:600;margin-top:6px">
+        {formatDateES(breach.incidentDate)}
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" style="margin-top:0">Divulgación pública</div>
+      <div style="font-family:var(--mono);font-size:15px;font-weight:600;margin-top:6px">
+        {formatDateES(breach.disclosureDate)}
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" style="margin-top:0">Vector principal</div>
+      <div style="font-size:14px;font-weight:600;margin-top:6px">
+        {VECTOR_LABELS[breach.vector]}
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" style="margin-top:0">Alcance reportado</div>
+      <div style="font-size:14px;font-weight:600;margin-top:6px">
+        {breach.affectedCountLabel}
+      </div>
+    </div>
+  </section>
+
+  {(breach.threatActor || breach.supplyChainProvider || breach.affectedCountries) && (
+    <div class="card" style="margin-bottom:24px;display:flex;flex-wrap:wrap;gap:18px;font-size:14px">
+      {breach.threatActor && (
+        <div>
+          <span style="color:var(--muted)">Actor / grupo reportado: </span>
+          <strong>{breach.threatActor}</strong>
+        </div>
+      )}
+      {breach.supplyChainProvider && (
+        <div>
+          <span style="color:var(--muted)">Proveedor involucrado: </span>
+          <strong>{breach.supplyChainProvider}</strong>
+        </div>
+      )}
+      {breach.affectedCountries && breach.affectedCountries.length > 0 && (
+        <div>
+          <span style="color:var(--muted)">Países alcanzados: </span>
+          {breach.affectedCountries.map((c, idx) => (
+            <>
+              <a href={`/brechas/?pais=${c}`}>{COUNTRIES[c].shortName}</a>
+              {idx < breach.affectedCountries!.length - 1 ? ', ' : ''}
+            </>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+
+  <section class="section" style="margin-top:24px">
+    <h2>Qué ocurrió</h2>
+    <div class="prose" style="margin-top:10px">
+      <p>{breach.details}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Datos comprometidos y guías de acción</h2>
+    <p style="color:var(--subtle);margin:8px 0 14px;font-size:14px">
+      Riesgo <strong>{RISK_META[breach.risk].label.toLowerCase()}</strong>: {RISK_META[breach.risk].description}
+    </p>
+    <div class="card-grid">
+      {breach.exposedData.map((dt) => {
+        const g = DATA_GUIDES[dt];
+        return (
+          <a href={`/guias/${dt}/`} class="card" style="text-decoration:none;display:block">
+            <h3 style="font-size:16px">{g.shortLabel}</h3>
+            <p style="margin-top:6px">{g.summary}</p>
+            <p style="margin-top:10px;color:var(--accent);font-weight:500;font-size:13px">
+              Ver guía paso a paso &rarr;
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Qué hacer si te afectó este incidente</h2>
+    <div class="prose" style="margin-top:10px">
+      <ul>
+        {breach.recommendations.map((rec) => <li>{rec}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Respuesta oficial y contexto regulatorio</h2>
+    <div class="prose" style="margin-top:10px">
+      <p>{breach.officialResponse}</p>
+    </div>
+    <div class="callout">
+      <strong>Autoridad en {country.name}:</strong>{' '}
+      <a href={country.regulatorUrl} target="_blank" rel="noopener noreferrer">
+        {country.regulator} ({country.regulatorAcronym})
+      </a>{' '}
+      · Equipo de respuesta:{' '}
+      <a href={country.certUrl} target="_blank" rel="noopener noreferrer">
+        {country.certName}
+      </a>
+      .<br />
+      <span style="font-size:13px">
+        Marco normativo: {country.lawName}. Notificación de brechas: {country.mandatoryNotice}.
+      </span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Fuentes públicas verificadas</h2>
+    <ul style="margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+      {breach.sources.map((src) => (
+        <li>
+          <a href={src.url} target="_blank" rel="noopener noreferrer">
+            {src.title}
+          </a>{' '}
+          <span style="color:var(--muted);font-size:13px">
+            — {src.publisher} ({formatDateES(src.date)})
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p style="margin-top:14px;font-size:13px;color:var(--muted)">
+      ID de ficha: <code>{breach.id}</code> · ¿Hay un error, actualización oficial o derecho a
+      réplica? <a href="/criterios/#correcciones">Consultá cómo solicitar una corrección</a>.
+    </p>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="section-head">
+        <h2>Incidentes relacionados</h2>
+        <a href={`/brechas/?pais=${breach.country}`} class="section-link">
+          Más en {country.shortName} &rarr;
+        </a>
+      </div>
+      <div class="breach-list">
+        {related.map((r) => <BreachRow breach={r} />)}
+      </div>
+    </section>
+  )}
+</Layout>

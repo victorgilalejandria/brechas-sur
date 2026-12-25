@@ -1,0 +1,38 @@
+{
+  "id": "ar-renaper-2024",
+  "entity": "RENAPER — Registro Nacional de las Personas",
+  "entitySlug": "renaper",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "estado",
+  "incidentDate": "2024-04",
+  "disclosureDate": "2024-04-08",
+  "risk": "critico",
+  "vector": "credenciales",
+  "affectedCountLabel": "Decenas de millones de registros (fotos de DNI y datos filiatorios)",
+  "affectedRecordsApprox": 65000000,
+  "exposedData": ["identidad", "biometricos", "contacto"],
+  "summary": "Exposición masiva de fotografías de DNI, datos filiatorios y registros vinculados al RENAPER tras el compromiso de credenciales oficiales otorgadas a terceros organismos.",
+  "details": "Aunque el organismo remarcó en sucesivos episodios que sus servidores centrales no sufrieron una intrusión directa, las investigaciones confirmaron el robo y uso abusivo de claves de acceso legítimas (por ejemplo, asignadas a otras dependencias estatales), lo que permitió extraer y comercializar millones de registros ciudadanos que siguen nutriendo fraudes en todo el país.",
+  "officialResponse": "El organismo realizó denuncias judiciales, revocó credenciales comprometidas e implementó controles adicionales sobre consultas de terceros organismos.",
+  "recommendations": [
+    "Asumí que tu número de DNI y foto de rostro pueden circular en bases filtradas: activá controles biométricos adicionales y 2FA en bancos y fintechs.",
+    "Consultá periódicamente tu situación en la Central de Deudores del BCRA para detectar créditos apócrifos.",
+    "Si se expuso tu número de trámite, evaluá gestionar un nuevo ejemplar del DNI."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "El RENAPER detectó el uso indebido de una clave otorgada a un organismo público y formalizó la denuncia",
+      "publisher": "Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/noticias/el-renaper-detecto-el-uso-indebido-de-una-clave-otorgada-un-organismo-publico-y-formalizo",
+      "date": "2024-04-09"
+    },
+    {
+      "title": "Análisis sobre el compromiso de credenciales en el caso RENAPER",
+      "publisher": "UCEMA",
+      "url": "https://ucema.edu.ar/investigacion/lanacion-090424",
+      "date": "2024-04-09"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BreachRow from '../components/BreachRow.astro';
+import { getSupplyChainBreaches } from '../lib/breaches';
+
+const supplyBreaches = getSupplyChainBreaches();
+---
+
+<Layout
+  title="Cadena de suministro y proveedores"
+  description="Incidentes de ciberseguridad originados en proveedores tecnológicos, nubes, software municipal, médico o financiero en Sudamérica."
+  currentPath="/proveedores/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Riesgo sistémico</p>
+    <h1>Cadena de suministro y proveedores</h1>
+    <p class="lead">
+      En Sudamérica, una gran proporción de las brechas de mayor impacto no ingresan directamente
+      por la organización final, sino a través de proveedores de nube, desarrolladores de software
+      municipal o sanitario, procesadores financieros (PSTI) y tercerizadas de cobranza.
+    </p>
+  </header>
+
+  <div class="callout">
+    <strong>Por qué importa:</strong> cuando se compromete un único proveedor compartido (como
+    IFX Networks, C&amp;M Software, Program Consultores o Informe Médico), el impacto se multiplica
+    en cascada sobre decenas o cientos de municipios, clínicas, bancos o ministerios a la vez.
+  </div>
+
+  <div class="breach-list" style="margin-top:24px">
+    {supplyBreaches.map((breach) => <BreachRow breach={breach} />)}
+  </div>
+</Layout>

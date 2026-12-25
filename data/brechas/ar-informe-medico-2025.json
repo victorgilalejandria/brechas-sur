@@ -1,0 +1,33 @@
+{
+  "id": "ar-informe-medico-2025",
+  "entity": "Informe Médico (30 clínicas, sanatorios y hospitales)",
+  "entitySlug": "informe-medico",
+  "entityType": "proveedor",
+  "country": "AR",
+  "sector": "salud",
+  "incidentDate": "2025-04",
+  "disclosureDate": "2025-04-22",
+  "risk": "critico",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "Informe Médico",
+  "threatActor": "D0T CUM",
+  "affectedCountLabel": ">665.000 estudios médicos de ~30 centros",
+  "affectedRecordsApprox": 665000,
+  "exposedData": ["salud", "identidad", "contacto"],
+  "summary": "Un grupo criminal filtró y puso en venta más de 665.000 estudios médicos de pacientes de alrededor de 30 clínicas y hospitales argentinos a través del proveedor de software Informe Médico.",
+  "details": "La exfiltración incluyó radiografías, ecografías, tomografías, análisis de laboratorio y datos identificatorios de pacientes atendidos en decenas de instituciones de salud. El caso desencadenó intentos de extorsión hacia centros médicos y puso en riesgo la privacidad clínica de cientos de miles de personas.",
+  "officialResponse": "Instituciones alcanzadas activaron protocolos de respuesta y especialistas locales advirtieron sobre la falta de notificación obligatoria rápida en el marco legal argentino.",
+  "recommendations": [
+    "Consultá con tu clínica o centro de diagnóstico si utiliza el portal Informe Médico y solicitá confirmación del alcance.",
+    "Alertá a familiares ante posibles llamadas o mensajes fraudulentos que citen estudios reales para pedir dinero o claves."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Data leakage of more than 665,000 medical studies in Argentina",
+      "publisher": "INCIBE-CERT",
+      "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/data-leakage-more-665000-medical-studies-argentina",
+      "date": "2025-04-28"
+    }
+  ]
+}

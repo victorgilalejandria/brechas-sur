@@ -1,0 +1,37 @@
+{
+  "id": "pe-interbank-2024",
+  "entity": "Interbank",
+  "entitySlug": "interbank-peru",
+  "entityType": "privado",
+  "country": "PE",
+  "sector": "finanzas",
+  "incidentDate": "2024-10",
+  "disclosureDate": "2024-10-30",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Millones de registros de clientes expuestos; suspensión temporal de canales",
+  "affectedRecordsApprox": 3000000,
+  "exposedData": ["bancarios", "identidad", "contacto", "credenciales"],
+  "summary": "Interbank sufrió una grave brecha de seguridad que llevó a suspender temporalmente sus canales digitales y derivó en la exposición de datos personales y financieros de clientes en Perú.",
+  "details": "Tras detectarse la intrusión y las amenazas de extorsión, el banco desconectó preventivamente aplicaciones y billeteras vinculadas para contener el incidente y proteger los fondos de sus usuarios. El caso impulsó un mayor escrutinio de la SBS, Indecopi y la ANPD peruana.",
+  "officialResponse": "Interbank confirmó la exposición de un conjunto de datos de clientes, aseguró la integridad de los depósitos, restableció sus canales y anunció el refuerzo de controles de monitoreo.",
+  "recommendations": [
+    "Si sos cliente, cambiá tu clave web y PIN de tarjeta, y revisá periódicamente tus movimientos y límites diarios.",
+    "Desconfiá de llamadas que aleguen «proteger tu cuenta» solicitando códigos OTP o claves dinámicas."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Interbank revela que apagó sus canales tras detectar ciberataque potenciado por IA",
+      "publisher": "Diario Gestión (Perú)",
+      "url": "https://gestion.pe/tu-dinero/finanzas-personales/interbank-revela-que-apago-sus-canales-tras-detectar-ciberataque-potenciado-por-ia-noticia/",
+      "date": "2024-10-31"
+    },
+    {
+      "title": "Interbank sufre ciberataque en Perú y suspende servicios bancarios",
+      "publisher": "Excélsior",
+      "url": "https://www.excelsior.com.mx/internacional/interbank-sufre-ciberataque-con-inteligencia-artificial-peru-y-suspende-servicios-bancarios",
+      "date": "2024-10-31"
+    }
+  ]
+}

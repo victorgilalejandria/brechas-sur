@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/catalog';
+---
+
+<Layout
+  title="Conectar: MCP, RSS y datos abiertos"
+  description="Cómo conectar Brechas Sur a Claude Code, Codex, lectores RSS y scripts de análisis."
+  currentPath="/conectar/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Interoperabilidad</p>
+    <h1>MCP, RSS y datos abiertos</h1>
+    <p class="lead">
+      Todo el registro de <strong>{SITE.name}</strong> está diseñado para ser consultado tanto por
+      personas como por herramientas de investigación, periodistas y asistentes de IA.
+    </p>
+  </header>
+
+  <section class="prose">
+    <h2>1. Descargas directas y sindicación</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">
+      <a href="/datos/brechas.json" class="btn btn-primary">JSON completo (/datos/brechas.json)</a>
+      <a href="/datos/brechas.csv" class="btn">CSV (/datos/brechas.csv)</a>
+      <a href="/rss.xml" class="btn">Feed RSS (/rss.xml)</a>
+    </div>
+
+    <h2>2. Servidor MCP (Model Context Protocol)</h2>
+    <p>
+      El repositorio incluye un Cloudflare Worker opcional (<code>worker/index.ts</code>) que
+      expone el endpoint <code>/mcp</code> con tres herramientas de solo lectura:
+    </p>
+    <ul>
+      <li><code>search_breaches</code> — busca por país (<code>AR</code>, <code>BR</code>, <code>CL</code>, etc.), riesgo, sector, tipo de dato expuesto o texto libre.</li>
+      <li><code>get_breach</code> — devuelve la ficha íntegra con fuentes públicas y recomendaciones para un <code>id</code> específico.</li>
+      <li><code>get_regional_stats</code> — resume totales por país, riesgo y año.</li>
+    </ul>
+
+    <h3>Claude Code</h3>
+    <pre><code>claude mcp add --transport http brechas-sur {SITE.url}/mcp</code></pre>
+
+    <h3>Codex</h3>
+    <pre><code>codex mcp add brechas-sur --url {SITE.url}/mcp</code></pre>
+
+    <h2>3. Contribuir mediante Git</h2>
+    <p>
+      Cada incidente es un archivo JSON independiente dentro de <code>data/brechas/</code> validado
+      automáticamente por <code>npm run verify</code> en cada <em>Pull Request</em>. El validador
+      exige fuentes públicas por HTTPS y bloquea enlaces a repositorios de datos robados.
+    </p>
+  </section>
+</Layout>

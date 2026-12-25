@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  COUNTRIES,
+  COUNTRY_ORDER,
+  DATA_GUIDES,
+  RISK_META,
+  SECTOR_LABELS,
+  VECTOR_LABELS,
+} from '../lib/catalog';
+import { getRegionalStats } from '../lib/breaches';
+
+const stats = getRegionalStats();
+const maxCountry = Math.max(...stats.byCountry.map((c) => c.count), 1);
+const maxSector = Math.max(...stats.bySector.map((s) => s.count), 1);
+const maxVector = Math.max(...stats.byVector.map((v) => v.count), 1);
+const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
+---
+
+<Layout
+  title="Estadísticas y marco legal"
+  description="Estadísticas abiertas de brechas de seguridad en Argentina y Sudamérica, marco regulatorio por país y descargas en JSON y CSV."
+  currentPath="/estadisticas/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Datos abiertos</p>
+    <h1>Estadísticas regionales y marco normativo</h1>
+    <p class="lead">
+      Resumen cuantitativo del registro actual y mapa de autoridades de protección de datos y
+      equipos CERT/CSIRT en Sudamérica.
+    </p>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <a href="/datos/brechas.json" class="btn btn-primary">Descargar registro (JSON)</a>
+      <a href="/datos/brechas.csv" class="btn">Descargar registro (CSV)</a>
+      <a href="/rss.xml" class="btn">Suscribirse por RSS</a>
+    </div>
+  </header>
+
+  <section class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+    <div class="card">
+      <h3>Fichas por país</h3>
+      <div class="bar-list" style="margin-top:14px">
+        {stats.byCountry.map((row) => (
+          <div class="bar-item">
+            <a href={`/brechas/?pais=${row.code}`} class="bar-label" style="text-decoration:none">
+              {row.name} ({row.code})
+            </a>
+            <div class="bar-track">
+              <div class="bar-fill" style={`width:${Math.round((row.count / maxCountry) * 100)}%`} />
+            </div>
+            <span class="bar-count">{row.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Distribución por sector</h3>
+      <div class="bar-list" style="margin-top:14px">
+        {stats.bySector.map((row) => (
+          <div class="bar-item">
+            <a href={`/brechas/?sector=${row.sector}`} class="bar-label" style="text-decoration:none">
+              {SECTOR_LABELS[row.sector]}
+            </a>
+            <div class="bar-track">
+              <div class="bar-fill" style={`width:${Math.round((row.count / maxSector) * 100)}%`} />
+            </div>
+            <span class="bar-count">{row.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Vectores de ataque</h3>
+      <div class="bar-list" style="margin-top:14px">
+        {stats.byVector.map((row) => (
+          <div class="bar-item">
+            <span class="bar-label" title={VECTOR_LABELS[row.vector]}>
+              {VECTOR_LABELS[row.vector]}
+            </span>
+            <div class="bar-track">
+              <div class="bar-fill" style={`width:${Math.round((row.count / maxVector) * 100)}%`} />
+            </div>
+            <span class="bar-count">{row.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Categorías de datos expuestos</h3>
+      <div class="bar-list" style="margin-top:14px">
+        {stats.byDataType.map((row) => (
+          <div class="bar-item">
+            <a href={`/guias/${row.dataType}/`} class="bar-label" style="text-decoration:none">
+              {DATA_GUIDES[row.dataType].shortLabel}
+            </a>
+            <div class="bar-track">
+              <div class="bar-fill" style={`width:${Math.round((row.count / maxData) * 100)}%`} />
+            </div>
+            <span class="bar-count">{row.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Distribución por nivel de riesgo</h2>
+    <div class="kpi-grid">
+      {stats.byRisk.map((r) => (
+        <a href={`/brechas/?riesgo=${r.risk}`} class="kpi-card" style="text-decoration:none">
+          <div class="kpi-value">{r.count}</div>
+          <div class="kpi-label">{RISK_META[r.risk].label}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Autoridades de protección de datos y CERTs en Sudamérica</h2>
+    <p style="color:var(--subtle);margin:8px 0 16px;font-size:14px">
+      A diferencia de España (que centraliza reportes ante una única AEPD bajo el RGPD), Sudamérica
+      combina legislaciones muy diversas en plazos de notificación y transparencia pública.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>País</th>
+            <th>Autoridad de datos</th>
+            <th>CERT / CSIRT</th>
+            <th>Marco legal</th>
+            <th>Notificación de brechas</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COUNTRY_ORDER.filter((c) => c !== 'REG').map((code) => {
+            const c = COUNTRIES[code];
+            return (
+              <tr>
+                <td>
+                  <strong>{c.name}</strong>
+                  <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">{c.code}</div>
+                </td>
+                <td>
+                  <a href={c.regulatorUrl} target="_blank" rel="noopener noreferrer">
+                    {c.regulatorAcronym}
+                  </a>
+                  <div style="font-size:12px;color:var(--muted)">{c.regulator}</div>
+                </td>
+                <td>
+                  <a href={c.certUrl} target="_blank" rel="noopener noreferrer">
+                    {c.certName}
+                  </a>
+                </td>
+                <td style="font-size:13px">{c.lawName}</td>
+                <td style="font-size:13px">{c.mandatoryNotice}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layout>
