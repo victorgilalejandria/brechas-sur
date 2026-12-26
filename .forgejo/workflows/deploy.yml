@@ -1,0 +1,42 @@
+name: Desplegar en Cloudflare Workers (Forgejo)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio (compatible con Git SHA-256)
+        env:
+          FORGEJO_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN || github.token }}
+          REF_NAME: ${{ github.ref_name || 'main' }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic ${AUTH}" \
+            clone --depth 1 --branch "${REF_NAME}" "${FORGEJO_URL}/${FORGEJO_REPO}.git" .
+
+      - name: Instalar dependencias, verificar y compilar
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          npm ci
+          npm run verify
+          npm run check
+          npm run build
+          npm test
+
+      - name: Desplegar en Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NODE_OPTIONS: --max-old-space-size=1536
+          WRANGLER_HIDE_BANNER: 'true'
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "::error::Faltan los secretos CLOUDFLARE_API_TOKEN y/o CLOUDFLARE_ACCOUNT_ID en Forgejo."
+            exit 1
+          fi
+          npx --yes wrangler deploy -c worker/wrangler.toml
