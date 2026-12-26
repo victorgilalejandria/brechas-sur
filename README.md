@@ -44,6 +44,8 @@ El script consulta prensa regional, reguladores/CERTs, observatorios de derechos
 
 Para ejecutarlo automáticamente a diario a las `12:00 UTC` y mantener actualizado el Issue **«Radar de brechas — Sudamérica»** (etiqueta `monitor`), incluye workflows listos tanto para **Forgejo Actions** ([`.forgejo/workflows/monitor-breaches.yml`](.forgejo/workflows/monitor-breaches.yml), con sincronización opcional hacia GitHub mediante `PUBLIC_GITHUB_TOKEN`) como para **GitHub Actions** ([`.github/workflows/monitor-breaches.yml`](.github/workflows/monitor-breaches.yml)), y también puede correrse desde cualquier cron externo (por ejemplo, un contenedor `node:22-alpine`) usando `--publish-github`.
 
+Además, [`.forgejo/workflows/publish-breach.yml`](.forgejo/workflows/publish-breach.yml) ofrece un formulario web (`workflow_dispatch`) respaldado por `scripts/publish-breach.mjs` para publicar o actualizar una ficha ya verificada manualmente: extrae automáticamente título, medio y fecha de las URLs HTTPS directas, valida el sitio completo, commitea, sincroniza Forgejo + GitHub y despliega en Cloudflare Workers.
+
 ## Despliegue
 
 ### Sitio estático (gratis en Cloudflare Pages, Vercel, Netlify o GitHub Pages)
