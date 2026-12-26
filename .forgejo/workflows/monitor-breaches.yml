@@ -26,7 +26,16 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Clonar repositorio (compatible con Git SHA-256)
+        env:
+          FORGEJO_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN || github.token }}
+          REF_NAME: ${{ github.ref_name || 'main' }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic ${AUTH}" \
+            clone --depth 1 --branch "${REF_NAME}" "${FORGEJO_URL}/${FORGEJO_REPO}.git" .
 
       - name: Ejecutar monitor y publicar en Forgejo / GitHub Issues
         env:
