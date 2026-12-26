@@ -3,16 +3,17 @@ name: Publicar brecha verificada (Forgejo)
 on:
   workflow_dispatch:
     inputs:
-      entity:
-        description: 'Nombre de la entidad (o "update:<id>" para actualizar una ficha existente, ej: update:ar-coto-digital-2026)'
+      source_urls:
+        description: 'ÚNICO CAMPO OBLIGATORIO: URL(s) HTTPS directas de artículos/comunicados separadas por espacio o coma (NO enlaces de Google News)'
         required: true
         type: string
       country:
-        description: 'País (para nuevas fichas)'
-        required: true
-        default: 'AR'
+        description: 'País (dejar en AUTO para detectarlo automáticamente desde la noticia)'
+        required: false
+        default: 'AUTO'
         type: choice
         options:
+          - AUTO
           - AR
           - BR
           - CL
@@ -24,32 +25,33 @@ on:
           - BO
           - VE
           - REG
-      source_urls:
-        description: 'URL(s) HTTPS directas de artículos/comunicados separadas por coma o espacio (NO enlaces de Google News)'
-        required: true
-        type: string
-      classification:
-        description: 'entityType | sector | risk | vector | status (ej: privado | finanzas | alto | acceso-no-autorizado | confirmado). Vacío en modo update: conserva los actuales'
-        required: false
-        default: ''
-        type: string
-      exposed_data:
-        description: 'Datos expuestos separados por coma (identidad, biometricos, salud, bancarios, fiscales, credenciales, contacto, laborales, documentos). Vacío en modo update: conserva los actuales'
+      entity:
+        description: 'Opcional: nombre de entidad (vacío = automático desde la URL; o "update:<id>" para actualizar una ficha existente)'
         required: false
         default: ''
         type: string
       summary:
-        description: 'Resumen breve en español (1-2 oraciones). En modo update: dejar vacío para conservar el actual'
+        description: 'Opcional: resumen breve en español (vacío = automático desde la noticia)'
+        required: false
+        default: ''
+        type: string
+      classification:
+        description: 'Opcional: entityType | sector | risk | vector | status (vacío = automático; ej: privado | finanzas | alto | ransomware | confirmado)'
+        required: false
+        default: ''
+        type: string
+      exposed_data:
+        description: 'Opcional: datos expuestos separados por coma (vacío = automático; identidad, biometricos, salud, bancarios, fiscales, credenciales, contacto, laborales, documentos)'
         required: false
         default: ''
         type: string
       details:
-        description: 'Detalle ampliado (opcional; si queda vacío usa summary)'
+        description: 'Opcional: detalle ampliado (vacío = automático desde la noticia)'
         required: false
         default: ''
         type: string
       official_response:
-        description: 'Respuesta oficial de la entidad/regulador (opcional)'
+        description: 'Opcional: respuesta oficial de la entidad/regulador (vacío = automático)'
         required: false
         default: ''
         type: string
@@ -59,7 +61,7 @@ on:
         default: ''
         type: string
       publish:
-        description: 'Commitear, pushear a Forgejo + GitHub y desplegar en Cloudflare Workers (desmarcar para prueba/dry-run)'
+        description: 'Commitear, pushear a Forgejo + GitHub y desplegar en Cloudflare Workers (desmarcar para previsualizar en dry-run)'
         required: false
         default: true
         type: boolean
@@ -79,18 +81,19 @@ jobs:
           git -c "http.extraHeader=Authorization: Basic ${AUTH}" \
             clone --branch "${REF_NAME}" "${FORGEJO_URL}/${FORGEJO_REPO}.git" .
 
-      - name: Generar o actualizar ficha JSON
+      - name: Extraer datos de URL(s) y generar/actualizar ficha JSON
         id: gen
         env:
-          BREACH_ENTITY: ${{ inputs.entity }}
-          BREACH_COUNTRY: ${{ inputs.country }}
           BREACH_SOURCE_URLS: ${{ inputs.source_urls }}
+          BREACH_COUNTRY: ${{ inputs.country }}
+          BREACH_ENTITY: ${{ inputs.entity }}
+          BREACH_SUMMARY: ${{ inputs.summary }}
           BREACH_CLASSIFICATION: ${{ inputs.classification }}
           BREACH_EXPOSED_DATA: ${{ inputs.exposed_data }}
-          BREACH_SUMMARY: ${{ inputs.summary }}
           BREACH_DETAILS: ${{ inputs.details }}
           BREACH_OFFICIAL_RESPONSE: ${{ inputs.official_response }}
           BREACH_EXTRAS: ${{ inputs.extras }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/publish-breach.mjs
 
       - name: Instalar dependencias y verificar sitio completo
