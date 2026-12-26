@@ -418,8 +418,8 @@ function cleanSnippet(str, maxLen) {
 function inferEntityFromTitle(title) {
   const clean = (title || '').replace(/[“”"'‘’]/g, '').trim();
   const patterns = [
-    // "La UTN sufrió un ciberataque..." / "GOL confirma ataque..." / "Estapar sofre ataque..."
-    /^(?:la |el |los |las |o |a )?([A-ZÁÉÍÓÚÑ][^:,;–—-]{1,55}?)\s+(?:sufri[oó]|sofreu|sofre|confirm[aó]|confirmou|admiti[oó]|admitiu|report[aó]|denunci[aó]|comunic[aó]|comunicou|alert[aó]|inform[aó]|informou|descart[aó]|restableci[oó]|restaur[oó]|apag[oó]|suspendi[oó]|reconoci[oó])(?=\s|$|[.,:;?!])/i,
+    // "La UTN sufrió un ciberataque..." / "GOL confirma ataque..." / "Ikea anuncia brecha..."
+    /^(?:la |el |los |las |o |a )?([A-ZÁÉÍÓÚÑ][^:,;–—-]{1,55}?)\s+(?:sufri[oó]|sofreu|sofre|confirm[aó]|confirmou|admiti[oó]|admitiu|report[aó]|denunci[aó]|comunic[aó]|comunicou|alert[aó]|inform[aó]|informou|anuncia|anunci[oó]|anunciou|revel[aó]|revelou|descart[aó]|restableci[oó]|restaur[oó]|apag[oó]|suspendi[oó]|reconoci[oó])(?=\s|$|[.,:;?!])/i,
     // "Ciberataque a Banco Caja Social y Colmena..." / "Ataque hacker à Caixa..."
     /\b(?:ciberataque|ataque cibern[eé]tico|ataque hacker|hackeo|filtraci[oó]n de datos|brecha de (?:datos|seguridad)|vazamento de dados|incidente de segur(?:idad|an[cç]a))\s+(?:a la |al |a |contra la |contra el |contra |en la |en el |en |de la |del |de |à |ao |da |do |na |no )([A-ZÁÉÍÓÚÑ][^:,;–—.?!(]{2,55}?)(?:\s+(?:expuso|exp[oõ]e|oblig[oó]|dej[oó]|alcanz[oó]|afect[oó]|demorou|activa|genera|mantiene|revela|provoc[oó]|y |en |por |tras |ap[oó]s )|[.,:;?!]|$)/i,
     // "BC comunica vazamento de dados de ... da Neon Pagamentos"

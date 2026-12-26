@@ -134,19 +134,19 @@ jobs:
           fi
           git commit -m "${MSG}"
 
-          # Push a Forgejo
-          FORGEJO_AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
-          git -c "http.extraHeader=Authorization: Basic ${FORGEJO_AUTH}" \
-            push "${FORGEJO_URL}/${FORGEJO_REPO}.git" HEAD:main
-
-          # Push al repositorio público de GitHub (si PUBLIC_GITHUB_TOKEN tiene contents:write)
+          # Push primero al repositorio público de GitHub para evitar que Forgejo quede desfasado si falta permiso
           if [ -n "${PUBLIC_GITHUB_TOKEN}" ]; then
             GH_AUTH=$(printf 'x-access-token:%s' "$PUBLIC_GITHUB_TOKEN" | base64 | tr -d '\n')
             git -c "http.extraHeader=Authorization: Basic ${GH_AUTH}" \
               push "https://github.com/${PUBLIC_GITHUB_REPO}.git" HEAD:main
           else
-            echo "Aviso: PUBLIC_GITHUB_TOKEN no configurado; se publicó solo en Forgejo."
+            echo "Aviso: PUBLIC_GITHUB_TOKEN no configurado; se publicará solo en Forgejo."
           fi
+
+          # Push a Forgejo
+          FORGEJO_AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic ${FORGEJO_AUTH}" \
+            push "${FORGEJO_URL}/${FORGEJO_REPO}.git" HEAD:main
 
       - name: Desplegar en Cloudflare Workers
         if: ${{ inputs.publish }}
