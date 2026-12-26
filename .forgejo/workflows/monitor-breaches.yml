@@ -1,0 +1,55 @@
+name: Monitor de brechas — Sudamérica (Forgejo)
+
+on:
+  schedule:
+    # Todos los días a las 12:00 UTC (09:00 ART/BRT/CLT/UYT)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Ventana de días hacia atrás (1-90)'
+        required: false
+        default: '14'
+        type: string
+      countries:
+        description: 'Filtro opcional de países separados por coma (ej: AR,BR,CL). Vacío = toda Sudamérica'
+        required: false
+        default: ''
+        type: string
+      sync_github:
+        description: 'Publicar también en el Issue del repositorio público de GitHub (requiere secreto PUBLIC_GITHUB_TOKEN)'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ejecutar monitor y publicar en Forgejo / GitHub Issues
+        env:
+          INPUT_DAYS: ${{ inputs.days || '14' }}
+          INPUT_COUNTRIES: ${{ inputs.countries || '' }}
+          SYNC_GITHUB: ${{ github.event_name == 'schedule' || inputs.sync_github }}
+          FORGEJO_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN || github.token }}
+          GITHUB_TOKEN: ${{ secrets.PUBLIC_GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ vars.PUBLIC_GITHUB_REPO || 'victorgilalejandria/brechas-sur' }}
+        run: |
+          ARGS="--days ${INPUT_DAYS} --publish-forgejo"
+          if [ -n "${INPUT_COUNTRIES}" ]; then
+            ARGS="${ARGS} --country ${INPUT_COUNTRIES}"
+          fi
+          if [ "${SYNC_GITHUB}" = "true" ] && [ -n "${GITHUB_TOKEN}" ]; then
+            ARGS="${ARGS} --publish-github"
+          else
+            echo "Aviso: PUBLIC_GITHUB_TOKEN no configurado o sync desactivado; se publica solo en Forgejo."
+          fi
+          node scripts/monitor-breaches.mjs ${ARGS}

@@ -36,9 +36,13 @@ Para detectar nuevos incidentes o actualizaciones de fichas ya publicadas:
 ```bash
 npm run monitor                               # últimos 14 días, toda Sudamérica
 npm run monitor -- --days 7 --country AR,BR   # últimos 7 días, solo AR y BR
+npm run monitor -- --publish-github           # actualiza el Issue en GitHub vía REST API (GITHUB_TOKEN)
+npm run monitor -- --publish-forgejo          # actualiza el Issue en Forgejo vía REST API (FORGEJO_URL/TOKEN/REPO)
 ```
 
-El script guarda un resumen en `monitor/latest.md` y datos estructurados en `monitor/latest.json` (ignorados por Git). Además, el workflow [`.github/workflows/monitor-breaches.yml`](.github/workflows/monitor-breaches.yml) corre todos los días a las `12:00 UTC` (o manualmente desde *Actions*) y mantiene actualizado un único Issue etiquetado `monitor` (**«Radar de brechas — Sudamérica»**) para revisar novedades sin ensuciar el historial del repositorio.
+El script consulta prensa regional, reguladores/CERTs, observatorios de derechos digitales y medios globales (38 fuentes públicas), guarda el resumen en `monitor/latest.md` y datos estructurados en `monitor/latest.json` (ignorados por Git).
+
+Para ejecutarlo automáticamente a diario a las `12:00 UTC` y mantener actualizado el Issue **«Radar de brechas — Sudamérica»** (etiqueta `monitor`), incluye workflows listos tanto para **Forgejo Actions** ([`.forgejo/workflows/monitor-breaches.yml`](.forgejo/workflows/monitor-breaches.yml), con sincronización opcional hacia GitHub mediante `PUBLIC_GITHUB_TOKEN`) como para **GitHub Actions** ([`.github/workflows/monitor-breaches.yml`](.github/workflows/monitor-breaches.yml)), y también puede correrse desde cualquier cron externo (por ejemplo, un contenedor `node:22-alpine`) usando `--publish-github`.
 
 ## Despliegue
 

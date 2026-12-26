@@ -407,6 +407,8 @@ function parseArgs(argv) {
     outDir: path.resolve(process.cwd(), 'monitor'),
     jsonStdout: false,
     quiet: false,
+    publishGithub: false,
+    publishForgejo: false,
     maxNew: 30,
     maxUpdates: 10,
   };
@@ -431,6 +433,10 @@ function parseArgs(argv) {
       opts.jsonStdout = true;
     } else if (arg === '--quiet') {
       opts.quiet = true;
+    } else if (arg === '--publish-github') {
+      opts.publishGithub = true;
+    } else if (arg === '--publish-forgejo') {
+      opts.publishForgejo = true;
     } else if (arg === '--help' || arg === '-h') {
       console.log(`Brechas Sur — Monitor de brechas en Sudamérica
 
@@ -442,6 +448,8 @@ Opciones:
   --country <AR,BR,...>   Filtrar países específicos (AR,BR,CL,CO,PE,UY,PY,EC,BO,VE,REG)
   --min-score <N>         Puntaje mínimo de relevancia (defecto: 4)
   --out <carpeta>         Carpeta de salida para latest.md y latest.json (defecto: monitor)
+  --publish-github        Actualiza/crea el Issue en GitHub vía REST API (requiere GITHUB_TOKEN y opcional GITHUB_REPO)
+  --publish-forgejo       Actualiza/crea el Issue en Forgejo vía REST API (requiere FORGEJO_URL, FORGEJO_TOKEN y FORGEJO_REPO)
   --json                  Imprimir resultado JSON por stdout
   --quiet                 No imprimir resumen en consola
 `);
@@ -1657,6 +1665,164 @@ function renderMarkdown({
   return lines.join('\n');
 }
 
+async function publishToGitHubIssue(markdown) {
+  const token = process.env.GITHUB_TOKEN || process.env.PUBLIC_GITHUB_TOKEN || '';
+  const repo = process.env.GITHUB_REPO || 'victorgilalejandria/brechas-sur';
+  if (!token) {
+    throw new Error('Falta GITHUB_TOKEN (o PUBLIC_GITHUB_TOKEN) para --publish-github');
+  }
+  if (!/^[^/\s]+\/[^/\s]+$/.test(repo)) {
+    throw new Error(`GITHUB_REPO inválido: "${repo}" (esperado owner/repo)`);
+  }
+
+  const apiBase = `https://api.github.com/repos/${repo}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': USER_AGENT,
+    'Content-Type': 'application/json',
+  };
+  const labelName = 'monitor';
+  const issueTitle = 'Radar de brechas — Sudamérica';
+
+  // Asegurar que la etiqueta exista (422 = ya existe)
+  const labelRes = await fetch(`${apiBase}/labels`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      name: labelName,
+      color: '0e8a16',
+      description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
+    }),
+  });
+  if (!labelRes.ok && labelRes.status !== 422) {
+    const errTxt = await labelRes.text();
+    throw new Error(`GitHub labels API HTTP ${labelRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+
+  const listRes = await fetch(
+    `${apiBase}/issues?state=open&labels=${encodeURIComponent(labelName)}&per_page=10`,
+    { headers }
+  );
+  if (!listRes.ok) {
+    const errTxt = await listRes.text();
+    throw new Error(`GitHub list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+  const issues = await listRes.json();
+  const existing =
+    issues.find((i) => !i.pull_request && i.title === issueTitle) ||
+    issues.find((i) => !i.pull_request);
+
+  if (existing) {
+    const updRes = await fetch(`${apiBase}/issues/${existing.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ title: issueTitle, body: markdown }),
+    });
+    if (!updRes.ok) {
+      const errTxt = await updRes.text();
+      throw new Error(`GitHub update issue HTTP ${updRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const updated = await updRes.json();
+    return { action: 'updated', number: updated.number, url: updated.html_url };
+  }
+
+  const createRes = await fetch(`${apiBase}/issues`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ title: issueTitle, body: markdown, labels: [labelName] }),
+  });
+  if (!createRes.ok) {
+    const errTxt = await createRes.text();
+    throw new Error(`GitHub create issue HTTP ${createRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+  const created = await createRes.json();
+  return { action: 'created', number: created.number, url: created.html_url };
+}
+
+async function publishToForgejoIssue(markdown) {
+  const baseUrl = (process.env.FORGEJO_URL || '').replace(/\/+$/, '');
+  const token = process.env.FORGEJO_TOKEN || '';
+  const repo = process.env.FORGEJO_REPO || '';
+  if (!baseUrl || !token || !repo) {
+    throw new Error('Faltan FORGEJO_URL, FORGEJO_TOKEN o FORGEJO_REPO para --publish-forgejo');
+  }
+
+  const apiBase = `${baseUrl}/api/v1/repos/${repo}`;
+  const headers = {
+    Authorization: `token ${token}`,
+    Accept: 'application/json',
+    'User-Agent': USER_AGENT,
+    'Content-Type': 'application/json',
+  };
+  const labelName = 'monitor';
+  const issueTitle = 'Radar de brechas — Sudamérica';
+
+  // Obtener o crear etiqueta "monitor" (Forgejo requiere ID numérico de etiqueta)
+  let labelId = null;
+  const labelsRes = await fetch(`${apiBase}/labels`, { headers });
+  if (labelsRes.ok) {
+    const labels = await labelsRes.json();
+    const found = labels.find((l) => (l.name || '').toLowerCase() === labelName);
+    if (found) labelId = found.id;
+  }
+  if (labelId === null) {
+    const createLblRes = await fetch(`${apiBase}/labels`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        name: labelName,
+        color: '#0e8a16',
+        description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
+      }),
+    });
+    if (createLblRes.ok) {
+      const createdLbl = await createLblRes.json();
+      labelId = createdLbl.id;
+    }
+  }
+
+  const listRes = await fetch(
+    `${apiBase}/issues?state=open&type=issues&labels=${encodeURIComponent(labelName)}&limit=10`,
+    { headers }
+  );
+  if (!listRes.ok) {
+    const errTxt = await listRes.text();
+    throw new Error(`Forgejo list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+  const issues = await listRes.json();
+  const existing = issues.find((i) => i.title === issueTitle) || issues[0];
+
+  if (existing) {
+    const updRes = await fetch(`${apiBase}/issues/${existing.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ title: issueTitle, body: markdown }),
+    });
+    if (!updRes.ok) {
+      const errTxt = await updRes.text();
+      throw new Error(`Forgejo update issue HTTP ${updRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const updated = await updRes.json();
+    return { action: 'updated', number: updated.number, url: updated.html_url };
+  }
+
+  const createPayload = { title: issueTitle, body: markdown };
+  if (labelId !== null) createPayload.labels = [labelId];
+  const createRes = await fetch(`${apiBase}/issues`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(createPayload),
+  });
+  if (!createRes.ok) {
+    const errTxt = await createRes.text();
+    throw new Error(`Forgejo create issue HTTP ${createRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+  const created = await createRes.json();
+  return { action: 'created', number: created.number, url: created.html_url };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const now = Date.now();
@@ -1763,6 +1929,20 @@ async function main() {
   const jsonPath = path.join(opts.outDir, 'latest.json');
   fs.writeFileSync(mdPath, markdown, 'utf-8');
   fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2), 'utf-8');
+
+  if (opts.publishForgejo) {
+    const res = await publishToForgejoIssue(markdown);
+    if (!opts.quiet && !opts.jsonStdout) {
+      console.log(`Forgejo Issue #${res.number} (${res.action}): ${res.url}`);
+    }
+  }
+
+  if (opts.publishGithub) {
+    const res = await publishToGitHubIssue(markdown);
+    if (!opts.quiet && !opts.jsonStdout) {
+      console.log(`GitHub Issue #${res.number} (${res.action}): ${res.url}`);
+    }
+  }
 
   if (opts.jsonStdout) {
     process.stdout.write(JSON.stringify(payload, null, 2) + '\n');
