@@ -34,16 +34,7 @@ function isActive(href: string): boolean {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem('brechas-sur-tema');
-          if (saved === 'claro' || saved === 'oscuro') {
-            document.documentElement.setAttribute('data-tema', saved);
-          }
-        } catch {}
-      })();
-    </script>
+    <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
     <a href="#contenido" class="sr-only">Ir al contenido principal</a>
@@ -205,95 +196,89 @@ function isActive(href: string): boolean {
       </div>
     </div>
 
-    <script is:inline>
-      (() => {
-        // Mobile drawer
-        const sidebar = document.getElementById('sidebar-nav');
-        const backdrop = document.getElementById('drawer-backdrop');
-        const openBtn = document.getElementById('open-menu');
-        const closeMenu = () => {
-          sidebar?.classList.remove('open');
-          backdrop?.classList.remove('open');
-          openBtn?.setAttribute('aria-expanded', 'false');
-        };
-        openBtn?.addEventListener('click', () => {
-          const opening = !sidebar?.classList.contains('open');
-          sidebar?.classList.toggle('open', opening);
-          backdrop?.classList.toggle('open', opening);
-          openBtn.setAttribute('aria-expanded', String(opening));
-        });
-        backdrop?.addEventListener('click', closeMenu);
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeMenu();
-        });
+    <script>
+      import { SLUG_RE, getWatchlist, onWatchlistChange, saveWatchlist } from '../lib/watchlist-client';
 
-        // Theme cycle: sistema -> claro -> oscuro
-        const themeBtn = document.getElementById('theme-toggle');
-        const themeLabel = document.getElementById('theme-label');
-        const labels = { '': 'Sistema', claro: 'Claro', oscuro: 'Oscuro' };
-        const applyTheme = (val) => {
-          if (val) {
-            document.documentElement.setAttribute('data-tema', val);
-            try { localStorage.setItem('brechas-sur-tema', val); } catch {}
-          } else {
-            document.documentElement.removeAttribute('data-tema');
-            try { localStorage.removeItem('brechas-sur-tema'); } catch {}
-          }
-          if (themeLabel) themeLabel.textContent = labels[val] || 'Sistema';
-        };
-        const current = document.documentElement.getAttribute('data-tema') || '';
-        if (themeLabel) themeLabel.textContent = labels[current] || 'Sistema';
-        themeBtn?.addEventListener('click', () => {
-          const cur = document.documentElement.getAttribute('data-tema') || '';
-          const next = cur === '' ? 'oscuro' : cur === 'oscuro' ? 'claro' : '';
-          applyTheme(next);
-        });
+      // Mobile drawer
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openBtn = document.getElementById('open-menu');
+      const closeMenu = () => {
+        sidebar?.classList.remove('open');
+        backdrop?.classList.remove('open');
+        openBtn?.setAttribute('aria-expanded', 'false');
+      };
+      openBtn?.addEventListener('click', () => {
+        const opening = !sidebar?.classList.contains('open');
+        sidebar?.classList.toggle('open', opening);
+        backdrop?.classList.toggle('open', opening);
+        openBtn.setAttribute('aria-expanded', String(opening));
+      });
+      backdrop?.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
 
-        // Watchlist ("Mis entidades") global state sync
-        const WATCH_KEY = 'brechas-sur-watchlist';
-        const getWatchlist = () => {
+      // Theme cycle: sistema -> claro -> oscuro
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const labels: Record<string, string> = { '': 'Sistema', claro: 'Claro', oscuro: 'Oscuro' };
+      const applyTheme = (val: string) => {
+        if (val) {
+          document.documentElement.setAttribute('data-tema', val);
           try {
-            const raw = localStorage.getItem(WATCH_KEY);
-            return raw ? JSON.parse(raw) : [];
-          } catch {
-            return [];
-          }
-        };
-        const saveWatchlist = (items) => {
-          try {
-            localStorage.setItem(WATCH_KEY, JSON.stringify(items));
+            localStorage.setItem('brechas-sur-tema', val);
           } catch {}
-          syncWatchUI(items);
-          window.dispatchEvent(new CustomEvent('watchlist-change', { detail: items }));
-        };
-        const syncWatchUI = (items) => {
-          const set = new Set(items);
-          const countEl = document.getElementById('nav-watch-count');
-          if (countEl) countEl.textContent = String(items.length);
-          document.querySelectorAll('[data-watch-slug]').forEach((btn) => {
-            const slug = btn.getAttribute('data-watch-slug');
-            const label = btn.getAttribute('data-watch-label');
-            const active = slug ? set.has(slug) : false;
-            btn.setAttribute('aria-pressed', String(active));
-            btn.textContent = label
-              ? (active ? `✓ ${label}` : `+ ${label}`)
-              : (active ? 'Siguiendo' : '+ Seguir');
-          });
-        };
-        document.addEventListener('click', (e) => {
-          const target = e.target instanceof Element ? e.target.closest('[data-watch-slug]') : null;
-          if (!target) return;
-          const slug = target.getAttribute('data-watch-slug');
-          if (!slug) return;
-          const list = getWatchlist();
-          const idx = list.indexOf(slug);
-          if (idx >= 0) list.splice(idx, 1);
-          else list.push(slug);
-          saveWatchlist(list);
+        } else {
+          document.documentElement.removeAttribute('data-tema');
+          try {
+            localStorage.removeItem('brechas-sur-tema');
+          } catch {}
+        }
+        if (themeLabel) themeLabel.textContent = labels[val] || 'Sistema';
+      };
+      const current = document.documentElement.getAttribute('data-tema') || '';
+      if (themeLabel) themeLabel.textContent = labels[current] || 'Sistema';
+      themeBtn?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-tema') || '';
+        const next = cur === '' ? 'oscuro' : cur === 'oscuro' ? 'claro' : '';
+        applyTheme(next);
+      });
+
+      // Watchlist ("Mis entidades") global state sync
+      const syncWatchUI = (items: string[]) => {
+        const set = new Set(items);
+        const countEl = document.getElementById('nav-watch-count');
+        if (countEl) countEl.textContent = String(items.length);
+        document.querySelectorAll('[data-watch-slug]').forEach((btn) => {
+          const slug = btn.getAttribute('data-watch-slug');
+          const label = btn.getAttribute('data-watch-label');
+          const active = slug ? set.has(slug) : false;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.textContent = label
+            ? active
+              ? `✓ ${label}`
+              : `+ ${label}`
+            : active
+              ? 'Siguiendo'
+              : '+ Seguir';
         });
-        syncWatchUI(getWatchlist());
-        window.__brechasWatchlist = { get: getWatchlist, save: saveWatchlist };
-      })();
+      };
+
+      document.addEventListener('click', (e) => {
+        const target = e.target instanceof Element ? e.target.closest('[data-watch-slug]') : null;
+        if (!target) return;
+        const slug = target.getAttribute('data-watch-slug');
+        if (!slug || !SLUG_RE.test(slug)) return;
+        const list = getWatchlist();
+        const idx = list.indexOf(slug);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(slug);
+        saveWatchlist(list);
+      });
+
+      onWatchlistChange(syncWatchUI);
+      syncWatchUI(getWatchlist());
     </script>
   </body>
 </html>

@@ -440,7 +440,6 @@ export const DATA_GUIDES: Record<DataTypeId, DataGuide> = {
 
 export function formatDateES(isoDate: string): string {
   if (!isoDate) return 'Fecha no precisada';
-  const parts = isoDate.split('-').map(Number);
   const months = [
     'ene',
     'feb',
@@ -455,15 +454,30 @@ export function formatDateES(isoDate: string): string {
     'nov',
     'dic',
   ];
-  if (parts.length === 2) {
-    return `${months[parts[1] - 1]} ${parts[0]}`;
+  if (/^\d{4}$/.test(isoDate)) {
+    return isoDate;
   }
-  if (parts.length === 3) {
-    return `${parts[2]} ${months[parts[1] - 1]} ${parts[0]}`;
+  const mMonth = /^(\d{4})-(\d{2})$/.exec(isoDate);
+  if (mMonth) {
+    const monthLabel = months[Number(mMonth[2]) - 1];
+    return monthLabel ? `${monthLabel} ${mMonth[1]}` : isoDate;
+  }
+  const mFull = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (mFull) {
+    const monthLabel = months[Number(mFull[2]) - 1];
+    const day = Number(mFull[3]);
+    return monthLabel && day >= 1 && day <= 31 ? `${day} ${monthLabel} ${mFull[1]}` : isoDate;
   }
   return isoDate;
 }
 
 export function formatNumberES(value: number): string {
   return new Intl.NumberFormat('es-AR').format(value);
+}
+
+export function normalizeSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 }

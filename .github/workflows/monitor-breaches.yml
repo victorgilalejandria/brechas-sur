@@ -33,10 +33,13 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
@@ -45,17 +48,25 @@ jobs:
           INPUT_DAYS: ${{ inputs.days || '14' }}
           INPUT_COUNTRIES: ${{ inputs.countries || '' }}
         run: |
-          ARGS="--days ${INPUT_DAYS}"
-          if [ -n "${INPUT_COUNTRIES}" ]; then
-            ARGS="${ARGS} --country ${INPUT_COUNTRIES}"
+          if ! [[ "${INPUT_DAYS}" =~ ^[0-9]{1,2}$ ]] || [ "${INPUT_DAYS}" -lt 1 ] || [ "${INPUT_DAYS}" -gt 90 ]; then
+            echo "::error::Parámetro 'days' inválido (debe estar entre 1 y 90)."
+            exit 1
           fi
-          node scripts/monitor-breaches.mjs ${ARGS}
+          if [ -n "${INPUT_COUNTRIES}" ] && ! [[ "${INPUT_COUNTRIES}" =~ ^[A-Za-z,[:space:]]{2,60}$ ]]; then
+            echo "::error::Parámetro 'countries' inválido."
+            exit 1
+          fi
+          ARGS=(--days "${INPUT_DAYS}")
+          if [ -n "${INPUT_COUNTRIES}" ]; then
+            ARGS+=(--country "${INPUT_COUNTRIES}")
+          fi
+          node scripts/monitor-breaches.mjs "${ARGS[@]}"
 
       - name: Publicar resumen en GitHub Actions Summary
         run: cat monitor/latest.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guardar reporte como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: radar-brechas-sudamerica
           path: |
@@ -65,7 +76,7 @@ jobs:
 
       - name: Actualizar Issue del radar en GitHub
         if: ${{ github.event_name == 'schedule' || inputs.update_issue }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('node:fs');
@@ -91,10 +102,10 @@ jobs:
               repo,
               state: 'open',
               labels: labelName,
-              per_page: 10,
+              per_page: 20,
             });
 
-            const existing = issues.find((i) => !i.pull_request && i.title === issueTitle) || issues.find((i) => !i.pull_request);
+            const existing = issues.find((i) => !i.pull_request && i.title === issueTitle);
 
             if (existing) {
               await github.rest.issues.update({

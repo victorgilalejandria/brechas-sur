@@ -8,10 +8,11 @@
     "dev": "astro dev",
     "build": "npm run verify && astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && tsc --noEmit -p worker/tsconfig.json",
     "verify": "node scripts/verify-data.mjs",
     "test": "node scripts/test-build.mjs",
     "keygen": "node scripts/keygen.mjs",
+    "decrypt-aviso": "node scripts/decrypt-aviso.mjs",
     "monitor": "node scripts/monitor-breaches.mjs",
     "deploy": "npm run build && wrangler deploy -c worker/wrangler.toml"
   },

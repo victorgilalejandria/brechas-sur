@@ -12,15 +12,100 @@
  *   node scripts/monitor-breaches.mjs --days 30 --min-score 4 --out monitor
  */
 
+import dns from 'node:dns/promises';
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data', 'brechas');
-const USER_AGENT = 'BrechasSurMonitor/1.0 (+https://brechassur.org; public-news-aggregator)';
+const SITE_ORIGIN = process.env.SITE_URL || 'https://brechas-sur.brechas-sur.workers.dev';
+const USER_AGENT = `BrechasSurMonitor/1.0 (+${SITE_ORIGIN}; public-news-aggregator)`;
 const FETCH_TIMEOUT_MS = 12000;
+const MAX_FEED_BYTES = 2 * 1024 * 1024;
+const MAX_REDIRECTS = 3;
 const CONCURRENCY = 4;
 const GNEWS_DELAY_MS = 400;
-const FORBIDDEN_HOST_RE = /(\.onion$|t\.me\/|telegram\.me\/|mega\.nz\/|anonfiles|breachforums)/i;
+
+const FORBIDDEN_DOMAINS = [
+  't.me',
+  'telegram.me',
+  'telegram.org',
+  'mega.nz',
+  'mega.co.nz',
+  'anonfiles.com',
+  'breached.vc',
+  'breached.to',
+  'raidforums.com',
+  'gofile.io',
+  'pixeldrain.com',
+  'mediafire.com',
+  'pastebin.com',
+  'ghostbin.com',
+  'rentry.co',
+  'rentry.org',
+  'catbox.moe',
+  'files.fm',
+  'sendspace.com',
+  '4shared.com',
+  '1fichier.com',
+  'workupload.com',
+  'cyberdrop.me',
+  'doxbin.com',
+  'doxbin.org',
+];
+const FORBIDDEN_HOST_KEYWORDS_RE = /(?:^|\.)(?:breachforums|anonfiles|raidforums|doxbin)(?:\.|$)/i;
+const RESERVED_OR_REBIND_SUFFIXES = [
+  '.localhost',
+  '.local',
+  '.internal',
+  '.example',
+  '.invalid',
+  '.test',
+  '.home.arpa',
+  '.lan',
+  '.corp',
+  '.nip.io',
+  '.sslip.io',
+  '.localtest.me',
+  '.lvh.me',
+];
+
+function isAllowedPublicHttpsUrl(rawUrl) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.port) {
+    return false;
+  }
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+  if (
+    !host ||
+    host === 'localhost' ||
+    host === 'nip.io' ||
+    host === 'sslip.io' ||
+    host === 'localtest.me' ||
+    host === 'lvh.me' ||
+    RESERVED_OR_REBIND_SUFFIXES.some((s) => host.endsWith(s)) ||
+    host === 'onion' ||
+    host.endsWith('.onion') ||
+    host.includes('.onion.') ||
+    /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) ||
+    /^(?:0x[0-9a-f]+|\d+)$/i.test(host) ||
+    host.includes(':')
+  ) {
+    return false;
+  }
+  if (
+    FORBIDDEN_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`)) ||
+    FORBIDDEN_HOST_KEYWORDS_RE.test(host)
+  ) {
+    return false;
+  }
+  return true;
+}
 
 const COUNTRY_NAMES = {
   AR: 'Argentina',
@@ -703,26 +788,35 @@ function buildSources(days) {
   ];
 }
 
+function safeCodePoint(cp) {
+  if (!Number.isInteger(cp) || cp < 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff)) {
+    return '\uFFFD';
+  }
+  return String.fromCodePoint(cp);
+}
+
 function decodeEntities(str) {
   if (!str) return '';
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&#x([0-9a-f]{1,8});/gi, (_, hex) => safeCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d{1,8});/g, (_, dec) => safeCodePoint(parseInt(dec, 10)))
     .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
     .replace(/&apos;/gi, "'")
     .replace(/&ldquo;|&rdquo;/gi, '"')
     .replace(/&lsquo;|&rsquo;/gi, "'")
-    .replace(/&mdash;|&ndash;/gi, '-');
+    .replace(/&mdash;|&ndash;/gi, '-')
+    .replace(/&amp;/gi, '&');
 }
 
 function stripHtml(str) {
   return decodeEntities(str || '')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[<>]/g, ' ')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -743,10 +837,33 @@ function tokenize(str) {
     .filter((t) => t.length >= 3 && !STOPWORDS.has(t) && !/^\d{4}$/.test(t));
 }
 
+function truncateCodePoints(str, maxChars) {
+  const arr = Array.from(str || '');
+  return arr.length > maxChars ? arr.slice(0, maxChars).join('') : arr.join('');
+}
+
 function extractTag(block, tagName) {
-  const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, 'i');
+  const re = new RegExp(
+    `<${tagName}(?:\\s+(?:[^>"'/]|"[^"]*"|'[^']*'|\\/(?!>))*)?>([\\s\\S]*?)<\\/${tagName}>`,
+    'i',
+  );
   const m = block.match(re);
   return m ? m[1].trim() : '';
+}
+
+function extractAtomLink(block) {
+  const tags = [...block.matchAll(/<link\b([^>]*)>/gi)].map((m) => m[1] || '');
+  let fallbackHref = '';
+  for (const attrs of tags) {
+    const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
+    if (!hrefMatch) continue;
+    const href = decodeEntities(hrefMatch[1]).trim();
+    const relMatch = attrs.match(/\brel=["']([^"']+)["']/i);
+    const rel = relMatch ? relMatch[1].trim().toLowerCase() : 'alternate';
+    if (rel === 'alternate') return href;
+    if (!fallbackHref && rel !== 'self' && rel !== 'hub') fallbackHref = href;
+  }
+  return fallbackHref;
 }
 
 function parseFeedXml(xml, source) {
@@ -761,8 +878,7 @@ function parseFeedXml(xml, source) {
     let rawTitle = stripHtml(extractTag(block, 'title'));
     let link = '';
     if (isAtom) {
-      const linkMatch = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*>/i);
-      link = linkMatch ? decodeEntities(linkMatch[1]).trim() : '';
+      link = extractAtomLink(block);
     } else {
       link = stripHtml(extractTag(block, 'link'));
       if (!link) {
@@ -776,7 +892,7 @@ function parseFeedXml(xml, source) {
       extractTag(block, 'summary') ||
       extractTag(block, 'content:encoded') ||
       extractTag(block, 'content');
-    const summary = stripHtml(rawDesc).slice(0, 420);
+    const summary = truncateCodePoints(stripHtml(rawDesc), 420);
 
     const dateStr =
       stripHtml(extractTag(block, 'pubDate')) ||
@@ -797,8 +913,7 @@ function parseFeedXml(xml, source) {
       }
     }
 
-    if (!rawTitle || !link || !/^https:\/\//i.test(link)) continue;
-    if (FORBIDDEN_HOST_RE.test(link)) continue;
+    if (!rawTitle || !link || !isAllowedPublicHttpsUrl(link)) continue;
 
     items.push({
       title: rawTitle,
@@ -1168,29 +1283,133 @@ function clusterItems(items) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+async function readResponseTextBounded(res, maxBytes) {
+  const cl = res.headers.get('content-length');
+  if (cl !== null) {
+    const declared = Number(cl);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      await res.body?.cancel();
+      throw new Error(`Feed excede límite de tamaño (${declared} bytes)`);
+    }
+  }
+  if (!res.body) return '';
+
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        total += value.byteLength;
+        if (total > maxBytes) {
+          await reader.cancel();
+          throw new Error(`Feed excede límite de ${maxBytes} bytes`);
+        }
+        chunks.push(value);
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  return Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength))).toString('utf8');
+}
+
+function isPrivateOrReservedIp(addr) {
+  const clean = addr.toLowerCase().replace(/^\[|\]$/g, '');
+  const v4Mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(clean);
+  if (v4Mapped) return isPrivateOrReservedIp(v4Mapped[1]);
+  if (clean.startsWith('::ffff:')) return true;
+
+  const kind = net.isIP(clean);
+  if (kind === 4) {
+    const [a, b, c] = clean.split('.').map(Number);
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+    if (a === 169 && b === 254) return true; // Link-local / cloud metadata
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 192 && b === 0 && (c === 0 || c === 2)) return true;
+    if (a === 198 && (b === 18 || b === 19)) return true;
+    if (a >= 224) return true;
+    return false;
+  }
+  if (kind === 6) {
+    if (clean === '::' || clean === '::1') return true;
+    if (/^f[cd][0-9a-f]{2}:/.test(clean)) return true; // Unique local fc00::/7
+    if (/^fe[89ab][0-9a-f]:/.test(clean)) return true; // Link-local fe80::/10
+    if (clean.startsWith('ff')) return true; // Multicast
+    return false;
+  }
+  return true;
+}
+
+async function assertPublicDnsResolution(urlStr) {
+  const host = new URL(urlStr).hostname.replace(/^\[|\]$/g, '');
+  const records = await dns.lookup(host, { all: true });
+  if (!records || records.length === 0) {
+    throw new Error('Host sin registros DNS');
+  }
+  for (const rec of records) {
+    if (isPrivateOrReservedIp(rec.address)) {
+      throw new Error('Host resuelve a red privada o reservada');
+    }
+  }
+}
+
+async function fetchFeedWithSafeRedirects(initialUrl, signal) {
+  let currentUrl = initialUrl;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (!isAllowedPublicHttpsUrl(currentUrl)) {
+      throw new Error('Redirección hacia destino no permitido');
+    }
+    if (hop > 0) {
+      await assertPublicDnsResolution(currentUrl);
+    }
+    const res = await fetch(currentUrl, {
+      signal,
+      redirect: 'manual',
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/rss+xml, application/xml, text/xml, application/atom+xml, */*',
+      },
+    });
+    if ([301, 302, 303, 307, 308].includes(res.status)) {
+      const loc = res.headers.get('location');
+      await res.body?.cancel();
+      if (!loc || hop === MAX_REDIRECTS) {
+        throw new Error('Demasiadas redirecciones');
+      }
+      currentUrl = new URL(loc, currentUrl).href;
+      continue;
+    }
+    return res;
+  }
+  throw new Error('Demasiadas redirecciones');
+}
+
 async function fetchOneSource(source) {
   const started = Date.now();
   const maxAttempts = source.id.startsWith('gnews-') ? 2 : 1;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-      const res = await fetch(source.url, {
-        signal: ctrl.signal,
-        headers: {
-          'User-Agent': USER_AGENT,
-          Accept: 'application/rss+xml, application/xml, text/xml, application/atom+xml, */*',
-        },
-      });
-      clearTimeout(timer);
+      const res = await fetchFeedWithSafeRedirects(source.url, ctrl.signal);
 
       if ((res.status === 429 || res.status === 503) && attempt < maxAttempts) {
+        await res.body?.cancel();
+        clearTimeout(timer);
         await sleep(1800 * attempt);
         continue;
       }
 
       if (!res.ok) {
+        await res.body?.cancel();
         return {
           source,
           ok: false,
@@ -1201,7 +1420,7 @@ async function fetchOneSource(source) {
         };
       }
 
-      const xml = await res.text();
+      const xml = await readResponseTextBounded(res, MAX_FEED_BYTES);
       const parsed = parseFeedXml(xml, source);
       return {
         source,
@@ -1213,6 +1432,7 @@ async function fetchOneSource(source) {
       };
     } catch (err) {
       if (attempt < maxAttempts) {
+        clearTimeout(timer);
         await sleep(1200 * attempt);
         continue;
       }
@@ -1224,6 +1444,8 @@ async function fetchOneSource(source) {
         items: [],
         error: err.name === 'AbortError' ? 'Timeout' : err.message,
       };
+    } finally {
+      clearTimeout(timer);
     }
   }
 }
@@ -1263,7 +1485,35 @@ async function fetchWithConcurrency(sources, limit) {
 }
 
 function escapeMd(text) {
-  return (text || '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+  return String(text || '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\r?\n/g, ' ')
+    .replace(/:\/\//g, ':\u200B//')
+    .replace(/\bwww\./gi, 'www\u200B.')
+    .replace(/\\/g, '\\\\')
+    .replace(/([`*_[\]()|!~])/g, '\\$1')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/@([A-Za-z0-9_])/g, '@\u200B$1')
+    .replace(/#(\d)/g, '\\#$1')
+    .trim();
+}
+
+function safeMarkdownUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (!isAllowedPublicHttpsUrl(parsed.href)) return 'https://invalid.example/';
+    return parsed.href
+      .replace(/\(/g, '%28')
+      .replace(/\)/g, '%29')
+      .replace(/\[/g, '%5B')
+      .replace(/\]/g, '%5D')
+      .replace(/</g, '%3C')
+      .replace(/>/g, '%3E')
+      .replace(/[\s"'`]/g, (ch) => encodeURIComponent(ch));
+  } catch {
+    return 'https://invalid.example/';
+  }
 }
 
 function renderMarkdown({
@@ -1322,7 +1572,7 @@ function renderMarkdown({
     '| Fuente | Estado | Notas | Relevantes | Tiempo |',
     '| --- | --- | ---: | ---: | ---: |',
     ...sourceStats.map((s) => {
-      const statusLabel = s.ok ? 'OK' : `Error (${escapeMd(s.error)})`;
+      const statusLabel = s.ok ? 'OK' : `Error (${escapeMd(truncateCodePoints(s.error, 140))})`;
       return `| ${escapeMd(s.name)} | ${statusLabel} | ${s.rawCount} | ${s.keptCount} | ${s.ms} ms |`;
     }),
     '',
@@ -1354,7 +1604,9 @@ function renderMarkdown({
       const topArticles = c.articles.slice(0, 3);
       for (const a of topArticles) {
         const note = a.isGoogleNewsRedirect ? ' _(abrir para URL directa)_' : '';
-        block.push(`  - Fuente: [${escapeMd(a.publisher)} — ${escapeMd(a.title.slice(0, 100))}](${a.url})${note}`);
+        block.push(
+          `  - Fuente: [${escapeMd(a.publisher)} — ${escapeMd(truncateCodePoints(a.title, 100))}](${safeMarkdownUrl(a.url)})${note}`,
+        );
       }
       if (c.articles.length > 3) {
         block.push(`  - _+ ${c.articles.length - 3} nota(s) adicional(es) sobre el mismo evento_`);
@@ -1387,7 +1639,7 @@ function renderMarkdown({
       const m = c.existingMatch;
       const block = [
         `- [ ] **[${c.country}] ${escapeMd(c.headline)}** → ficha existente: \`data/brechas/${m.id}.json\` (${escapeMd(m.entity)}, ${m.disclosureDate})`,
-        ...c.articles.slice(0, 2).map((a) => `  - ${a.dateIso || 's/f'} · [${escapeMd(a.publisher)}](${a.url})`),
+        ...c.articles.slice(0, 2).map((a) => `  - ${a.dateIso || 's/f'} · [${escapeMd(a.publisher)}](${safeMarkdownUrl(a.url)})`),
       ];
       if (c.articles.length > 2) {
         block.push(`  - _+ ${c.articles.length - 2} nota(s) adicional(es)_`);

@@ -1,0 +1,33 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/datos/brechas.csv
+  ! Cross-Origin-Resource-Policy
+  Content-Type: text/csv; charset=utf-8
+  Content-Disposition: attachment; filename="brechas-sur.csv"
+  Cache-Control: public, max-age=300
+  Cross-Origin-Resource-Policy: cross-origin
+
+/datos/brechas.json
+  ! Cross-Origin-Resource-Policy
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+  Cross-Origin-Resource-Policy: cross-origin
+
+/rss.xml
+  ! Cross-Origin-Resource-Policy
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  Cross-Origin-Resource-Policy: cross-origin
+
+/sitemap.xml
+  ! Cross-Origin-Resource-Policy
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  Cross-Origin-Resource-Policy: cross-origin

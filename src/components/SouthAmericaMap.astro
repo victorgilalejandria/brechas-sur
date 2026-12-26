@@ -274,10 +274,9 @@ const labels = enriched.map((c) => {
   }
 </style>
 
-<script is:inline>
-  (() => {
-    const readout = document.getElementById('map-readout');
-    if (!readout) return;
+<script>
+  const readout = document.getElementById('map-readout');
+  if (readout) {
     const defaultText = readout.textContent;
     document.querySelectorAll('.map-country').forEach((el) => {
       const show = () => {
@@ -285,14 +284,17 @@ const labels = enriched.map((c) => {
         const count = Number(el.getAttribute('data-map-count') || '0');
         const crit = Number(el.getAttribute('data-map-critical') || '0');
         const word = count === 1 ? 'ficha' : 'fichas';
-        readout.textContent = crit > 0
-          ? `${name}: ${count} ${word} (${crit} críticas)`
-          : `${name}: ${count} ${word}`;
+        readout.textContent =
+          crit > 0 ? `${name}: ${count} ${word} (${crit} críticas)` : `${name}: ${count} ${word}`;
       };
       el.addEventListener('mouseenter', show);
       el.addEventListener('focus', show);
-      el.addEventListener('mouseleave', () => { readout.textContent = defaultText; });
-      el.addEventListener('blur', () => { readout.textContent = defaultText; });
+      el.addEventListener('mouseleave', () => {
+        readout.textContent = defaultText;
+      });
+      el.addEventListener('blur', () => {
+        readout.textContent = defaultText;
+      });
     });
-  })();
+  }
 </script>

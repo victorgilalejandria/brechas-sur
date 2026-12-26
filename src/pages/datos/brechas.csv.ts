@@ -2,7 +2,11 @@ import type { APIRoute } from 'astro';
 import { getAllBreaches } from '../../lib/breaches';
 
 function csvCell(val: string | number | undefined): string {
-  const s = val === undefined ? '' : String(val);
+  let s = (val === undefined ? '' : String(val)).replace(/[\r\n]+/g, ' ');
+  // Neutralizar fórmulas de planillas de cálculo (CWE-1236) al abrir en Excel / LibreOffice Calc
+  if (/^\s*[=+\-@\t\r]/.test(s)) {
+    s = `'${s}`;
+  }
   if (/[",\r\n]/.test(s)) {
     return `"${s.replace(/"/g, '""')}"`;
   }
@@ -49,7 +53,7 @@ export const GET: APIRoute = () => {
         b.affectedCountLabel,
         b.exposedData.join('|'),
         b.summary,
-        b.sources.map((s) => s.url).join('|'),
+        b.sources.map((s) => s.url.replace(/\|/g, '%7C')).join('|'),
       ]
         .map(csvCell)
         .join(','),

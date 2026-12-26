@@ -104,9 +104,12 @@ const years = stats.byYear.map((y) => y.year).reverse();
   </header>
 
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
-    <p id="results-count" style="margin:0;font-size:14px;color:var(--muted)">
-      Mostrando {breaches.length} de {breaches.length} fichas
-    </p>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <p id="results-count" style="margin:0;font-size:14px;color:var(--muted)">
+        Mostrando {breaches.length} de {breaches.length} fichas
+      </p>
+      <button type="button" id="active-entity-chip" class="tag" hidden title="Quitar filtro de entidad"></button>
+    </div>
     <div style="display:flex;gap:10px;font-size:13px">
       <a href="/datos/brechas.json" class="section-link">Descargar JSON</a>
       <a href="/datos/brechas.csv" class="section-link">Descargar CSV</a>
@@ -131,104 +134,146 @@ const years = stats.byYear.map((y) => y.year).reverse();
     </div>
   </div>
 
-  <script is:inline>
-    (() => {
-      const qEl = document.getElementById('f-q');
-      const paisEl = document.getElementById('f-pais');
-      const riesgoEl = document.getElementById('f-riesgo');
-      const anioEl = document.getElementById('f-anio');
-      const sectorEl = document.getElementById('f-sector');
-      const datoEl = document.getElementById('f-dato');
-      const tipoEl = document.getElementById('f-tipo');
-      const resetBtn = document.getElementById('f-reset');
-      const emptyResetBtn = document.getElementById('empty-reset');
-      const countEl = document.getElementById('results-count');
-      const emptyEl = document.getElementById('empty-state');
-      const rows = Array.from(document.querySelectorAll('[data-breach-row]'));
+  <script>
+    const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    const qEl = document.getElementById('f-q') as HTMLInputElement | null;
+    const paisEl = document.getElementById('f-pais') as HTMLSelectElement | null;
+    const riesgoEl = document.getElementById('f-riesgo') as HTMLSelectElement | null;
+    const anioEl = document.getElementById('f-anio') as HTMLSelectElement | null;
+    const sectorEl = document.getElementById('f-sector') as HTMLSelectElement | null;
+    const datoEl = document.getElementById('f-dato') as HTMLSelectElement | null;
+    const tipoEl = document.getElementById('f-tipo') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('f-reset');
+    const emptyResetBtn = document.getElementById('empty-reset');
+    const entityChip = document.getElementById('active-entity-chip') as HTMLButtonElement | null;
+    const countEl = document.getElementById('results-count');
+    const emptyEl = document.getElementById('empty-state');
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-breach-row]'));
 
-      const readParams = () => {
-        const p = new URLSearchParams(window.location.search);
-        qEl.value = p.get('q') || '';
-        paisEl.value = (p.get('pais') || '').toUpperCase();
-        riesgoEl.value = p.get('riesgo') || '';
-        anioEl.value = p.get('anio') || '';
-        sectorEl.value = p.get('sector') || '';
-        datoEl.value = p.get('dato') || '';
-        tipoEl.value = p.get('tipo') || '';
-      };
+    let entidadFilter = '';
 
-      const syncUrl = () => {
-        const p = new URLSearchParams();
-        if (qEl.value.trim()) p.set('q', qEl.value.trim());
-        if (paisEl.value) p.set('pais', paisEl.value);
-        if (riesgoEl.value) p.set('riesgo', riesgoEl.value);
-        if (anioEl.value) p.set('anio', anioEl.value);
-        if (sectorEl.value) p.set('sector', sectorEl.value);
-        if (datoEl.value) p.set('dato', datoEl.value);
-        if (tipoEl.value) p.set('tipo', tipoEl.value);
-        const qs = p.toString();
-        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-        window.history.replaceState({}, '', nextUrl);
-      };
+    const setSelectSafe = (el: HTMLSelectElement | null, val: string) => {
+      if (!el) return;
+      el.value = val;
+      if (el.selectedIndex === -1) el.value = '';
+    };
 
-      const applyFilters = () => {
-        const q = qEl.value.trim().toLowerCase();
-        const pais = paisEl.value;
-        const riesgo = riesgoEl.value;
-        const anio = anioEl.value;
-        const sector = sectorEl.value;
-        const dato = datoEl.value;
-        const tipo = tipoEl.value;
+    const normalize = (val: string) =>
+      val
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
 
-        let visible = 0;
-        for (const row of rows) {
-          const rowCountry = row.getAttribute('data-country') || '';
-          const affected = (row.getAttribute('data-affected-countries') || '').split(',').filter(Boolean);
-          const exposed = (row.getAttribute('data-exposed') || '').split(',').filter(Boolean);
-          const hay = row.getAttribute('data-search') || '';
+    const readParams = () => {
+      const p = new URLSearchParams(window.location.search);
+      if (qEl) qEl.value = p.get('q') || '';
+      setSelectSafe(paisEl, (p.get('pais') || '').trim().toUpperCase());
+      setSelectSafe(riesgoEl, (p.get('riesgo') || '').trim().toLowerCase());
+      setSelectSafe(anioEl, (p.get('anio') || '').trim());
+      setSelectSafe(sectorEl, (p.get('sector') || '').trim().toLowerCase());
+      setSelectSafe(datoEl, (p.get('dato') || '').trim().toLowerCase());
+      setSelectSafe(tipoEl, (p.get('tipo') || '').trim().toLowerCase());
+      const rawEntidad = (p.get('entidad') || '').trim().toLowerCase();
+      entidadFilter = SLUG_RE.test(rawEntidad) ? rawEntidad : '';
+    };
 
-          const matchQ = !q || hay.includes(q);
-          const matchPais = !pais || rowCountry === pais || affected.includes(pais);
-          const matchRiesgo = !riesgo || row.getAttribute('data-risk') === riesgo;
-          const matchAnio = !anio || row.getAttribute('data-year') === anio;
-          const matchSector = !sector || row.getAttribute('data-sector') === sector;
-          const matchDato = !dato || exposed.includes(dato);
-          const matchTipo = !tipo || row.getAttribute('data-entity-type') === tipo;
+    const syncUrl = () => {
+      const p = new URLSearchParams();
+      if (qEl?.value.trim()) p.set('q', qEl.value.trim());
+      if (paisEl?.value) p.set('pais', paisEl.value);
+      if (riesgoEl?.value) p.set('riesgo', riesgoEl.value);
+      if (anioEl?.value) p.set('anio', anioEl.value);
+      if (sectorEl?.value) p.set('sector', sectorEl.value);
+      if (datoEl?.value) p.set('dato', datoEl.value);
+      if (tipoEl?.value) p.set('tipo', tipoEl.value);
+      if (entidadFilter) p.set('entidad', entidadFilter);
+      const qs = p.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState({}, '', nextUrl);
+    };
 
-          const show = matchQ && matchPais && matchRiesgo && matchAnio && matchSector && matchDato && matchTipo;
-          row.hidden = !show;
-          if (show) visible++;
-        }
+    const applyFilters = () => {
+      const qTerms = normalize(qEl?.value.trim() || '')
+        .split(/\s+/)
+        .filter(Boolean);
+      const pais = paisEl?.value || '';
+      const riesgo = riesgoEl?.value || '';
+      const anio = anioEl?.value || '';
+      const sector = sectorEl?.value || '';
+      const dato = datoEl?.value || '';
+      const tipo = tipoEl?.value || '';
 
-        if (countEl) {
-          countEl.textContent = `Mostrando ${visible} de ${rows.length} fichas`;
-        }
-        if (emptyEl) {
-          emptyEl.hidden = visible > 0;
-        }
-        syncUrl();
-      };
+      let visible = 0;
+      for (const row of rows) {
+        const rowCountry = row.getAttribute('data-country') || '';
+        const affected = (row.getAttribute('data-affected-countries') || '').split(',').filter(Boolean);
+        const exposed = (row.getAttribute('data-exposed') || '').split(',').filter(Boolean);
+        const hay = row.getAttribute('data-search') || '';
+        const slug = row.getAttribute('data-entity-slug') || '';
 
-      const resetAll = () => {
-        qEl.value = '';
-        paisEl.value = '';
-        riesgoEl.value = '';
-        anioEl.value = '';
-        sectorEl.value = '';
-        datoEl.value = '';
-        tipoEl.value = '';
-        applyFilters();
-      };
+        const matchQ = qTerms.length === 0 || qTerms.every((term) => hay.includes(term));
+        const matchPais = !pais || rowCountry === pais || affected.includes(pais);
+        const matchRiesgo = !riesgo || row.getAttribute('data-risk') === riesgo;
+        const matchAnio = !anio || row.getAttribute('data-year') === anio;
+        const matchSector = !sector || row.getAttribute('data-sector') === sector;
+        const matchDato = !dato || exposed.includes(dato);
+        const matchTipo = !tipo || row.getAttribute('data-entity-type') === tipo;
+        const matchEntidad = !entidadFilter || slug === entidadFilter;
 
-      [qEl, paisEl, riesgoEl, anioEl, sectorEl, datoEl, tipoEl].forEach((el) => {
-        el?.addEventListener('input', applyFilters);
-        el?.addEventListener('change', applyFilters);
-      });
-      resetBtn?.addEventListener('click', resetAll);
-      emptyResetBtn?.addEventListener('click', resetAll);
+        const show =
+          matchQ &&
+          matchPais &&
+          matchRiesgo &&
+          matchAnio &&
+          matchSector &&
+          matchDato &&
+          matchTipo &&
+          matchEntidad;
+        row.hidden = !show;
+        if (show) visible++;
+      }
 
+      if (entityChip) {
+        entityChip.hidden = !entidadFilter;
+        entityChip.textContent = entidadFilter ? `Entidad: ${entidadFilter} ×` : '';
+      }
+      if (countEl) {
+        countEl.textContent = `Mostrando ${visible} de ${rows.length} fichas`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+      syncUrl();
+    };
+
+    const resetAll = () => {
+      if (qEl) qEl.value = '';
+      if (paisEl) paisEl.value = '';
+      if (riesgoEl) riesgoEl.value = '';
+      if (anioEl) anioEl.value = '';
+      if (sectorEl) sectorEl.value = '';
+      if (datoEl) datoEl.value = '';
+      if (tipoEl) tipoEl.value = '';
+      entidadFilter = '';
+      applyFilters();
+    };
+
+    entityChip?.addEventListener('click', () => {
+      entidadFilter = '';
+      applyFilters();
+    });
+    [qEl, paisEl, riesgoEl, anioEl, sectorEl, datoEl, tipoEl].forEach((el) => {
+      el?.addEventListener('input', applyFilters);
+      el?.addEventListener('change', applyFilters);
+    });
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+    window.addEventListener('popstate', () => {
       readParams();
       applyFilters();
-    })();
+    });
+
+    readParams();
+    applyFilters();
   </script>
 </Layout>

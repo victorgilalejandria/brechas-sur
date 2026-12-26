@@ -128,10 +128,18 @@ export function getRegionalStats(): RegionalStats {
   const dataCounts = new Map<DataTypeId, number>();
 
   for (const b of breaches) {
-    const c = countryCounts.get(b.country) || { count: 0, critical: 0 };
-    c.count += 1;
-    if (b.risk === 'critico') c.critical += 1;
-    countryCounts.set(b.country, c);
+    const touchedCountries = new Set<CountryCode>([b.country]);
+    if (b.affectedCountries) {
+      for (const ac of b.affectedCountries) {
+        if (ac !== 'REG') touchedCountries.add(ac);
+      }
+    }
+    for (const code of touchedCountries) {
+      const c = countryCounts.get(code) || { count: 0, critical: 0 };
+      c.count += 1;
+      if (b.risk === 'critico') c.critical += 1;
+      countryCounts.set(code, c);
+    }
 
     const y = getYearOfBreach(b);
     yearCounts.set(y, (yearCounts.get(y) || 0) + 1);

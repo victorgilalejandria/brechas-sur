@@ -4,6 +4,7 @@ import { COUNTRIES, RISK_META, SITE } from '../lib/catalog';
 
 function escapeXml(str: string): string {
   return str
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -18,7 +19,10 @@ export const GET: APIRoute = ({ site }) => {
   const items = breaches
     .map((b) => {
       const link = `${baseUrl}/brecha/${b.id}/`;
-      const pubDate = new Date(`${b.disclosureDate}T12:00:00Z`).toUTCString();
+      const parsedDate = new Date(`${b.disclosureDate}T12:00:00Z`);
+      const pubDate = Number.isNaN(parsedDate.getTime())
+        ? new Date(0).toUTCString()
+        : parsedDate.toUTCString();
       const title = `[${b.country} · ${RISK_META[b.risk].label}] ${b.entity}`;
       return `    <item>
       <title>${escapeXml(title)}</title>

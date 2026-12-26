@@ -5,7 +5,7 @@ Registro ciudadano abierto de brechas de seguridad y filtraciones de datos perso
 ## Qué incluye
 
 - **Portada con mapa interactivo de Sudamérica:** intensidad por país, buscador inmediato y métricas clave.
-- **Registro con filtros avanzados (`/brechas/`):** búsqueda instantánea y filtros por país (`AR`, `BR`, `CL`, `CO`, `PE`, `UY`, `PY`, `EC`, `BO`, `REG`), riesgo, año, sector, tipo de dato expuesto y tipo de entidad, sincronizados con la URL.
+- **Registro con filtros avanzados (`/brechas/`):** búsqueda instantánea y filtros por país (`AR`, `BR`, `CL`, `CO`, `PE`, `UY`, `PY`, `EC`, `BO`, `VE`, `REG`), riesgo, año, sector, tipo de dato expuesto y tipo de entidad, sincronizados con la URL.
 - **Fichas detalladas (`/brecha/[id]/`):** resumen, alcance, vector de ataque, respuesta oficial, pasos de autoprotección, regulador nacional y fuentes públicas verificadas.
 - **Vista de cadena de suministro (`/proveedores/`):** seguimiento específico de brechas vía terceros (proveedores de nube, software municipal/sanitario, PSTI financieros).
 - **Estadísticas y marco legal (`/estadisticas/`):** distribución por país, sector, vector y datos + tabla comparativa de autoridades (AAIP, ANPD, ANCI, SIC, URCDP, SPDP, etc.) y CERTs regionales.
@@ -52,7 +52,7 @@ El script guarda un resumen en `monitor/latest.md` y datos estructurados en `mon
    ```bash
    npm run keygen
    ```
-   Esto actualiza `src/data/tip-public-key.json` y crea `private-key.pem` (guardalo fuera del repo en un gestor cifrado).
+   Esto actualiza `src/data/tip-public-key.json` y crea `private-key.pem` (guardalo fuera del repo en un gestor cifrado). Para descifrar paquetes fuera de línea usá `npm run decrypt-aviso -- <archivo> --key private-key.pem`.
 2. Compilá el sitio estático con `npm run build`.
 3. Configurá tu KV namespace en `worker/wrangler.toml` y desplegá con `npx wrangler deploy -c worker/wrangler.toml`.
 

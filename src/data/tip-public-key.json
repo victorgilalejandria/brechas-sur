@@ -7,5 +7,6 @@
   "key_ops": [
     "wrapKey"
   ],
-  "generatedAt": "2026-12-25T10:27:41.699Z"
+  "generatedAt": "2026-12-25T10:27:41.699Z",
+  "kid": "b9f670f031404a1e"
 }

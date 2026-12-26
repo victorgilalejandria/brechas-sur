@@ -1,6 +1,13 @@
 ---
 import type { BreachRecord } from '../lib/types';
-import { DATA_GUIDES, ENTITY_TYPE_LABELS, SECTOR_LABELS, formatDateES } from '../lib/catalog';
+import {
+  COUNTRIES,
+  DATA_GUIDES,
+  ENTITY_TYPE_LABELS,
+  SECTOR_LABELS,
+  formatDateES,
+  normalizeSearch,
+} from '../lib/catalog';
 import RiskBadge from './RiskBadge.astro';
 import CountryBadge from './CountryBadge.astro';
 
@@ -15,6 +22,7 @@ const { breach } = Astro.props;
   class="breach-row"
   data-breach-row
   data-id={breach.id}
+  data-entity-slug={breach.entitySlug}
   data-country={breach.country}
   data-affected-countries={(breach.affectedCountries || []).join(',')}
   data-risk={breach.risk}
@@ -23,7 +31,9 @@ const { breach } = Astro.props;
   data-vector={breach.vector}
   data-year={breach.disclosureDate.slice(0, 4)}
   data-exposed={breach.exposedData.join(',')}
-  data-search={`${breach.entity} ${breach.summary} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${SECTOR_LABELS[breach.sector]}`.toLowerCase()}
+  data-search={normalizeSearch(
+    `${breach.id} ${breach.entity} ${breach.summary} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${COUNTRIES[breach.country].name} ${SECTOR_LABELS[breach.sector]}`,
+  )}
 >
   <div>
     <div class="breach-meta-top">

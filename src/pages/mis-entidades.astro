@@ -1,18 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BreachRow from '../components/BreachRow.astro';
-import { COUNTRIES, ENTITY_TYPE_LABELS, SECTOR_LABELS } from '../lib/catalog';
+import { COUNTRIES, ENTITY_TYPE_LABELS, SECTOR_LABELS, normalizeSearch } from '../lib/catalog';
 import { getAllBreaches, getEntitiesSummary } from '../lib/breaches';
 
 const breaches = getAllBreaches();
 const entities = getEntitiesSummary();
-
-function normalizeSearch(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
 ---
 
 <Layout
@@ -153,114 +146,124 @@ function normalizeSearch(value: string): string {
     </div>
   </section>
 
-  <script is:inline define:vars={{ entityNames: Object.fromEntries(entities.map((e) => [e.slug, e.name])) }}>
-    (() => {
-      const pillsEl = document.getElementById('watch-pills');
-      const emptyEl = document.getElementById('watch-empty');
-      const clearBtn = document.getElementById('clear-watch');
-      const resultsWrap = document.getElementById('watch-results-wrap');
-      const countEl = document.getElementById('watch-breach-count');
-      const rowWraps = Array.from(document.querySelectorAll('[data-watch-row-entity]'));
+  <script
+    type="application/json"
+    id="entity-names-data"
+    set:html={JSON.stringify(Object.fromEntries(entities.map((e) => [e.slug, e.name]))).replace(/</g, '\\u003c')}
+  />
 
-      const entityQueryEl = document.getElementById('watch-entity-q');
-      const entityResetBtn = document.getElementById('watch-entity-reset');
-      const entityEmptyResetBtn = document.getElementById('entity-empty-reset');
-      const entityCountEl = document.getElementById('entity-search-count');
-      const entityTableWrap = document.getElementById('entity-table-wrap');
-      const entityEmptyEl = document.getElementById('entity-search-empty');
-      const entityTermEl = document.getElementById('entity-search-term');
-      const entityRows = Array.from(document.querySelectorAll('[data-entity-row]'));
+  <script>
+    import { getWatchlist, onWatchlistChange, saveWatchlist } from '../lib/watchlist-client';
 
-      const normalize = (value) =>
-        value
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '');
+    const namesScript = document.getElementById('entity-names-data');
+    const entityNames: Record<string, string> = namesScript?.textContent
+      ? JSON.parse(namesScript.textContent)
+      : {};
 
-      const filterEntities = () => {
-        const raw = entityQueryEl ? entityQueryEl.value.trim() : '';
-        const terms = normalize(raw).split(/\s+/).filter(Boolean);
+    const pillsEl = document.getElementById('watch-pills');
+    const emptyEl = document.getElementById('watch-empty');
+    const clearBtn = document.getElementById('clear-watch');
+    const resultsWrap = document.getElementById('watch-results-wrap');
+    const countEl = document.getElementById('watch-breach-count');
+    const rowWraps = Array.from(document.querySelectorAll<HTMLElement>('[data-watch-row-entity]'));
 
-        let visible = 0;
-        for (const row of entityRows) {
-          const hay = row.getAttribute('data-entity-search') || '';
-          const show = terms.length === 0 || terms.every((term) => hay.includes(term));
-          row.hidden = !show;
-          if (show) visible++;
-        }
+    const entityQueryEl = document.getElementById('watch-entity-q') as HTMLInputElement | null;
+    const entityResetBtn = document.getElementById('watch-entity-reset');
+    const entityEmptyResetBtn = document.getElementById('entity-empty-reset');
+    const entityCountEl = document.getElementById('entity-search-count');
+    const entityTableWrap = document.getElementById('entity-table-wrap');
+    const entityEmptyEl = document.getElementById('entity-search-empty');
+    const entityTermEl = document.getElementById('entity-search-term');
+    const entityRows = Array.from(document.querySelectorAll<HTMLElement>('[data-entity-row]'));
 
-        if (entityCountEl) {
-          entityCountEl.textContent = `Mostrando ${visible} de ${entityRows.length} entidades`;
-        }
-        if (entityTableWrap) {
-          entityTableWrap.hidden = visible === 0;
-        }
-        if (entityEmptyEl) {
-          entityEmptyEl.hidden = visible > 0;
-        }
-        if (entityTermEl) {
-          entityTermEl.textContent = `«${raw}»`;
-        }
-      };
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
 
-      const resetEntitySearch = () => {
-        if (!entityQueryEl) return;
-        entityQueryEl.value = '';
-        filterEntities();
-        entityQueryEl.focus();
-      };
+    const filterEntities = () => {
+      const raw = entityQueryEl ? entityQueryEl.value.trim() : '';
+      const terms = normalize(raw).split(/\s+/).filter(Boolean);
 
-      entityQueryEl?.addEventListener('input', filterEntities);
-      entityQueryEl?.addEventListener('search', filterEntities);
-      entityResetBtn?.addEventListener('click', resetEntitySearch);
-      entityEmptyResetBtn?.addEventListener('click', resetEntitySearch);
-
-      const initialQuery = new URLSearchParams(window.location.search).get('q');
-      if (initialQuery && entityQueryEl) {
-        entityQueryEl.value = initialQuery;
+      let visible = 0;
+      for (const row of entityRows) {
+        const hay = row.getAttribute('data-entity-search') || '';
+        const show = terms.length === 0 || terms.every((term) => hay.includes(term));
+        row.hidden = !show;
+        if (show) visible++;
       }
+
+      if (entityCountEl) {
+        entityCountEl.textContent = `Mostrando ${visible} de ${entityRows.length} entidades`;
+      }
+      if (entityTableWrap) {
+        entityTableWrap.hidden = visible === 0;
+      }
+      if (entityEmptyEl) {
+        entityEmptyEl.hidden = visible > 0;
+      }
+      if (entityTermEl) {
+        entityTermEl.textContent = `«${raw}»`;
+      }
+    };
+
+    const resetEntitySearch = () => {
+      if (!entityQueryEl) return;
+      entityQueryEl.value = '';
       filterEntities();
+      entityQueryEl.focus();
+    };
 
-      const render = () => {
-        const list = window.__brechasWatchlist ? window.__brechasWatchlist.get() : [];
-        const set = new Set(list);
-        if (emptyEl) emptyEl.hidden = list.length > 0;
-        if (clearBtn) clearBtn.hidden = list.length === 0;
-        if (resultsWrap) resultsWrap.hidden = list.length === 0;
+    entityQueryEl?.addEventListener('input', filterEntities);
+    entityQueryEl?.addEventListener('search', filterEntities);
+    entityResetBtn?.addEventListener('click', resetEntitySearch);
+    entityEmptyResetBtn?.addEventListener('click', resetEntitySearch);
 
-        if (pillsEl) {
-          pillsEl.innerHTML = '';
-          for (const slug of list) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'tag';
-            btn.textContent = `${entityNames[slug] || slug} ×`;
-            btn.title = 'Dejar de seguir';
-            btn.addEventListener('click', () => {
-              const next = list.filter((x) => x !== slug);
-              window.__brechasWatchlist?.save(next);
-            });
-            pillsEl.appendChild(btn);
-          }
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery && entityQueryEl) {
+      entityQueryEl.value = initialQuery;
+    }
+    filterEntities();
+
+    const render = (list = getWatchlist()) => {
+      const set = new Set(list);
+      if (emptyEl) emptyEl.hidden = list.length > 0;
+      if (clearBtn) clearBtn.hidden = list.length === 0;
+      if (resultsWrap) resultsWrap.hidden = list.length === 0;
+
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        for (const slug of list) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag';
+          const displayName = Object.hasOwn(entityNames, slug) ? entityNames[slug] : slug;
+          btn.textContent = `${displayName} ×`;
+          btn.title = 'Dejar de seguir';
+          btn.addEventListener('click', () => {
+            saveWatchlist(list.filter((x) => x !== slug));
+          });
+          pillsEl.appendChild(btn);
         }
+      }
 
-        let matches = 0;
-        for (const wrap of rowWraps) {
-          const slug = wrap.getAttribute('data-watch-row-entity');
-          const show = slug ? set.has(slug) : false;
-          wrap.hidden = !show;
-          if (show) matches++;
-        }
-        if (countEl) {
-          countEl.textContent = `${matches} ${matches === 1 ? 'ficha encontrada' : 'fichas encontradas'}`;
-        }
-      };
+      let matches = 0;
+      for (const wrap of rowWraps) {
+        const slug = wrap.getAttribute('data-watch-row-entity');
+        const show = slug ? set.has(slug) : false;
+        wrap.hidden = !show;
+        if (show) matches++;
+      }
+      if (countEl) {
+        countEl.textContent = `${matches} ${matches === 1 ? 'ficha encontrada' : 'fichas encontradas'}`;
+      }
+    };
 
-      clearBtn?.addEventListener('click', () => {
-        window.__brechasWatchlist?.save([]);
-      });
-      window.addEventListener('watchlist-change', render);
-      render();
-    })();
+    clearBtn?.addEventListener('click', () => {
+      saveWatchlist([]);
+    });
+    onWatchlistChange(render);
+    render();
   </script>
 </Layout>

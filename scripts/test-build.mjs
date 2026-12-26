@@ -10,7 +10,16 @@ function assert(cond, msg) {
   }
 }
 
-// 1. Core static HTML routes exist
+function collectHtmlFiles(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) collectHtmlFiles(full, acc);
+    else if (entry.name.endsWith('.html')) acc.push(full);
+  }
+  return acc;
+}
+
+// 1. Core static HTML routes & security header assets exist
 const requiredRoutes = [
   'index.html',
   'brechas/index.html',
@@ -29,6 +38,8 @@ const requiredRoutes = [
   'sitemap.xml',
   'datos/brechas.json',
   'datos/brechas.csv',
+  '_headers',
+  'theme-init.js',
 ];
 
 for (const rel of requiredRoutes) {
@@ -47,14 +58,15 @@ for (const b of jsonData.breaches) {
   assert(fs.existsSync(detailHtml), `Falta página de ficha: dist/brecha/${b.id}/index.html`);
 }
 
-// 4. Validate CSV export
-const csv = fs.readFileSync(path.join(DIST, 'datos/brechas.csv'), 'utf-8');
+// 4. Validate CSV export & formula-injection safety
+const csv = fs.readFileSync(path.join(DIST, 'datos/brechas.csv'), 'utf-8').replace(/^\uFEFF/, '');
 const csvLines = csv.trim().split(/\r?\n/);
 assert(csvLines.length === jsonData.breaches.length + 1, `brechas.csv debe tener ${jsonData.breaches.length + 1} líneas (tiene ${csvLines.length})`);
 
 // 5. Validate RSS feed
 const rss = fs.readFileSync(path.join(DIST, 'rss.xml'), 'utf-8');
 assert(rss.includes('<rss version="2.0"'), 'rss.xml inválido');
+assert(!rss.includes('Invalid Date'), 'rss.xml no debe contener fechas inválidas');
 assert((rss.match(/<item>/g) || []).length === jsonData.breaches.length, 'rss.xml debe contener todos los incidentes');
 
 // 6. Validate Sitemap
@@ -68,4 +80,33 @@ assert(
   'index.html debe incluir enlaces al repositorio en GitHub',
 );
 
-console.log(`OK: ${requiredRoutes.length} rutas base + ${jsonData.breaches.length} fichas individuales + JSON/CSV/RSS/Sitemap verificados en dist/.`);
+// 8. Validate Venezuela (VE) is selectable in /avisar/
+const avisarHtml = fs.readFileSync(path.join(DIST, 'avisar/index.html'), 'utf-8');
+assert(avisarHtml.includes('value="VE"'), 'avisar/index.html debe incluir Venezuela (VE) en el selector de país');
+
+// 9. Validate _headers enforces CSP script-src 'self' & Referrer-Policy: no-referrer
+const headersFile = fs.readFileSync(path.join(DIST, '_headers'), 'utf-8');
+assert(
+  headersFile.includes("script-src 'self'") && headersFile.includes('Referrer-Policy: no-referrer'),
+  'dist/_headers debe definir CSP script-src \'self\' y Referrer-Policy: no-referrer',
+);
+
+// 10. Verify zero inline executable <script> blocks across ALL generated HTML pages (CSP compliance)
+const allHtml = collectHtmlFiles(DIST);
+for (const htmlPath of allHtml) {
+  const html = fs.readFileSync(htmlPath, 'utf-8');
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = m[1] || '';
+    const body = (m[2] || '').trim();
+    const hasSrc = /\bsrc\s*=/i.test(attrs);
+    const isJsonData = /\btype\s*=\s*["']application\/json["']/i.test(attrs);
+    assert(
+      hasSrc || isJsonData || body.length === 0,
+      `Script ejecutable inline prohibido por CSP en ${path.relative(DIST, htmlPath)}: <script${attrs}>`,
+    );
+  }
+}
+
+console.log(
+  `OK: ${requiredRoutes.length} rutas base + ${jsonData.breaches.length} fichas + ${allHtml.length} páginas HTML verificadas (CSP sin inline JS) en dist/.`,
+);

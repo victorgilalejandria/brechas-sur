@@ -5,6 +5,8 @@ compatibility_date = "2026-01-01"
 [assets]
 directory = "../dist"
 binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/mcp", "/mcp/", "/api/*"]
 
 [[kv_namespaces]]
 binding = "AVISOS_KV"
