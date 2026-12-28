@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker opcional para Brechas Sur:
+ * Cloudflare Worker opcional para Radar Brechas:
  * - Sirve los archivos estáticos compilados de Astro (ASSETS) con cabeceras de seguridad
  * - Expone POST /mcp (Model Context Protocol sobre HTTP) para consultar el registro
  * - Expone POST /api/aviso para almacenar avisos cifrados de tamaño fijo en KV con TTL de 30 días
@@ -229,7 +229,7 @@ function withSecurityHeaders(response: Response, pathname: string): Response {
     if (!headers.has(k)) headers.set(k, v);
   }
   if (pathname === '/datos/brechas.csv' && !headers.has('Content-Disposition')) {
-    headers.set('Content-Disposition', 'attachment; filename="brechas-sur.csv"');
+    headers.set('Content-Disposition', 'attachment; filename="radar-brechas.csv"');
   }
   if (!headers.has('Cross-Origin-Resource-Policy')) {
     headers.set(
@@ -346,7 +346,7 @@ async function handleMcp(request: Request, env: Env): Promise<Response> {
     return jsonRpc(reqId, {
       protocolVersion: '2025-03-26',
       capabilities: { tools: {} },
-      serverInfo: { name: 'brechas-sur', version: '1.0.0' },
+      serverInfo: { name: 'radar-brechas', version: '1.0.0' },
     });
   }
 

@@ -120,7 +120,7 @@ jobs:
           BREACH_ENTITY: ${{ steps.gen.outputs.breach_entity }}
           BREACH_COUNTRY: ${{ steps.gen.outputs.breach_country }}
         run: |
-          git config user.name "${GITHUB_ACTOR:-Brechas Sur Bot}"
+          git config user.name "${GITHUB_ACTOR:-Radar Brechas Bot}"
           git config user.email "${GITHUB_ACTOR:-bot}@users.noreply.github.com"
           git add "${BREACH_FILE}"
           if git diff --cached --quiet; then

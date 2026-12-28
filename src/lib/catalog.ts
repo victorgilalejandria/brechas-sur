@@ -10,13 +10,13 @@ import type {
 } from './types';
 
 export const SITE = {
-  name: 'Brechas Sur',
+  name: 'Radar Brechas',
   tagline: 'Registro ciudadano de brechas de seguridad en Argentina y Sudamérica',
   description:
     'Registro abierto y verificable de brechas de seguridad y filtraciones de datos personales en Argentina y Sudamérica. Fichas con fuentes públicas, estadísticas regionales, guías de acción, RSS y API abierta.',
   url:
     (typeof process !== 'undefined' && process.env?.SITE_URL) ||
-    'https://brechas-sur.brechas-sur.workers.dev',
+    'https://radarbrechas.com.ar',
   repoUrl: 'https://github.com/victorgilalejandria/brechas-sur',
 };
 

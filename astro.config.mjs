@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://brechas-sur.brechas-sur.workers.dev',
+  site: process.env.SITE_URL || 'https://radarbrechas.com.ar',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

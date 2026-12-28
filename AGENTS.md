@@ -1,8 +1,8 @@
-# Brechas Sur — Repository Guidelines
+# Radar Brechas — Repository Guidelines
 
 ## Overview
 
-**Brechas Sur** is an open-source, Astro static-first citizen registry of security breaches and data leaks in Argentina and South America.
+**Radar Brechas** (`https://radarbrechas.com.ar`) is an open-source, Astro static-first citizen registry of security breaches and data leaks in Argentina and South America.
 
 - **Public Repo:** `https://github.com/victorgilalejandria/brechas-sur`
 - **Git Object Format:** **SHA-256** (`--object-format=sha256`). Keep this repository on SHA-256; do not convert or re-initialize as SHA-1.

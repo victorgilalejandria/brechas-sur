@@ -1,6 +1,6 @@
-# Brechas Sur
+# Radar Brechas
 
-Registro ciudadano abierto de brechas de seguridad y filtraciones de datos personales en **Argentina y Sudamérica**. Inspirado en [brechas.es](https://brechas.es) y diseñado desde el primer día como proyecto multipaís, estático-primero y colaborativo mediante Git.
+Registro ciudadano abierto de brechas de seguridad y filtraciones de datos personales en **Argentina y Sudamérica** ([radarbrechas.com.ar](https://radarbrechas.com.ar)). Inspirado en [brechas.es](https://brechas.es) y diseñado desde el primer día como proyecto multipaís, estático-primero y colaborativo mediante Git.
 
 ## Qué incluye
 
@@ -53,7 +53,7 @@ Además, Forgejo Actions incluye dos formularios web (`workflow_dispatch`):
 ### Sitio estático (gratis en Cloudflare Pages, Vercel, Netlify o GitHub Pages)
 - **Comando de compilación:** `npm run build`
 - **Directorio de salida:** `dist`
-- **Variable opcional:** `SITE_URL=https://tu-dominio.org`
+- **Variable opcional:** `SITE_URL=https://radarbrechas.com.ar`
 
 ### Con Worker de Cloudflare (habilita `/mcp` y `/api/aviso`)
 1. Generá tu propio par de claves RSA-OAEP antes de ir a producción:
@@ -70,4 +70,4 @@ Leé [CONTRIBUTING.md](CONTRIBUTING.md) para agregar un incidente público o cor
 
 ## Licencia
 
-Código y estructura bajo licencia [MIT](LICENSE). Brechas Sur nunca aloja datos filtrados ni enlaza repositorios clandestinos.
+Código y estructura bajo licencia [MIT](LICENSE). Radar Brechas nunca aloja datos filtrados ni enlaza repositorios clandestinos.

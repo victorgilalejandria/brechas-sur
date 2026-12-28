@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Brechas Sur — Generador y actualizador automatizado de fichas a partir de URLs verificadas.
+ * Radar Brechas — Generador y actualizador automatizado de fichas a partir de URLs verificadas.
  *
  * Permite publicar pasando únicamente BREACH_SOURCE_URLS (una o más URLs HTTPS directas):
  * - Descarga cada artículo y extrae título, medio, fecha, descripción y primeros párrafos.
@@ -640,7 +640,7 @@ async function tryGeminiEnrichment(pages, heuristic) {
     )
     .join('\n\n');
 
-  const prompt = `Sos editor de Brechas Sur, un registro ciudadano en español (rioplatense neutro) de brechas de seguridad en Sudamérica.
+  const prompt = `Sos editor de Radar Brechas, un registro ciudadano en español (rioplatense neutro) de brechas de seguridad en Sudamérica.
 Con base EXCLUSIVAMENTE en las fuentes públicas provistas abajo, devolvé un objeto JSON válido con estos campos exactos:
 {
   "entity": "Nombre limpio de la entidad afectada",

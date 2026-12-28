@@ -1,4 +1,4 @@
-name: Verificar y compilar Brechas Sur
+name: Verificar y compilar Radar Brechas
 
 on:
   push:

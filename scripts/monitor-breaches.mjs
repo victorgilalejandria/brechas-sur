@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Brechas Sur — Monitor de avisos y noticias de brechas de seguridad en Sudamérica.
+ * Radar Brechas — Monitor de avisos y noticias de brechas de seguridad en Sudamérica.
  *
  * Recolecta fuentes públicas (Google News RSS por país, medios regionales de ciberseguridad
  * y medios globales filtrados para Sudamérica), elimina ruido, agrupa notas sobre un mismo
@@ -18,8 +18,8 @@ import net from 'node:net';
 import path from 'node:path';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data', 'brechas');
-const SITE_ORIGIN = process.env.SITE_URL || 'https://brechas-sur.brechas-sur.workers.dev';
-const USER_AGENT = `BrechasSurMonitor/1.0 (+${SITE_ORIGIN}; public-news-aggregator)`;
+const SITE_ORIGIN = process.env.SITE_URL || 'https://radarbrechas.com.ar';
+const USER_AGENT = `RadarBrechasMonitor/1.0 (+${SITE_ORIGIN}; public-news-aggregator)`;
 const FETCH_TIMEOUT_MS = 12000;
 const MAX_FEED_BYTES = 2 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
@@ -438,7 +438,7 @@ function parseArgs(argv) {
     } else if (arg === '--publish-forgejo') {
       opts.publishForgejo = true;
     } else if (arg === '--help' || arg === '-h') {
-      console.log(`Brechas Sur — Monitor de brechas en Sudamérica
+      console.log(`Radar Brechas — Monitor de brechas en Sudamérica
 
 Uso:
   node scripts/monitor-breaches.mjs [opciones]
@@ -1552,7 +1552,7 @@ function renderMarkdown({
   }
   lines.push('');
   lines.push(
-    `Este tablero agrupa avisos públicos, comunicados y cobertura periodística sobre posibles brechas de seguridad, filtraciones de datos y ransomware en Sudamérica para revisión editorial de **Brechas Sur**.`
+    `Este tablero agrupa avisos públicos, comunicados y cobertura periodística sobre posibles brechas de seguridad, filtraciones de datos y ransomware en Sudamérica para revisión editorial de **Radar Brechas**.`
   );
   lines.push(
     `> **Recordatorio editorial:** antes de crear una ficha en \`data/brechas/<id>.json\`, abrí las notas para confirmar los datos y usá siempre la **URL directa del artículo o comunicado** (no el enlace intermedio de Google News). Ejecutá \`npm run verify\` antes de commitear.`
@@ -1952,7 +1952,7 @@ async function main() {
   if (!opts.quiet) {
     const okCount = sourceStats.filter((s) => s.ok).length;
     console.log(
-      `Monitor Brechas Sur — ${generatedAt.slice(0, 10)} (últimos ${opts.days} días)`
+      `Monitor Radar Brechas — ${generatedAt.slice(0, 10)} (últimos ${opts.days} días)`
     );
     console.log(
       `Fuentes OK: ${okCount}/${sourceStats.length} | Notas leídas: ${totalRaw} | Relevantes: ${keptItems.length}`

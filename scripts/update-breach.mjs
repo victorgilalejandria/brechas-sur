@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Brechas Sur — Actualizador dedicado de fichas existentes en data/brechas/<id>.json.
+ * Radar Brechas — Actualizador dedicado de fichas existentes en data/brechas/<id>.json.
  *
  * Permite corregir o enriquecer cualquier campo de una brecha ya publicada sin necesidad
  * de aportar una nueva URL, o bien agregar nuevas fuentes verificadas (con enriquecimiento
@@ -116,7 +116,7 @@ function normalizeBreachIdInput(raw) {
   let value = String(raw || '').trim();
   if (!value) return '';
 
-  // Permitir URLs tipo https://brechassur.org/brecha/<id>/ o /brecha/<id>/
+  // Permitir URLs tipo https://radarbrechas.com.ar/brecha/<id>/ o /brecha/<id>/
   const urlMatch = value.match(/\/brecha\/([^/?#]+)/i);
   if (urlMatch) {
     value = urlMatch[1];
@@ -294,7 +294,7 @@ async function tryGeminiUpdateMerge(existingRecord, fetchedPages) {
     )
     .join('\n\n');
 
-  const prompt = `Sos editor de Brechas Sur, un registro ciudadano en español (rioplatense neutro) de brechas de seguridad en Sudamérica.
+  const prompt = `Sos editor de Radar Brechas, un registro ciudadano en español (rioplatense neutro) de brechas de seguridad en Sudamérica.
 Tenés una ficha JSON YA EXISTENTE y una o más NUEVAS FUENTES públicas sobre el mismo incidente.
 Tu tarea es actualizar SOLO los campos que reciban información nueva o confirmada en las nuevas fuentes, conservando los datos ya verificados de la ficha existente sin perder contexto.
 

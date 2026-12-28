@@ -1,4 +1,4 @@
-# Cómo contribuir a Brechas Sur
+# Cómo contribuir a Radar Brechas
 
 Cada incidente vive como un archivo JSON independiente dentro de `data/brechas/<id>.json`.
 

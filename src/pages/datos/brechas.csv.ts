@@ -63,7 +63,7 @@ export const GET: APIRoute = () => {
   return new Response('\uFEFF' + lines.join('\r\n') + '\r\n', {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': 'attachment; filename="brechas-sur.csv"',
+      'Content-Disposition': 'attachment; filename="radar-brechas.csv"',
       'Cache-Control': 'public, max-age=300',
     },
   });
