@@ -10,12 +10,9 @@
   "risk": "alto",
   "vector": "acceso-no-autorizado",
   "affectedCountLabel": "Bases con datos de clientes afectadas (sin compromiso de claves)",
-  "exposedData": [
-    "identidad",
-    "contacto"
-  ],
+  "exposedData": ["identidad", "contacto"],
   "summary": "La Fundación Grupo Social confirmó un ciberataque contra Banco Caja Social y Colmena Seguros en Colombia que incluyó acceso no autorizado a bases de información con datos de algunos clientes.",
-  "details": "Detectado el 22 de diciembre de 2026, el incidente alcanzó bases de datos con información de clientes de ambas entidades del grupo financiero y asegurador. Según la comunicación oficial, no se comprometieron contraseñas ni credenciales de acceso y los canales digitales y presenciales continuaron operando con normalidad. El 27 de diciembre de 2026, el grupo RSA Crackers afirmó a través de su canal oficial de Telegram haber obtenido un acceso no autorizado a un subdominio perteneciente a la operadora de telecomunicaciones WOM Chile.",
+  "details": "Detectado el 22 de diciembre de 2026, el incidente alcanzó bases de datos con información de clientes de ambas entidades del grupo financiero y asegurador. Según la comunicación oficial, no se comprometieron contraseñas ni credenciales de acceso y los canales digitales y presenciales continuaron operando con normalidad.",
   "officialResponse": "Banco Caja Social y Colmena Seguros activaron protocolos de contingencia con especialistas externos, notificaron formalmente a las autoridades competentes e indicaron que contactarán de forma directa a las personas afectadas.",
   "recommendations": [
     "Extremá las precauciones ante llamadas, correos o mensajes de texto que simulen ser del Banco Caja Social o Colmena Seguros pidiendo códigos OTP o validación de datos.",
@@ -40,12 +37,6 @@
       "publisher": "RTVC Noticias",
       "url": "https://www.rtvcnoticias.com/actualidad/ciencia-y-tecnologia/banco-caja-social-y-colmena-seguros-reportaron-incidente-de",
       "date": "2026-12-24"
-    },
-    {
-      "title": "Posible acceso no autorizado a un subdominio de WOM Chile atribuido a RSA Crackers",
-      "publisher": "Security-chu",
-      "url": "https://www.security-chu.com/2026/12/Wom-Chile-afectado-por-acceso-no-autorizado.html",
-      "date": "2026-12-27"
     }
   ]
 }
