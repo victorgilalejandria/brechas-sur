@@ -1,0 +1,48 @@
+{
+  "id": "cl-wom-chile-2024",
+  "entity": "WOM Chile",
+  "entitySlug": "wom-chile",
+  "entityType": "privado",
+  "country": "CL",
+  "sector": "telecomunicaciones",
+  "incidentDate": "2024-03",
+  "disclosureDate": "2024-05-09",
+  "risk": "alto",
+  "vector": "configuracion",
+  "affectedCountLabel": "Más de 1 millón de archivos de contratos móviles de prepago escaneados",
+  "affectedRecordsApprox": 1000000,
+  "exposedData": [
+    "identidad",
+    "contacto",
+    "documentos"
+  ],
+  "summary": "Investigadores de Cybernews descubrieron un bucket de AWS S3 sin contraseña perteneciente a WOM Chile (directorio «wom-contratos») que dejó expuestos públicamente más de un millón de contratos móviles de prepago escaneados con datos personales y RUT de clientes.",
+  "details": "Detectada a comienzos de marzo de 2024 y divulgada en mayo de ese año por Cybernews, la mala configuración mantuvo accesible en internet durante al menos un par de meses un repositorio en la nube de Amazon Web Services llamado «wom-contratos» sin autenticación. Los documentos escaneados incluían nombres completos, números de RUT (Rol Único Tributario), teléfonos, direcciones físicas, correos electrónicos, además de la fecha y el lugar de firma del contrato, exponiendo a los usuarios a riesgos de suplantación de identidad, fraudes financieros y campañas de phishing dirigido.",
+  "officialResponse": "Tras la notificación privada del equipo investigador de Cybernews previo a la publicación, WOM restringió el acceso y aseguró el bucket de AWS S3, aunque no difundió un comunicado público detallado al momento de divulgarse el reporte.",
+  "recommendations": [
+    "Si contrataste líneas prepago o servicios con WOM Chile, extremá la cautela ante correos, llamadas o SMS que citen tu nombre completo, RUT o domicilio para validar datos o cobrar cargos.",
+    "Activá un PIN de tarjeta SIM y solicitá a tu operadora restricciones adicionales frente a cambios de chip o portabilidad no autorizados (SIM swapping).",
+    "Monitoreá periódicamente tus reportes comerciales y crediticios en Chile y verificá cualquier trámite o cuenta abierta a tu nombre."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "WOM mobile operator data leak exposes over a million customer contracts",
+      "publisher": "Cybernews",
+      "url": "https://cybernews.com/security/wom-mobile-operator-data-leak/",
+      "date": "2024-05-09"
+    },
+    {
+      "title": "El operador móvil chileno WOM expone un millón de contratos de clientes",
+      "publisher": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/operador-movil-chileno-wom-expone-millon-contratos-clientes_58971_102.html",
+      "date": "2024-05-12"
+    },
+    {
+      "title": "El operador móvil chileno WOM expone un millón de contratos de clientes",
+      "publisher": "Blog elhacker.NET",
+      "url": "https://blog.elhacker.net/2024/05/operador-wom-chile-expone-datos-contratos-millon-clientes.html",
+      "date": "2024-05-13"
+    }
+  ]
+}

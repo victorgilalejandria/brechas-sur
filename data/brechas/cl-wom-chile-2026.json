@@ -1,0 +1,36 @@
+{
+  "id": "cl-wom-chile-2026",
+  "entity": "WOM Chile",
+  "entitySlug": "wom-chile",
+  "entityType": "privado",
+  "country": "CL",
+  "sector": "telecomunicaciones",
+  "incidentDate": "2026-12-27",
+  "disclosureDate": "2026-12-27",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "threatActor": "RSA Crackers",
+  "affectedCountLabel": "Presunto acceso a un subdominio con muestra de PII (volumen total no divulgado)",
+  "exposedData": [
+    "identidad",
+    "contacto",
+    "laborales"
+  ],
+  "summary": "El grupo RSA Crackers reivindicó un presunto acceso no autorizado a un subdominio de WOM Chile y difundió capturas con nombres completos, correos electrónicos y números de RUT que corresponderían a trabajadores o clientes.",
+  "details": "El 27 de diciembre de 2026, el grupo RSA Crackers afirmó en su canal de Telegram haber obtenido acceso no autorizado a un subdominio perteneciente a la operadora de telecomunicaciones WOM Chile, según reportó el observatorio Security-Chu. Como evidencia preliminar, los atacantes compartieron capturas de pantalla con registros que muestran nombres completos, correos electrónicos y números de RUT potencialmente asociados a trabajadores o clientes de la compañía, sin revelar hasta el momento cuál es el subdominio específico comprometido ni la cantidad total de registros.",
+  "officialResponse": "Sin confirmación oficial de WOM Chile al momento de publicación; el reporte continúa en seguimiento a la espera de un comunicado institucional o nueva evidencia técnica verificable.",
+  "recommendations": [
+    "Si sos cliente o trabajador de WOM Chile, desconfiá de correos, SMS o llamadas que utilicen tu nombre, correo o RUT para solicitar códigos de verificación, pagos urgentes o cambios de clave.",
+    "Cambiá contraseñas reutilizadas en portales de WOM y cuentas corporativas o personales, y activá autenticación en dos pasos mediante aplicación (TOTP).",
+    "Protegé tu línea telefónica contra SIM swapping con un PIN de SIM y verificá alertas oficiales de la ANCI o de WOM Chile ante novedades del caso."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Posible acceso no autorizado a un subdominio de WOM Chile atribuido a RSA Crackers",
+      "publisher": "Security-Chu",
+      "url": "https://www.security-chu.com/2026/12/Wom-Chile-afectado-por-acceso-no-autorizado.html",
+      "date": "2026-12-27"
+    }
+  ]
+}
