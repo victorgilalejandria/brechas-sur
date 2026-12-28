@@ -1,0 +1,41 @@
+{
+  "id": "cl-presidencia-y-cancilleria-los-nuevos-2026",
+  "entity": "Presidencia y Cancillería: los nuevos",
+  "entitySlug": "presidencia-y-cancilleria-los-nuevos",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "estado",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-27",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "laborales",
+    "contacto",
+    "documentos"
+  ],
+  "summary": "Un nuevo ciberataque a Cancillería abre interrogantes sobre la seguridad digital de Presidencia. La ANCI mantiene investigaciones en curso.",
+  "details": "Un nuevo ciberataque a Cancillería abre interrogantes sobre la seguridad digital de Presidencia. La ANCI mantiene investigaciones en curso. Cancillería sufrió un nuevo ciberataque el 14 de diciembre. Fuentes del Minrel afirman que la amenaza persiste y que llegó a Presidencia, justo con cuando José Antonio Kast se reunía en Shenzen con XI XInping. Las sospechas apuntan a un grupo de hackers vinculado al Estado chino. Hace un mes y medio atrás, El Mostrador dio a conocer un ciberataque al Sistema de Atención Consular (SAC) del Minrel , una plataforma digital para gestionar trámites en la red de consulados en el exterior, que podía afectar el sistema de visas y abrir la puerta a una serie de fraudes migratorios.",
+  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "recommendations": [
+    "Verificá por canales internos alternativos cualquier correo urgente de supuesta área de RR. HH. o finanzas que solicite cambios de cuenta o descarga de planillas.",
+    "Extremá la cautela frente a correos, SMS o mensajes de WhatsApp que mencionen a la entidad afectada para inducir pagos o robos de credenciales.",
+    "Desconfiá de comunicaciones que citen números de expediente, contratos o trámites reales para exigir pagos urgentes o abrir archivos adjuntos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Presidencia y Cancillería: los nuevos blancos de ciberataques en Chile",
+      "publisher": "El Mostrador",
+      "url": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/27/presidencia-y-cancilleria-los-nuevos-blancos-de-ciberataques-en-chile/",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Ciberataque a Presidencia y Cancillería en Chile",
+      "publisher": "Enfoque Digital - Noticias de Vallenar y Atacama, con cobertura de Chile y el mu",
+      "url": "https://enfoquedigital.cl/ciberataque-a-presidencia-y-cancilleria-anci-investiga-intrusion-vinculada-a-grupo-chino/",
+      "date": "2026-12-27"
+    }
+  ]
+}
