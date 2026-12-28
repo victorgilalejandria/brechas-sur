@@ -13,6 +13,8 @@
     "test": "node scripts/test-build.mjs",
     "keygen": "node scripts/keygen.mjs",
     "decrypt-aviso": "node scripts/decrypt-aviso.mjs",
+    "avisos-digest": "node scripts/avisos-digest.mjs",
+    "pull-avisos": "node scripts/pull-avisos.mjs",
     "monitor": "node scripts/monitor-breaches.mjs",
     "publish-breach": "node scripts/publish-breach.mjs",
     "update-breach": "node scripts/update-breach.mjs",

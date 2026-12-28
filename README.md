@@ -60,9 +60,18 @@ Además, Forgejo Actions incluye dos formularios web (`workflow_dispatch`):
    ```bash
    npm run keygen
    ```
-   Esto actualiza `src/data/tip-public-key.json` y crea `private-key.pem` (guardalo fuera del repo en un gestor cifrado). Para descifrar paquetes fuera de línea usá `npm run decrypt-aviso -- <archivo> --key private-key.pem`.
+   Esto actualiza `src/data/tip-public-key.json` y crea `private-key.pem` (guardalo fuera del repo en un gestor cifrado). Para descifrar un paquete individual fuera de línea usá `npm run decrypt-aviso -- <archivo> --key private-key.pem`.
 2. Compilá el sitio estático con `npm run build`.
 3. Configurá tu KV namespace en `worker/wrangler.toml` y desplegá con `npx wrangler deploy -c worker/wrangler.toml`.
+4. **Digest diario y gestión del buzón cifrado (`AVISOS_KV`):**
+   - [`.forgejo/workflows/digest-avisos.yml`](.forgejo/workflows/digest-avisos.yml) (`npm run avisos-digest`) revisa `AVISOS_KV` a diario a las `12:15 UTC` (solo en el repositorio privado de Forgejo) y crea/actualiza un Issue privado con las claves opacas pendientes y sus vencimientos (sin contenido ni metadatos del remitente). Cuando se vacían los avisos, el Issue se cierra automáticamente.
+   - Para listar, descargar, descifrar localmente con `private-key.pem` y limpiar avisos procesados de `AVISOS_KV`:
+     ```bash
+     npm run pull-avisos -- --list
+     npm run pull-avisos -- --key private-key.pem
+     npm run pull-avisos -- --key private-key.pem --delete
+     npm run pull-avisos -- --delete-key aviso:<hash>
+     ```
 
 ## Colaborar
 
