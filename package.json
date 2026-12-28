@@ -14,6 +14,8 @@
     "keygen": "node scripts/keygen.mjs",
     "decrypt-aviso": "node scripts/decrypt-aviso.mjs",
     "monitor": "node scripts/monitor-breaches.mjs",
+    "publish-breach": "node scripts/publish-breach.mjs",
+    "update-breach": "node scripts/update-breach.mjs",
     "deploy": "npm run build && wrangler deploy -c worker/wrangler.toml"
   },
   "dependencies": {

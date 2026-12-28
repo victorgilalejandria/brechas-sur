@@ -1,0 +1,168 @@
+name: Actualizar brecha existente (Forgejo)
+
+on:
+  workflow_dispatch:
+    inputs:
+      breach_id:
+        description: 'OBLIGATORIO: ID de la ficha a actualizar (ej: cl-presidencia-y-cancilleria-los-nuevos-2026; también acepta archivo .json o URL /brecha/<id>/)'
+        required: true
+        type: string
+      source_urls:
+        description: 'Opcional: nueva(s) URL(s) HTTPS directas para agregar a fuentes, separadas por espacio o coma (vacío = sin cambios)'
+        required: false
+        default: ''
+        type: string
+      status:
+        description: 'Estado del incidente (KEEP = sin cambios)'
+        required: false
+        default: 'KEEP'
+        type: choice
+        options:
+          - KEEP
+          - confirmado
+          - en-investigacion
+          - reivindicado
+      risk:
+        description: 'Nivel de riesgo (KEEP = sin cambios)'
+        required: false
+        default: 'KEEP'
+        type: choice
+        options:
+          - KEEP
+          - critico
+          - alto
+          - medio
+          - bajo
+      official_response:
+        description: 'Opcional: respuesta oficial (reemplaza la actual; comenzá con "+ " para anexar al texto existente; vacío = sin cambios)'
+        required: false
+        default: ''
+        type: string
+      summary:
+        description: 'Opcional: nuevo resumen breve en español (vacío = sin cambios)'
+        required: false
+        default: ''
+        type: string
+      details:
+        description: 'Opcional: detalle ampliado (reemplaza el actual; comenzá con "+ " para anexar al final; vacío = sin cambios)'
+        required: false
+        default: ''
+        type: string
+      exposed_data:
+        description: 'Opcional: reemplazar lista (ej: identidad, contacto) o ajustar con +/- (ej: +laborales, -bancarios). Vacío = sin cambios'
+        required: false
+        default: ''
+        type: string
+      fields:
+        description: 'Opcional clave=valor separados por ";" (entity; country; sector; entityType; vector; affected; records; actor; provider; incidentDate; disclosureDate; countries; recommendations=a||b o auto; removeSource; clear=actor,records; newId; slug; autoEnrich=true)'
+        required: false
+        default: ''
+        type: string
+      publish:
+        description: 'Commitear, pushear a GitHub + Forgejo y desplegar en Cloudflare Workers (desmarcar para previsualizar el diff en dry-run)'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  update-breach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio (compatible con Git SHA-256)
+        env:
+          FORGEJO_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN || github.token }}
+          REF_NAME: ${{ github.ref_name || 'main' }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic ${AUTH}" \
+            clone --branch "${REF_NAME}" "${FORGEJO_URL}/${FORGEJO_REPO}.git" .
+
+      - name: Actualizar ficha JSON existente
+        id: upd
+        env:
+          BREACH_ID: ${{ inputs.breach_id }}
+          BREACH_SOURCE_URLS: ${{ inputs.source_urls }}
+          BREACH_STATUS: ${{ inputs.status }}
+          BREACH_RISK: ${{ inputs.risk }}
+          BREACH_OFFICIAL_RESPONSE: ${{ inputs.official_response }}
+          BREACH_SUMMARY: ${{ inputs.summary }}
+          BREACH_DETAILS: ${{ inputs.details }}
+          BREACH_EXPOSED_DATA: ${{ inputs.exposed_data }}
+          BREACH_FIELDS: ${{ inputs.fields }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/update-breach.mjs
+          echo "=== Cambios en data/brechas/ ==="
+          git status --short data/brechas/
+          git diff -- data/brechas/
+
+      - name: Instalar dependencias y verificar sitio completo
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          npm ci
+          npm run verify
+          npm run check
+          npm run build
+          npm test
+
+      - name: Commitear y publicar en GitHub y Forgejo
+        if: ${{ inputs.publish && steps.upd.outputs.has_changes == 'true' }}
+        env:
+          FORGEJO_URL: ${{ github.server_url }}
+          FORGEJO_REPO: ${{ github.repository }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN || github.token }}
+          PUBLIC_GITHUB_TOKEN: ${{ secrets.PUBLIC_GITHUB_TOKEN }}
+          PUBLIC_GITHUB_REPO: ${{ vars.PUBLIC_GITHUB_REPO || 'victorgilalejandria/brechas-sur' }}
+          BREACH_ID: ${{ steps.upd.outputs.breach_id }}
+          OLD_BREACH_ID: ${{ steps.upd.outputs.old_breach_id }}
+          BREACH_FILE: ${{ steps.upd.outputs.breach_file }}
+          OLD_BREACH_FILE: ${{ steps.upd.outputs.old_breach_file }}
+          BREACH_ENTITY: ${{ steps.upd.outputs.breach_entity }}
+        run: |
+          git config user.name "${GITHUB_ACTOR:-Brechas Sur Bot}"
+          git config user.email "${GITHUB_ACTOR:-bot}@users.noreply.github.com"
+          git add -A -- "${BREACH_FILE}"
+          if [ -n "${OLD_BREACH_FILE}" ]; then
+            git add -A -- "${OLD_BREACH_FILE}"
+          fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos para commitear."
+            exit 0
+          fi
+          if [ -n "${OLD_BREACH_FILE}" ]; then
+            MSG="data: rename ${OLD_BREACH_ID} -> ${BREACH_ID} (${BREACH_ENTITY})"
+          else
+            MSG="data: update ${BREACH_ID} (${BREACH_ENTITY})"
+          fi
+          git commit -m "${MSG}"
+
+          # Push primero al repositorio público de GitHub para evitar desfasaje con Forgejo
+          if [ -n "${PUBLIC_GITHUB_TOKEN}" ]; then
+            GH_AUTH=$(printf 'x-access-token:%s' "$PUBLIC_GITHUB_TOKEN" | base64 | tr -d '\n')
+            git -c "http.extraHeader=Authorization: Basic ${GH_AUTH}" \
+              push "https://github.com/${PUBLIC_GITHUB_REPO}.git" HEAD:main
+          else
+            echo "Aviso: PUBLIC_GITHUB_TOKEN no configurado; se publicará solo en Forgejo."
+          fi
+
+          # Push a Forgejo
+          FORGEJO_AUTH=$(printf 'x-access-token:%s' "$FORGEJO_TOKEN" | base64 | tr -d '\n')
+          git -c "http.extraHeader=Authorization: Basic ${FORGEJO_AUTH}" \
+            push "${FORGEJO_URL}/${FORGEJO_REPO}.git" HEAD:main
+
+      - name: Desplegar en Cloudflare Workers
+        if: ${{ inputs.publish && steps.upd.outputs.has_changes == 'true' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NODE_OPTIONS: --max-old-space-size=1536
+          WRANGLER_HIDE_BANNER: 'true'
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "Aviso: configurá CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en los secretos de Forgejo para desplegar automáticamente en Cloudflare Workers."
+            exit 0
+          fi
+          npx --yes wrangler deploy -c worker/wrangler.toml

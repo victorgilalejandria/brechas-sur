@@ -13,6 +13,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data', 'brechas');
 const USER_AGENT =
@@ -1000,7 +1001,30 @@ async function main() {
   console.log(JSON.stringify(record, null, 2));
 }
 
-main().catch((err) => {
-  console.error(`ERROR: ${err.message}`);
-  process.exit(1);
-});
+export {
+  DATA_DIR,
+  VALID_COUNTRIES,
+  VALID_ENTITY_TYPES,
+  VALID_SECTORS,
+  VALID_RISKS,
+  VALID_VECTORS,
+  VALID_STATUS,
+  VALID_DATA_TYPES,
+  DEFAULT_RECOMMENDATIONS,
+  normalizeAscii,
+  slugify,
+  todayIso,
+  extractIsoDate,
+  fetchSourcePage,
+  inferFromHeuristics,
+  parseUrls,
+  parseExposedData,
+  buildRecommendations,
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(`ERROR: ${err.message}`);
+    process.exit(1);
+  });
+}

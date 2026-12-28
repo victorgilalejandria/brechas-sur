@@ -44,7 +44,9 @@ El script consulta prensa regional, reguladores/CERTs, observatorios de derechos
 
 Para ejecutarlo automáticamente a diario a las `12:00 UTC` y mantener actualizado el Issue **«Radar de brechas — Sudamérica»** (etiqueta `monitor`), incluye workflows listos tanto para **Forgejo Actions** ([`.forgejo/workflows/monitor-breaches.yml`](.forgejo/workflows/monitor-breaches.yml), con sincronización opcional hacia GitHub mediante `PUBLIC_GITHUB_TOKEN`) como para **GitHub Actions** ([`.github/workflows/monitor-breaches.yml`](.github/workflows/monitor-breaches.yml)), y también puede correrse desde cualquier cron externo (por ejemplo, un contenedor `node:22-alpine`) usando `--publish-github`.
 
-Además, [`.forgejo/workflows/publish-breach.yml`](.forgejo/workflows/publish-breach.yml) ofrece un formulario web (`workflow_dispatch`) respaldado por `scripts/publish-breach.mjs` para publicar o actualizar una ficha ya verificada manualmente: extrae automáticamente título, medio y fecha de las URLs HTTPS directas, valida el sitio completo, commitea, sincroniza Forgejo + GitHub y despliega en Cloudflare Workers.
+Además, Forgejo Actions incluye dos formularios web (`workflow_dispatch`):
+- [`.forgejo/workflows/publish-breach.yml`](.forgejo/workflows/publish-breach.yml) (`scripts/publish-breach.mjs`): publica una nueva ficha a partir de URLs HTTPS directas (extrae título, medio, fecha y clasificación), valida el sitio completo, commitea, sincroniza GitHub + Forgejo y despliega en Cloudflare Workers.
+- [`.forgejo/workflows/update-breach.yml`](.forgejo/workflows/update-breach.yml) (`scripts/update-breach.mjs`): actualiza cualquier campo de una ficha ya existente sin exigir una nueva URL (cambio de estado/riesgo, respuesta oficial, resumen, detalle con soporte de anexado `+ `, ajustes incrementales de `exposedData` con `+`/`-`, corrección de entidad/país/sector/fechas, alta/baja de fuentes con enriquecimiento opcional `autoEnrich=true`, limpieza de campos opcionales con `clear=` y renombrado con `newId=`), valida el sitio, sincroniza GitHub + Forgejo y despliega en Cloudflare Workers.
 
 ## Despliegue
 
