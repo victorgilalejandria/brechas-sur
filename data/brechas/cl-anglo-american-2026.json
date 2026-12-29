@@ -1,0 +1,39 @@
+{
+  "id": "cl-anglo-american-2026",
+  "entity": "Anglo American",
+  "entitySlug": "anglo-american",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "estado",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-23",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "fiscales",
+    "documentos"
+  ],
+  "summary": "La fiscal Ana María Aldana, advierte que “investigamos un presunto ciberataque a la empresa Anglo American, además de la situación en la laguna del Club de Golf Los Leones”.",
+  "details": "La fiscal Ana María Aldana, advierte que “investigamos un presunto ciberataque a la empresa Anglo American, además de la situación en la laguna del Club de Golf Los Leones”. Durante horas de esta tarde, Ana María Aldana, fiscal medioambiental de la región del Biobío, confirmó la creación de una comitiva especial de fiscales y expertos que investigarán los derrames de la minera Los Bronces al cauce del río Mapocho . El pasado martes, el Club de Golf Los Leones confirmó la muerte de cisnes, patos silvestres y peces en su laguna , la que era abastecida con aguas provenientes de la afluente del río contaminado.",
+  "officialResponse": "24 Horas informó que Anglo American confirmó haber sido alertada por la Agencia Nacional de Ciberseguridad (ANCI) sobre un evento de ciberseguridad y que se encuentra investigando el caso. Hasta el momento la empresa no ha confirmado oficialmente el alcance ni la autenticidad del material publicado.",
+  "recommendations": [
+    "No abras adjuntos ni enlaces de supuestas intimaciones fiscales por correo o WhatsApp; ingresá siempre tipeando el portal oficial del organismo tributario.",
+    "Desconfiá de comunicaciones que citen números de expediente, contratos o trámites reales para exigir pagos urgentes o abrir archivos adjuntos."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Fiscalía abre investigación por muerte de animales en club de golf y presunto ciberataque a Anglo American",
+      "publisher": "https://www.facebook.com/teletrece",
+      "url": "https://www.t13.cl/noticia/nacional/fiscalia-abre-investigacion-por-muerte-animales-club-golf-presunto-ciberataque-23-12-2026",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Korruptex publica presunta filtración de documentos de Anglo American Chile",
+      "publisher": "Security-chu",
+      "url": "https://www.security-chu.com/2026/12/Korruptex-filtra-informacion-Anglo-American-Chile.html",
+      "date": "2026-12-23"
+    }
+  ]
+}
