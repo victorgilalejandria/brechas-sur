@@ -1,0 +1,48 @@
+{
+  "id": "ec-registro-civil-2026",
+  "entity": "Registro Civil del Ecuador (DIGERCIC)",
+  "entitySlug": "registro-civil-ecuador",
+  "entityType": "publico",
+  "country": "EC",
+  "sector": "estado",
+  "incidentDate": "2026-12-26",
+  "disclosureDate": "2026-12-28",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "threatActor": "GordonFreeman1 (reivindicación no verificada)",
+  "affectedCountLabel": "Servicios registrales suspendidos a nivel nacional y consular; presunta filtración biométrica descartada oficialmente",
+  "exposedData": [
+    "identidad",
+    "biometricos",
+    "credenciales"
+  ],
+  "summary": "Un ciberataque contra la infraestructura tecnológica del Registro Civil del Ecuador (DIGERCIC) el 26 de diciembre de 2026 obligó a suspender la emisión de cédulas, pasaportes y la Agencia Virtual; aunque en foros se reivindicó una extracción masiva de datos biométricos, la evaluación oficial junto al Comando de Ciberdefensa (COCIBER) descartó filtraciones o duplicación de bases.",
+  "details": "El sábado 26 de diciembre de 2026 un ataque cibernético impactó las plataformas del Registro Civil, paralizando la emisión de cédulas y pasaportes en agencias del país y consulados en el exterior, inhabilitando la Agencia Virtual (con excepción de inscripciones de nacimientos y defunciones) y afectando servicios interconectados de validación de identidad y firma electrónica. Tras una alerta en Daily Dark Web —clasificada por el propio monitor como afirmación no verificada («Unverified Claim»)— en la que el usuario GordonFreeman1 se atribuyó la sustracción de datos civiles de más de 23 millones de personas, 16,7 millones de imágenes faciales y 166,7 millones de huellas dactilares, especialistas de la institución y del Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) realizaron un análisis técnico que descartó indicios de extracción o duplicación de las bases de datos. Como medida de contingencia, el organismo extendió la vigencia de las cédulas caducadas hasta el 31 de enero de 2027 mientras continúa la recuperación de los sistemas sin fecha confirmada de normalización total.",
+  "officialResponse": "El lunes 28 de diciembre de 2026 el Registro Civil informó que la evaluación conjunta con el COCIBER no halló evidencias de vulneración ni copia de datos personales, reforzó controles y monitoreo informático, prorrogó la validez de cédulas vencidas hasta el 31 de enero de 2027 y presentó una denuncia ante la Fiscalía General del Estado aportando indicios técnicos sobre los presuntos responsables.",
+  "recommendations": [
+    "Si tenés cuenta en la Agencia Virtual del Registro Civil o servicios estatales ecuatorianos vinculados, renová tu contraseña apenas se restablezca el portal y evitá reutilizarla en correo o banca en línea.",
+    "Desconfiá de mensajes, llamadas o supuestos tramitadores que ofrezcan turnos urgentes de cedulación, pasaportes o validación de firma electrónica fuera de los canales oficiales durante la contingencia.",
+    "De forma preventiva ante reivindicaciones no verificadas en foros, mantené activo el segundo factor de autenticación por aplicación (TOTP) y las alertas de movimientos en tus cuentas bancarias y cooperativas."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "Registro Civil descarta filtración de datos personales tras ataque cibernético en Ecuador",
+      "publisher": "El Telégrafo",
+      "url": "https://www.eltelegrafo.com.ec/noticias/nacionales/210/registro-civil-descarta-filtracion-de-datos-personales-tras-ataque-cibernetico-en-ecuador",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Ciberataque al Registro Civil de Ecuador. Descartan filtración de datos de millones de ciudadanos",
+      "publisher": "El Oriente",
+      "url": "https://www.eloriente.com/articulo/ciberataque-al-registro-civil-de-ecuador-descartan-filtracion-de-datos-de-millones-de-ciudadanos/60973",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Registro Civil de Ecuador descarta filtración de datos tras ataque cibernético y mantiene suspendidos varios servicios",
+      "publisher": "El Diario (Ecuador)",
+      "url": "https://www.eldiario.ec/ecuador/registro-civil-de-ecuador-descarta-filtracion-de-datos-tras-ataque-cibernetico-y-mantiene-suspendidos-varios-servicios-28122026/",
+      "date": "2026-12-28"
+    }
+  ]
+}
