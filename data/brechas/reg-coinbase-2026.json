@@ -1,0 +1,52 @@
+{
+  "id": "reg-coinbase-2026",
+  "entity": "Coinbase",
+  "entitySlug": "coinbase",
+  "entityType": "privado",
+  "country": "REG",
+  "affectedCountries": [
+    "AR",
+    "BR",
+    "CL",
+    "CO",
+    "PE"
+  ],
+  "sector": "finanzas",
+  "incidentDate": "2026-12-25",
+  "disclosureDate": "2026-12-25",
+  "risk": "bajo",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Reservas corporativas (~US$86 millones estimados), sin afectación de saldos ni datos personales de usuarios",
+  "exposedData": [
+    "identidad",
+    "contacto"
+  ],
+  "summary": "Un ciberataque a Coinbase en Navidad habría ocasionado pérdidas por US$86 millones. La plataforma aseguró que los fondos de sus clientes están a salvo.",
+  "details": "Un ciberataque a Coinbase en Navidad habría ocasionado pérdidas por US$86 millones. La plataforma aseguró que los fondos de sus clientes están a salvo. Un ciberataque a Coinbase, una de las mayores plataformas de intercambio de criptomonedas del mundo, permitió la sustracción de fondos corporativos por un monto estimado en US$86 millones durante la mañana del 25 de diciembre. El incidente fue confirmado por el jefe de seguridad de la compañía, Jeff Lunglhofer, quien informó que los atacantes aprovecharon una vulnerabilidad en el sistema encargado de procesar los depósitos.",
+  "officialResponse": "El jefe de seguridad de Coinbase, Jeff Lunglhofer, confirmó que la vulnerabilidad fue corregida el mismo 25 de diciembre, aseguró que las cuentas, saldos y datos de los clientes no resultaron afectados e informó que trabajan en el rastreo y recuperación de los fondos corporativos.",
+  "recommendations": [
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas.",
+    "Extremá la cautela frente a correos, SMS o mensajes de WhatsApp que mencionen a la entidad afectada para inducir pagos o robos de credenciales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ciberataque a Coinbase en plena Navidad deja pérdidas estimadas en US$86 millones",
+      "publisher": "Altavoz",
+      "url": "https://altavoz.pe/miscelanea/ciencia-y-tecnologia/ciberataque-a-coinbase-en-plena-navidad-deja-perdidas-estimadas-en-us86-millones/",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+      "publisher": "Therecord",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Coinbase confirms christmas day exploit after 80 million in crypto withdrawals",
+      "publisher": "Bleepingcomputer",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "date": "2026-12-25"
+    }
+  ]
+}
