@@ -387,8 +387,9 @@ export async function publishToForgejoIssue(
     }
   }
 
+  const labelParam = labelId !== null ? `&labels=${encodeURIComponent(String(labelId))}` : '';
   const listRes = await fetch(
-    `${apiBase}/issues?state=open&type=issues&labels=${encodeURIComponent(ISSUE_LABEL)}&limit=20`,
+    `${apiBase}/issues?state=open&type=issues${labelParam}&limit=20`,
     { headers },
   );
   if (!listRes.ok) {
@@ -396,7 +397,7 @@ export async function publishToForgejoIssue(
     throw new Error(`Forgejo list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
   }
   const issues = await listRes.json();
-  const existing = issues.find((i) => i.title === ISSUE_TITLE) || issues[0] || null;
+  const existing = issues.find((i) => !i.pull_request && i.title === ISSUE_TITLE) || null;
 
   const { markdown, urgentKeys } = buildDigestMarkdown(keys, { nowMs, urgentDays, activeKid });
 

@@ -1,9 +1,9 @@
 name: Monitor de brechas — Sudamérica
 
 on:
-  schedule:
-    # Todos los días a las 12:00 UTC (09:00 ART/BRT/CLT/UYT)
-    - cron: '0 12 * * *'
+  # La ejecución diaria programada corre desde Forgejo Actions (sincronizando el historial
+  # de tickets cerrados y marcados [x] entre Forgejo y GitHub). Este workflow queda disponible
+  # para disparos manuales desde GitHub.
   workflow_dispatch:
     inputs:
       days:
@@ -17,7 +17,7 @@ on:
         default: ''
         type: string
       update_issue:
-        description: 'Actualizar (o crear) el Issue del radar en GitHub'
+        description: 'Sincronizar el Issue del radar en GitHub (respeta tickets cerrados e ítems [x])'
         required: false
         default: true
         type: boolean
@@ -35,9 +35,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - name: Clonar repositorio (compatible con Git SHA-256)
+        env:
+          GH_REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name || 'main' }}
+        run: |
+          git clone --depth 1 --branch "${REF_NAME}" "https://github.com/${GH_REPO}.git" .
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -47,6 +50,9 @@ jobs:
         env:
           INPUT_DAYS: ${{ inputs.days || '14' }}
           INPUT_COUNTRIES: ${{ inputs.countries || '' }}
+          UPDATE_ISSUE: ${{ inputs.update_issue }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
         run: |
           if ! [[ "${INPUT_DAYS}" =~ ^[0-9]{1,2}$ ]] || [ "${INPUT_DAYS}" -lt 1 ] || [ "${INPUT_DAYS}" -gt 90 ]; then
             echo "::error::Parámetro 'days' inválido (debe estar entre 1 y 90)."
@@ -59,6 +65,9 @@ jobs:
           ARGS=(--days "${INPUT_DAYS}")
           if [ -n "${INPUT_COUNTRIES}" ]; then
             ARGS+=(--country "${INPUT_COUNTRIES}")
+          fi
+          if [ "${UPDATE_ISSUE}" = "true" ]; then
+            ARGS+=(--publish-github)
           fi
           node scripts/monitor-breaches.mjs "${ARGS[@]}"
 
@@ -73,56 +82,3 @@ jobs:
             monitor/latest.md
             monitor/latest.json
           retention-days: 14
-
-      - name: Actualizar Issue del radar en GitHub
-        if: ${{ github.event_name == 'schedule' || inputs.update_issue }}
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-        with:
-          script: |
-            const fs = require('node:fs');
-            const body = fs.readFileSync('monitor/latest.md', 'utf8');
-            const { owner, repo } = context.repo;
-            const labelName = 'monitor';
-            const issueTitle = 'Radar de brechas — Sudamérica';
-
-            try {
-              await github.rest.issues.createLabel({
-                owner,
-                repo,
-                name: labelName,
-                color: '0e8a16',
-                description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
-              });
-            } catch (err) {
-              if (err.status !== 422) throw err;
-            }
-
-            const { data: issues } = await github.rest.issues.listForRepo({
-              owner,
-              repo,
-              state: 'open',
-              labels: labelName,
-              per_page: 20,
-            });
-
-            const existing = issues.find((i) => !i.pull_request && i.title === issueTitle);
-
-            if (existing) {
-              await github.rest.issues.update({
-                owner,
-                repo,
-                issue_number: existing.number,
-                title: issueTitle,
-                body,
-              });
-              core.info(`Issue #${existing.number} actualizado correctamente.`);
-            } else {
-              const { data: created } = await github.rest.issues.create({
-                owner,
-                repo,
-                title: issueTitle,
-                body,
-                labels: [labelName],
-              });
-              core.info(`Issue #${created.number} creado correctamente.`);
-            }

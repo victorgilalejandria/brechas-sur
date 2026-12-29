@@ -12,6 +12,7 @@
  *   node scripts/monitor-breaches.mjs --days 30 --min-score 4 --out monitor
  */
 
+import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import net from 'node:net';
@@ -25,6 +26,10 @@ const MAX_FEED_BYTES = 2 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
 const CONCURRENCY = 4;
 const GNEWS_DELAY_MS = 400;
+const ISSUE_LABEL = 'monitor';
+const ISSUE_TITLE_PREFIX = 'Radar de brechas — Sudamérica';
+const MAX_STATE_ITEMS_HASHES = 360;
+const MAX_STATE_REVIEWED_HASHES = 240;
 
 const FORBIDDEN_DOMAINS = [
   't.me',
@@ -392,11 +397,22 @@ const STOPWORDS = new Set([
 
 // Tokens demasiado genéricos para cruzar contra fichas existentes sin falsos positivos
 const GENERIC_ENTITY_TOKENS = new Set([
-  'banco', 'hospital', 'clinico', 'clinica', 'gobierno', 'nacional', 'digital', 'argentino',
+  'banco', 'hospital', 'clinico', 'clinica', 'gobierno', 'nacional', 'nacion', 'digital', 'argentino',
   'argentina', 'brasil', 'chile', 'colombia', 'peru', 'uruguay', 'paraguay', 'ecuador', 'bolivia',
-  'entidades', 'publicas', 'portales', 'municipales', 'ministerio', 'universidad', 'software',
-  'networks', 'consultores', 'tercerizadas', 'cobranza', 'informe', 'medico', 'legislatura',
-  'cooperativas', 'cyberteam', 'leaks', 'salud', 'grupo', 'servicios', 'sistemas', 'estado',
+  'venezuela', 'entidades', 'publicas', 'publico', 'publica', 'portales', 'municipales', 'municipal',
+  'ministerio', 'secretaria', 'universidad', 'software', 'networks', 'consultores', 'tercerizadas',
+  'cobranza', 'informe', 'medico', 'legislatura', 'cooperativas', 'cyberteam', 'leaks', 'salud',
+  'grupo', 'servicios', 'sistemas', 'estado', 'central', 'general', 'federal', 'regional', 'social',
+  'registro', 'civil', 'instituto', 'fundacion', 'agencia', 'plataforma', 'constructores', 'alcaldias',
+]);
+
+// Siglas genéricas o de reguladores que no deben identificar por sí solas una entidad salvo que sea su propio slug
+const NON_ENTITY_ACRONYMS = new Set([
+  'pix', 'usd', 'dni', 'cpf', 'cnpj', 'rut', 'cuit', 'cuil', 'srl', 'sas', 'ltda', 'inc', 'llc',
+  'psti', 'lgpd', 'lopdp', 'aaip', 'anpd', 'anci', 'csirt', 'cert', 'urcdp', 'spdp', 'mitic',
+  'agetic', 'colcert', 'pecert', 'ecucert', 'certuy', 'suscerte', 'vencert', 'bcra', 'bcu', 'bcrp',
+  'sbs', 'asfi', 'att', 'indecopi', 'conatel', 'ceo', 'vpn', 'sms', 'url', 'web', 'app', 'api',
+  'cve', 'ddos', 'ong', 'pyme', 'pymes', 'eeuu', 'latam', 'fifa', 'cia', 'fbi', 'cisa',
 ]);
 
 function parseArgs(argv) {
@@ -1059,22 +1075,171 @@ function scoreItem(item) {
   };
 }
 
-function loadExistingBreaches() {
-  if (!fs.existsSync(DATA_DIR)) return [];
-  const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json')).sort();
+function escapeRegex(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function unescapeMarkdownText(str) {
+  return decodeEntities(String(str || ''))
+    .replace(/\u200B/g, '')
+    .replace(/\\([\\`*_[\]()|!~#])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function normHeadlineKey(str) {
+  return normalizeAscii(unescapeMarkdownText(str))
+    .replace(/\bmi dinero\b/g, 'midinero')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export function normTitlePrefixKey(str) {
+  const prefix85 = truncateCodePoints(unescapeMarkdownText(str), 85);
+  return normalizeAscii(prefix85)
+    .replace(/\bmi dinero\b/g, 'midinero')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export function normUrlKey(rawUrl) {
+  if (!rawUrl) return '';
+  try {
+    const cleaned = String(rawUrl).trim().replace(/^<|>$/g, '');
+    const parsed = new URL(cleaned);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '').replace(/\.$/, '');
+    let pathname;
+    try {
+      pathname = decodeURIComponent(parsed.pathname);
+    } catch {
+      pathname = parsed.pathname;
+    }
+    pathname = pathname.replace(/\/+$/, '') || '/';
+    if (host === 'news.google.com') {
+      return `https://news.google.com${pathname}`;
+    }
+    const keptParams = [];
+    for (const [k, v] of parsed.searchParams.entries()) {
+      const kl = k.toLowerCase();
+      if (
+        kl.startsWith('utm_') ||
+        kl === 'fbclid' ||
+        kl === 'gclid' ||
+        kl === 'oc' ||
+        kl === 'ref' ||
+        kl === 'outputtype'
+      ) {
+        continue;
+      }
+      keptParams.push([k, v]);
+    }
+    keptParams.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+    const qs = keptParams.length > 0 ? `?${new URLSearchParams(keptParams).toString()}` : '';
+    return `https://${host}${pathname}${qs}`.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function shortHash(prefix, value) {
+  if (!value) return '';
+  const digest = crypto.createHash('sha256').update(value).digest('hex').slice(0, 16);
+  return `${prefix}:${digest}`;
+}
+
+export function fingerprintsForArticle(article) {
+  const out = [];
+  if (!article) return out;
+  const uKey = normUrlKey(article.url);
+  if (uKey) out.push(shortHash('u', uKey));
+  const hKey = normHeadlineKey(article.title);
+  if (hKey.length >= 12) out.push(shortHash('h', hKey));
+  const tKey = normTitlePrefixKey(article.title);
+  if (tKey.length >= 18) out.push(shortHash('t', tKey));
+  return out;
+}
+
+export function fingerprintsForCluster(cluster) {
+  const set = new Set();
+  if (!cluster) return [];
+  const hKey = normHeadlineKey(cluster.headline);
+  if (hKey.length >= 12) set.add(shortHash('h', hKey));
+  const tKey = normTitlePrefixKey(cluster.headline);
+  if (tKey.length >= 18) set.add(shortHash('t', tKey));
+  for (const art of cluster.articles || []) {
+    for (const fp of fingerprintsForArticle(art)) {
+      set.add(fp);
+    }
+  }
+  return [...set];
+}
+
+export function isMonitorIssueTitle(title) {
+  return typeof title === 'string' && title.trim().startsWith(ISSUE_TITLE_PREFIX);
+}
+
+export function loadExistingBreaches(dataDir = DATA_DIR) {
+  if (!fs.existsSync(dataDir)) return [];
+  const files = fs.readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
   const records = [];
   for (const file of files) {
     try {
-      const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf-8'));
-      const entityNorm = normalizeAscii(data.entity || '');
-      const slugNorm = normalizeAscii((data.entitySlug || '').replace(/-/g, ' '));
+      const data = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf-8'));
+      const rawEntity = String(data.entity || '');
+      const entityNorm = normalizeAscii(rawEntity)
+        .replace(/\bmi dinero\b/g, 'midinero')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const primaryRaw = rawEntity
+        .replace(/\s*\([^)]*\)/g, ' ')
+        .split(/\s+[—–-]\s+/)[0]
+        .trim();
+      const primaryEntityNorm = normalizeAscii(primaryRaw)
+        .replace(/\bmi dinero\b/g, 'midinero')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+      const strippedCountryEntityNorm = primaryEntityNorm
+        .replace(
+          /\s+(?:del?|do|da|en|no|na)\s+(?:argentina|brasil|chile|colombia|peru|uruguay|paraguay|ecuador|bolivia|venezuela)$/,
+          ''
+        )
+        .trim();
+
+      const rawSlug = String(data.entitySlug || '');
+      const slugNorm = normalizeAscii(rawSlug.replace(/-/g, ' '));
       const providerNorm = normalizeAscii(data.supplyChainProvider || '');
 
       const distinctTokens = [...new Set([...tokenize(entityNorm), ...tokenize(slugNorm)])].filter(
         (t) => t.length >= 4 && !GENERIC_ENTITY_TOKENS.has(t)
       );
 
-      const sourceUrls = new Set((data.sources || []).map((s) => (s.url || '').replace(/\/+$/, '').toLowerCase()));
+      // Extraer siglas explícitas en mayúsculas del nombre de la entidad (ej: UTN, INTT, MPPR, GOL, WOM, CNRT)
+      const slugFirst = normalizeAscii(rawSlug.split('-')[0] || '');
+      const acronyms = [];
+      for (const m of rawEntity.matchAll(/\b[A-ZÁÉÍÓÚÑ0-9]{3,10}\b/g)) {
+        const acr = normalizeAscii(m[0]);
+        if (
+          acr.length >= 3 &&
+          !STOPWORDS.has(acr) &&
+          !GENERIC_ENTITY_TOKENS.has(acr) &&
+          (!NON_ENTITY_ACRONYMS.has(acr) || acr === slugFirst)
+        ) {
+          acronyms.push(acr);
+        }
+      }
+
+      const sourceUrls = new Set();
+      const sourceTitleKeys = new Set();
+      const sourceTitlePrefixes = new Set();
+      for (const s of data.sources || []) {
+        const uKey = normUrlKey(s.url);
+        if (uKey) sourceUrls.add(uKey);
+        if (s.url) sourceUrls.add(String(s.url).replace(/\/+$/, '').toLowerCase());
+        const hKey = normHeadlineKey(s.title);
+        if (hKey.length >= 15) sourceTitleKeys.add(hKey);
+        const tKey = normTitlePrefixKey(s.title);
+        if (tKey.length >= 20) sourceTitlePrefixes.add(tKey);
+      }
 
       records.push({
         id: data.id,
@@ -1083,10 +1248,15 @@ function loadExistingBreaches() {
         affectedCountries: data.affectedCountries || [],
         disclosureDate: data.disclosureDate,
         entityNorm,
+        primaryEntityNorm,
+        strippedCountryEntityNorm,
         slugNorm,
         providerNorm,
         distinctTokens,
+        acronyms: [...new Set(acronyms)],
         sourceUrls,
+        sourceTitleKeys,
+        sourceTitlePrefixes,
       });
     } catch {
       // Ignorar JSON malformados; verify-data.mjs se ocupa de validarlos
@@ -1095,17 +1265,36 @@ function loadExistingBreaches() {
   return records;
 }
 
-function matchExistingBreach(item, existingBreaches) {
-  const cleanUrl = item.url.replace(/\/+$/, '').toLowerCase();
-  const titleNorm = normalizeAscii(item.title);
-  const fullNorm = `${titleNorm} ${normalizeAscii(item.summary)}`;
+export function matchExistingBreach(item, existingBreaches) {
+  const cleanUrl = (item.url || '').replace(/\/+$/, '').toLowerCase();
+  const urlKey = normUrlKey(item.url);
+  const titleKey = normHeadlineKey(item.title);
+  const titlePrefix = normTitlePrefixKey(item.title);
+  const titleNorm = normalizeAscii(item.title).replace(/\bmi dinero\b/g, 'midinero');
+  const fullNorm = `${titleNorm} ${normalizeAscii(item.summary).replace(/\bmi dinero\b/g, 'midinero')}`;
+  const titleWordsNorm = titleNorm.replace(/[^a-z0-9]+/g, ' ').trim();
   const titleTokens = new Set(tokenize(item.title));
 
+  // 1. Primero verificar si la URL o el título exacto ya están citados en alguna ficha publicada
   for (const b of existingBreaches) {
-    if (b.sourceUrls.has(cleanUrl)) {
-      return { id: b.id, entity: b.entity, disclosureDate: b.disclosureDate, matchReason: 'URL ya citada' };
+    if (
+      (urlKey && b.sourceUrls.has(urlKey)) ||
+      (cleanUrl && b.sourceUrls.has(cleanUrl)) ||
+      (titleKey.length >= 15 && b.sourceTitleKeys.has(titleKey)) ||
+      (titlePrefix.length >= 24 && b.sourceTitlePrefixes.has(titlePrefix))
+    ) {
+      return {
+        id: b.id,
+        entity: b.entity,
+        disclosureDate: b.disclosureDate,
+        matchReason: 'fuente ya citada en ficha',
+        alreadyCited: true,
+      };
     }
+  }
 
+  // 2. Cruzar por entidad / siglas / tokens dentro del mismo ámbito geográfico
+  for (const b of existingBreaches) {
     const countryMatches =
       b.country === item.country ||
       b.country === 'REG' ||
@@ -1113,9 +1302,27 @@ function matchExistingBreach(item, existingBreaches) {
       b.affectedCountries.includes(item.country);
     if (!countryMatches) continue;
 
-    // Coincidencia exacta de frase de entidad (>4 chars)
     if (b.entityNorm.length >= 4 && titleNorm.includes(b.entityNorm)) {
       return { id: b.id, entity: b.entity, disclosureDate: b.disclosureDate, matchReason: 'entidad en título' };
+    }
+
+    for (const phrase of [b.primaryEntityNorm, b.strippedCountryEntityNorm]) {
+      if (
+        phrase &&
+        phrase.length >= 4 &&
+        !GENERIC_ENTITY_TOKENS.has(phrase) &&
+        !STOPWORDS.has(phrase) &&
+        new RegExp(`(?:^|\\s)${escapeRegex(phrase)}(?:\\s|$)`).test(titleWordsNorm)
+      ) {
+        return { id: b.id, entity: b.entity, disclosureDate: b.disclosureDate, matchReason: `entidad (${phrase})` };
+      }
+    }
+
+    if (b.acronyms && b.acronyms.length > 0) {
+      const hitAcr = b.acronyms.find((acr) => titleTokens.has(acr));
+      if (hitAcr) {
+        return { id: b.id, entity: b.entity, disclosureDate: b.disclosureDate, matchReason: `sigla (${hitAcr.toUpperCase()})` };
+      }
     }
 
     // Coincidencia por tokens distintivos de la entidad en el título
@@ -1133,41 +1340,64 @@ function matchExistingBreach(item, existingBreaches) {
   return null;
 }
 
+function isMostlyUppercase(str) {
+  const letters = (str || '').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '');
+  if (letters.length < 8) return false;
+  const upper = letters.replace(/[^A-ZÁÉÍÓÚÑ]/g, '');
+  return upper.length / letters.length > 0.6;
+}
+
 function extractAnchorTokens(rawTitle) {
   const anchors = new Set();
-  const norm = normalizeAscii(rawTitle).replace(/\bmi dinero\b/g, 'midinero');
-  // Siglas en mayúsculas del título original (ej: INTT, UTN, BCU, ATT, DIAN, MPPR)
-  for (const m of (rawTitle || '').matchAll(/\b[A-ZÁÉÍÓÚÑ]{3,8}\b/g)) {
+  const titleStr = String(rawTitle || '');
+  if (/\bmi\s*dinero\b/i.test(titleStr)) {
+    anchors.add('midinero');
+  }
+
+  // Siglas reales en mayúsculas cuando el titular no está entero en mayúsculas (ej: INTT, UTN, BCU, ATT, DIAN, MPPR)
+  if (!isMostlyUppercase(titleStr)) {
+    for (const m of titleStr.matchAll(/\b[A-ZÁÉÍÓÚÑ]{3,10}\b/g)) {
+      const t = normalizeAscii(m[0]);
+      if (
+        !STOPWORDS.has(t) &&
+        !GENERIC_ENTITY_TOKENS.has(t) &&
+        !NON_ENTITY_ACRONYMS.has(t)
+      ) {
+        anchors.add(t);
+      }
+    }
+  }
+
+  // Marcas propias en CamelCase (ej: ClickBus, MiDinero, SafePay, DataShield, ClaveÚnica)
+  for (const m of titleStr.matchAll(/\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ0-9]*\b/g)) {
     const t = normalizeAscii(m[0]);
-    if (!STOPWORDS.has(t) && !GENERIC_ENTITY_TOKENS.has(t) && t !== 'usd' && t !== 'pix') {
+    if (t.length >= 4 && !STOPWORDS.has(t) && !GENERIC_ENTITY_TOKENS.has(t)) {
       anchors.add(t);
     }
   }
-  // Nombres propios distintivos frecuentes en la región (ej: midinero, interbank, colmena)
-  for (const t of tokenize(norm)) {
-    if (t.length >= 7 && !GENERIC_ENTITY_TOKENS.has(t)) {
-      anchors.add(t);
-    }
-  }
+
   return anchors;
 }
 
-function clusterItems(items) {
+export function clusterItems(items) {
   // 1. Deduplicar artículos exactos (mismo título normalizado) entre distintos feeds
   const dedupedByKey = new Map();
   for (const item of items) {
     const key = normalizeAscii(item.title).replace(/[^a-z0-9]+/g, ' ').trim();
     const existing = dedupedByKey.get(key);
     if (!existing) {
-      dedupedByKey.set(key, { ...item, mentionedCountries: [...item.mentionedCountries] });
+      dedupedByKey.set(key, { ...item, mentionedCountries: [...(item.mentionedCountries || [item.country])] });
     } else {
-      const mergedCountries = [...new Set([...existing.mentionedCountries, ...item.mentionedCountries])];
+      const mergedCountries = [...new Set([...existing.mentionedCountries, ...(item.mentionedCountries || [])])];
       existing.mentionedCountries = mergedCountries;
       if (existing.country !== item.country && !existing.titleHasSouthAmerica) {
         existing.country = 'REG';
       }
       if (item.score > existing.score) {
         existing.score = item.score;
+      }
+      if (!existing.existingMatch && item.existingMatch) {
+        existing.existingMatch = item.existingMatch;
       }
     }
   }
@@ -1186,6 +1416,15 @@ function clusterItems(items) {
     let matchedCluster = null;
 
     for (const cluster of clusters) {
+      // Nunca mezclar incidentes que ya coinciden con dos fichas distintas
+      if (
+        item.existingMatch &&
+        cluster.existingMatch &&
+        item.existingMatch.id !== cluster.existingMatch.id
+      ) {
+        continue;
+      }
+
       // Agrupar si son del mismo país (o alguno es REG) y dentro de 6 días
       const sameGeo =
         cluster.country === item.country || cluster.country === 'REG' || item.country === 'REG';
@@ -1242,9 +1481,9 @@ function clusterItems(items) {
         if (item.score > matchedCluster.score) {
           matchedCluster.score = item.score;
           matchedCluster.headline = item.title;
-        }
-        if (!matchedCluster.existingMatch && item.existingMatch) {
-          matchedCluster.existingMatch = item.existingMatch;
+          if (item.existingMatch) {
+            matchedCluster.existingMatch = item.existingMatch;
+          }
         }
         if (!matchedCluster.suggestedSector && item.suggestedSector) {
           matchedCluster.suggestedSector = item.suggestedSector;
@@ -1274,8 +1513,25 @@ function clusterItems(items) {
     }
   }
 
-  // Impulsar clusters corroborados por múltiples medios independientes
+  // Impulsar clusters corroborados por múltiples medios independientes y consolidar coincidencias mayoritarias/citadas
   for (const c of clusters) {
+    if (!c.existingMatch) {
+      const citedArticle = c.articles.find((a) => a.existingMatch?.alreadyCited);
+      if (citedArticle) {
+        c.existingMatch = citedArticle.existingMatch;
+      } else if (c.articles.length >= 2) {
+        const counts = new Map();
+        for (const a of c.articles) {
+          if (!a.existingMatch) continue;
+          const n = (counts.get(a.existingMatch.id) || 0) + 1;
+          counts.set(a.existingMatch.id, n);
+          if (n >= Math.ceil(c.articles.length / 2)) {
+            c.existingMatch = a.existingMatch;
+            break;
+          }
+        }
+      }
+    }
     const distinctPublishers = new Set(c.articles.map((a) => normalizeAscii(a.publisher))).size;
     c.publisherCount = distinctPublishers;
     c.priorityScore = c.score + Math.min(distinctPublishers - 1, 4) * 2;
@@ -1524,7 +1780,260 @@ function safeMarkdownUrl(rawUrl) {
   }
 }
 
-function renderMarkdown({
+const VALID_STATE_HASH_RE = /^[hut]:[0-9a-f]{16}$/;
+const CHECKLIST_HEADLINE_RE =
+  /^- \[([ xX])\] \*\*\[([A-Z]{2,4})\]\s+(.+)\*\*(?:\s+→\s+ficha existente:.*)?$/;
+const MARKDOWN_LINK_RE = /\[((?:\\.|[^\]])+)\]\((https:\/\/[^\s)]+)\)/g;
+
+export function parseMonitorIssueBody(body) {
+  const stateClusters = new Map();
+  const stateReviewed = new Set();
+  const checklistItems = [];
+
+  if (typeof body !== 'string' || !body) {
+    return { stateClusters, stateReviewed, checklistItems };
+  }
+
+  const marker = /<!--\s*monitor-state:\s*(\{[\s\S]*?\})\s*-->/.exec(body);
+  if (marker) {
+    try {
+      const parsed = JSON.parse(marker[1]);
+      if (parsed.clusters && typeof parsed.clusters === 'object' && !Array.isArray(parsed.clusters)) {
+        for (const [k, arr] of Object.entries(parsed.clusters)) {
+          if (!VALID_STATE_HASH_RE.test(k) || !Array.isArray(arr)) continue;
+          const set = new Set();
+          for (const fp of arr) {
+            if (typeof fp === 'string' && VALID_STATE_HASH_RE.test(fp)) set.add(fp);
+          }
+          if (set.size > 0) stateClusters.set(k, set);
+        }
+      }
+      if (Array.isArray(parsed.reviewed)) {
+        for (const fp of parsed.reviewed) {
+          if (typeof fp === 'string' && VALID_STATE_HASH_RE.test(fp)) stateReviewed.add(fp);
+        }
+      }
+    } catch {
+      // Ignorar bloque de estado malformado y continuar con parseo de Markdown
+    }
+  }
+
+  const lines = body.split(/\r?\n/);
+  let current = null;
+
+  for (const line of lines) {
+    const topMatch = CHECKLIST_HEADLINE_RE.exec(line);
+    if (topMatch) {
+      if (current) checklistItems.push(current);
+      const checked = topMatch[1].toLowerCase() === 'x';
+      const country = topMatch[2];
+      const rawHeadline = topMatch[3];
+      const headlineKey = normHeadlineKey(rawHeadline);
+      const titlePrefix = normTitlePrefixKey(rawHeadline);
+      const headlineHash = headlineKey.length >= 12 ? shortHash('h', headlineKey) : '';
+      const hashes = new Set();
+      if (headlineHash) hashes.add(headlineHash);
+      if (titlePrefix.length >= 18) hashes.add(shortHash('t', titlePrefix));
+      if (headlineHash && stateClusters.has(headlineHash)) {
+        for (const extraFp of stateClusters.get(headlineHash)) hashes.add(extraFp);
+      }
+      current = {
+        checked,
+        country,
+        headline: unescapeMarkdownText(rawHeadline),
+        headlineKey,
+        headlineHash,
+        titlePrefix,
+        hashes,
+      };
+      continue;
+    }
+
+    if (current && /^\s{2,}-\s+/.test(line)) {
+      for (const linkMatch of line.matchAll(MARKDOWN_LINK_RE)) {
+        const label = linkMatch[1] || '';
+        const url = linkMatch[2] || '';
+        const uKey = normUrlKey(url);
+        if (uKey) current.hashes.add(shortHash('u', uKey));
+
+        const sepIdx = label.indexOf(' — ');
+        if (sepIdx !== -1) {
+          const titlePart = label.slice(sepIdx + 3);
+          const tPrefix = normTitlePrefixKey(titlePart);
+          if (tPrefix.length >= 18) current.hashes.add(shortHash('t', tPrefix));
+          if (Array.from(unescapeMarkdownText(titlePart)).length < 95) {
+            const hKey = normHeadlineKey(titlePart);
+            if (hKey.length >= 12) current.hashes.add(shortHash('h', hKey));
+          }
+        }
+      }
+      continue;
+    }
+
+    if (current && line.trim() !== '') {
+      checklistItems.push(current);
+      current = null;
+    }
+  }
+  if (current) checklistItems.push(current);
+
+  return { stateClusters, stateReviewed, checklistItems };
+}
+
+export function collectReviewedHistory(issues = []) {
+  const reviewedFingerprints = new Set();
+  const openReviewedFingerprints = new Set();
+  let openIssue = null;
+  let openIssueParsed = null;
+
+  for (const issue of issues) {
+    if (!issue || issue.pull_request) continue;
+    if (!isMonitorIssueTitle(issue.title)) continue;
+
+    const parsed = parseMonitorIssueBody(issue.body || '');
+    const state = String(issue.state || '').toLowerCase();
+
+    if (state === 'open' && !openIssue) {
+      openIssue = issue;
+      openIssueParsed = parsed;
+    }
+
+    // ÚNICAMENTE los ítems marcados explícitamente con [x] por la persona revisora (en tickets
+    // abiertos o cerrados) cuentan como revisados; los ítems sin marcar [ ] jamás se marcan solos.
+    for (const fp of parsed.stateReviewed) {
+      reviewedFingerprints.add(fp);
+      if (state === 'open') openReviewedFingerprints.add(fp);
+    }
+    for (const item of parsed.checklistItems) {
+      if (!item.checked) continue;
+      for (const fp of item.hashes) {
+        reviewedFingerprints.add(fp);
+        if (state === 'open') openReviewedFingerprints.add(fp);
+      }
+    }
+  }
+
+  return {
+    reviewedFingerprints,
+    openReviewedFingerprints,
+    openIssue,
+    openIssueParsed,
+  };
+}
+
+export function isOpenIssueBatchCompleted(openIssueParsed, reviewedFingerprints, existingBreaches = []) {
+  if (!openIssueParsed || openIssueParsed.checklistItems.length === 0) {
+    return false;
+  }
+  for (const item of openIssueParsed.checklistItems) {
+    if (item.checked) continue;
+    if ([...item.hashes].some((fp) => reviewedFingerprints.has(fp))) continue;
+    const citedInDataset = existingBreaches.some(
+      (b) =>
+        (item.headlineKey.length >= 15 && b.sourceTitleKeys?.has(item.headlineKey)) ||
+        (item.titlePrefix.length >= 24 && b.sourceTitlePrefixes?.has(item.titlePrefix))
+    );
+    if (citedInDataset) continue;
+    return false;
+  }
+  return true;
+}
+
+export function filterClustersByHistory(clusters, reviewedFingerprints = new Set()) {
+  const newClusters = [];
+  const updateClusters = [];
+  let skippedReviewedNew = 0;
+  let skippedReviewedUpdates = 0;
+  let skippedAlreadyCitedUpdates = 0;
+
+  for (const c of clusters) {
+    if (!c.existingMatch) {
+      const clusterFps = fingerprintsForCluster(c);
+      if (clusterFps.some((fp) => reviewedFingerprints.has(fp))) {
+        skippedReviewedNew++;
+        continue;
+      }
+      newClusters.push(c);
+      continue;
+    }
+
+    // Ficha existente: descartar artículos ya citados en data/brechas/*.json o ya revisados
+    let hadReviewedInCluster = false;
+    let maxReviewedDate = '';
+    const headlineReviewed =
+      reviewedFingerprints.has(shortHash('h', normHeadlineKey(c.headline))) ||
+      reviewedFingerprints.has(shortHash('t', normTitlePrefixKey(c.headline)));
+    if (headlineReviewed) {
+      hadReviewedInCluster = true;
+    }
+
+    const freshArticles = [];
+    for (const art of c.articles) {
+      if (art.existingMatch?.alreadyCited) {
+        skippedAlreadyCitedUpdates++;
+        continue;
+      }
+      const artReviewed = fingerprintsForArticle(art).some((fp) => reviewedFingerprints.has(fp));
+      if (artReviewed) {
+        hadReviewedInCluster = true;
+        if (art.dateIso && art.dateIso > maxReviewedDate) maxReviewedDate = art.dateIso;
+        continue;
+      }
+      freshArticles.push(art);
+    }
+
+    if (freshArticles.length === 0) {
+      if (hadReviewedInCluster) skippedReviewedUpdates++;
+      continue;
+    }
+
+    // Si este grupo de actualización ya había sido revisado antes, solo re-notificar si hay notas
+    // con fecha estrictamente posterior a la ficha y a las notas revisadas (evita que "+ N notas adicionales" resurjan)
+    if (hadReviewedInCluster) {
+      const minFreshDate =
+        maxReviewedDate && maxReviewedDate > (c.existingMatch.disclosureDate || '')
+          ? maxReviewedDate
+          : c.existingMatch.disclosureDate || '';
+      const strictlyNewer = minFreshDate
+        ? freshArticles.filter((a) => a.dateIso && a.dateIso > minFreshDate)
+        : [];
+      if (strictlyNewer.length === 0) {
+        skippedReviewedUpdates++;
+        continue;
+      }
+      const top = strictlyNewer[0];
+      updateClusters.push({
+        ...c,
+        headline: top.title,
+        latestDate: top.dateIso || c.latestDate,
+        latestTimestamp: top.timestamp || c.latestTimestamp,
+        articles: strictlyNewer,
+        publisherCount: new Set(strictlyNewer.map((a) => normalizeAscii(a.publisher))).size,
+      });
+      continue;
+    }
+
+    const top = freshArticles[0];
+    updateClusters.push({
+      ...c,
+      headline: top.title,
+      latestDate: top.dateIso || c.latestDate,
+      latestTimestamp: top.timestamp || c.latestTimestamp,
+      articles: freshArticles,
+      publisherCount: new Set(freshArticles.map((a) => normalizeAscii(a.publisher))).size,
+    });
+  }
+
+  return {
+    newClusters,
+    updateClusters,
+    skippedReviewedNew,
+    skippedReviewedUpdates,
+    skippedAlreadyCitedUpdates,
+  };
+}
+
+export function renderMarkdown({
   generatedAt,
   days,
   countryFilter,
@@ -1536,6 +2045,8 @@ function renderMarkdown({
   existingCount,
   maxNew,
   maxUpdates,
+  skippedReviewedCount = 0,
+  carriedReviewedFingerprints = [],
 }) {
   const dateStr = generatedAt.slice(0, 10);
   const timeStr = generatedAt.slice(11, 16) + ' UTC';
@@ -1544,9 +2055,16 @@ function renderMarkdown({
   const lines = [];
   lines.push(`# Radar de brechas — Sudamérica`);
   lines.push('');
-  lines.push(
-    `> **Última ejecución:** ${dateStr} ${timeStr} · **Ventana:** últimos ${days} días · **Fuentes activas:** ${okSources}/${sourceStats.length} · **Fichas actuales en el sitio:** ${existingCount}`
-  );
+  const statsParts = [
+    `**Última ejecución:** ${dateStr} ${timeStr}`,
+    `**Ventana:** últimos ${days} días`,
+    `**Fuentes activas:** ${okSources}/${sourceStats.length}`,
+    `**Fichas actuales en el sitio:** ${existingCount}`,
+  ];
+  if (skippedReviewedCount > 0) {
+    statsParts.push(`**Omitidos por ya revisados:** ${skippedReviewedCount}`);
+  }
+  lines.push(`> ${statsParts.join(' · ')}`);
   if (countryFilter) {
     lines.push(`> **Filtro de países:** ${[...countryFilter].join(', ')}`);
   }
@@ -1555,7 +2073,7 @@ function renderMarkdown({
     `Este tablero agrupa avisos públicos, comunicados y cobertura periodística sobre posibles brechas de seguridad, filtraciones de datos y ransomware en Sudamérica para revisión editorial de **Radar Brechas**.`
   );
   lines.push(
-    `> **Recordatorio editorial:** antes de crear una ficha en \`data/brechas/<id>.json\`, abrí las notas para confirmar los datos y usá siempre la **URL directa del artículo o comunicado** (no el enlace intermedio de Google News). Ejecutá \`npm run verify\` antes de commitear.`
+    `> **Recordatorio editorial:** marcá con \`[x]\` cada noticia revisada (solo los ítems marcados con \`[x]\` o ya publicados en \`data/brechas/\` se omiten en futuras ejecuciones; los que dejes sin marcar \`[ ]\` seguirán pendientes aunque cierres el ticket). Antes de publicar en \`data/brechas/<id>.json\`, usá siempre la **URL directa del artículo o comunicado** (no el enlace intermedio de Google News).`
   );
   lines.push('');
 
@@ -1589,13 +2107,15 @@ function renderMarkdown({
   ];
   const footerText = footerLines.join('\n');
   const MAX_ISSUE_CHARS = 60000;
+  const STATE_COMMENT_RESERVE = 13500;
+  const renderedClusters = [];
 
   // Sección 1: Nuevos candidatos
   lines.push(`## Nuevos posibles incidentes (${newClusters.length})`);
   lines.push('');
 
   if (newClusters.length === 0) {
-    lines.push('_No se detectaron nuevos incidentes relevantes en esta ventana de tiempo._');
+    lines.push('_No se detectaron nuevos incidentes pendientes de revisión en esta ventana de tiempo._');
     lines.push('');
   } else {
     const shownNew = newClusters.slice(0, maxNew);
@@ -1621,10 +2141,18 @@ function renderMarkdown({
       }
 
       const candidateText = block.join('\n');
-      if (lines.join('\n').length + candidateText.length + footerText.length + 10000 > MAX_ISSUE_CHARS) {
+      if (
+        lines.join('\n').length +
+          candidateText.length +
+          footerText.length +
+          STATE_COMMENT_RESERVE +
+          6000 >
+        MAX_ISSUE_CHARS
+      ) {
         break;
       }
       lines.push(candidateText);
+      renderedClusters.push(c);
       renderedCount++;
     }
     if (newClusters.length > renderedCount) {
@@ -1639,7 +2167,7 @@ function renderMarkdown({
   lines.push('');
 
   if (updateClusters.length === 0) {
-    lines.push('_Sin novedades recientes asociadas a fichas ya registradas._');
+    lines.push('_Sin novedades pendientes asociadas a fichas ya registradas._');
     lines.push('');
   } else {
     const shownUpdates = updateClusters.slice(0, maxUpdates);
@@ -1653,19 +2181,54 @@ function renderMarkdown({
         block.push(`  - _+ ${c.articles.length - 2} nota(s) adicional(es)_`);
       }
       const candidateText = block.join('\n');
-      if (lines.join('\n').length + candidateText.length + footerText.length + 300 > MAX_ISSUE_CHARS) {
+      if (
+        lines.join('\n').length +
+          candidateText.length +
+          footerText.length +
+          STATE_COMMENT_RESERVE +
+          300 >
+        MAX_ISSUE_CHARS
+      ) {
         break;
       }
       lines.push(candidateText);
+      renderedClusters.push(c);
     }
     lines.push('');
   }
 
   lines.push(footerText);
+
+  // Persistir mapa por titular -> artículos agrupados (solo se activa si ese ítem es marcado [x])
+  // más las huellas de ítems ya marcados [x] previamente en un ticket abierto
+  const clusterMap = {};
+  let totalClusterHashes = 0;
+  for (const c of renderedClusters) {
+    const hKey = normHeadlineKey(c.headline);
+    if (hKey.length < 12) continue;
+    const hHash = shortHash('h', hKey);
+    const fps = fingerprintsForCluster(c).filter((fp) => fp !== hHash);
+    if (fps.length === 0) continue;
+    const remainingBudget = MAX_STATE_ITEMS_HASHES - totalClusterHashes;
+    if (remainingBudget <= 0) break;
+    const sliced = fps.slice(0, remainingBudget);
+    clusterMap[hHash] = sliced;
+    totalClusterHashes += sliced.length;
+  }
+  const reviewedList = [...carriedReviewedFingerprints]
+    .filter((fp) => typeof fp === 'string' && VALID_STATE_HASH_RE.test(fp))
+    .slice(-MAX_STATE_REVIEWED_HASHES);
+
+  const stateJson = JSON.stringify({
+    clusters: clusterMap,
+    reviewed: reviewedList,
+  });
+  lines.push(`<!-- monitor-state: ${stateJson} -->`);
+
   return lines.join('\n');
 }
 
-async function publishToGitHubIssue(markdown) {
+function getGitHubMonitorConfig() {
   const token = process.env.GITHUB_TOKEN || process.env.PUBLIC_GITHUB_TOKEN || '';
   const repo = process.env.GITHUB_REPO || 'victorgilalejandria/brechas-sur';
   if (!token) {
@@ -1674,24 +2237,44 @@ async function publishToGitHubIssue(markdown) {
   if (!/^[^/\s]+\/[^/\s]+$/.test(repo)) {
     throw new Error(`GITHUB_REPO inválido: "${repo}" (esperado owner/repo)`);
   }
-
-  const apiBase = `https://api.github.com/repos/${repo}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': USER_AGENT,
-    'Content-Type': 'application/json',
+  return {
+    apiBase: `https://api.github.com/repos/${repo}`,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': USER_AGENT,
+      'Content-Type': 'application/json',
+    },
   };
-  const labelName = 'monitor';
-  const issueTitle = 'Radar de brechas — Sudamérica';
+}
 
-  // Asegurar que la etiqueta exista (422 = ya existe)
+function getForgejoMonitorConfig() {
+  const baseUrl = (process.env.FORGEJO_URL || '').replace(/\/+$/, '');
+  const token = process.env.FORGEJO_TOKEN || '';
+  const repo = process.env.FORGEJO_REPO || '';
+  if (!baseUrl || !token || !repo) {
+    throw new Error('Faltan FORGEJO_URL, FORGEJO_TOKEN o FORGEJO_REPO para --publish-forgejo');
+  }
+  return {
+    apiBase: `${baseUrl}/api/v1/repos/${repo}`,
+    headers: {
+      Authorization: `token ${token}`,
+      Accept: 'application/json',
+      'User-Agent': USER_AGENT,
+      'Content-Type': 'application/json',
+    },
+  };
+}
+
+async function fetchGitHubMonitorHistory() {
+  const { apiBase, headers } = getGitHubMonitorConfig();
+
   const labelRes = await fetch(`${apiBase}/labels`, {
     method: 'POST',
     headers,
     body: JSON.stringify({
-      name: labelName,
+      name: ISSUE_LABEL,
       color: '0e8a16',
       description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
     }),
@@ -1702,23 +2285,127 @@ async function publishToGitHubIssue(markdown) {
   }
 
   const listRes = await fetch(
-    `${apiBase}/issues?state=open&labels=${encodeURIComponent(labelName)}&per_page=10`,
+    `${apiBase}/issues?state=all&labels=${encodeURIComponent(ISSUE_LABEL)}&sort=created&direction=desc&per_page=30`,
     { headers }
   );
   if (!listRes.ok) {
     const errTxt = await listRes.text();
     throw new Error(`GitHub list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
   }
-  const issues = await listRes.json();
-  const existing =
-    issues.find((i) => !i.pull_request && i.title === issueTitle) ||
-    issues.find((i) => !i.pull_request);
+  const rawIssues = await listRes.json();
+  const monitorIssues = rawIssues.filter((i) => !i.pull_request && isMonitorIssueTitle(i.title));
+  return {
+    apiBase,
+    headers,
+    ...collectReviewedHistory(monitorIssues),
+  };
+}
 
-  if (existing) {
-    const updRes = await fetch(`${apiBase}/issues/${existing.number}`, {
+async function fetchForgejoMonitorHistory() {
+  const { apiBase, headers } = getForgejoMonitorConfig();
+
+  let labelId = null;
+  const labelsRes = await fetch(`${apiBase}/labels`, { headers });
+  if (labelsRes.ok) {
+    const labels = await labelsRes.json();
+    const found = labels.find((l) => (l.name || '').toLowerCase() === ISSUE_LABEL);
+    if (found) labelId = found.id;
+  }
+  if (labelId === null) {
+    const createLblRes = await fetch(`${apiBase}/labels`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        name: ISSUE_LABEL,
+        color: '#0e8a16',
+        description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
+      }),
+    });
+    if (createLblRes.ok) {
+      const createdLbl = await createLblRes.json();
+      labelId = createdLbl.id;
+    }
+  }
+
+  // Forgejo espera IDs numéricos en `labels=`; filtramos además por prefijo exacto de título
+  const labelParam = labelId !== null ? `&labels=${encodeURIComponent(String(labelId))}` : '';
+  const listRes = await fetch(
+    `${apiBase}/issues?state=all&type=issues${labelParam}&limit=30`,
+    { headers }
+  );
+  if (!listRes.ok) {
+    const errTxt = await listRes.text();
+    throw new Error(`Forgejo list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
+  }
+  const rawIssues = await listRes.json();
+  const monitorIssues = rawIssues.filter((i) => !i.pull_request && isMonitorIssueTitle(i.title));
+  return {
+    apiBase,
+    headers,
+    labelId,
+    ...collectReviewedHistory(monitorIssues),
+  };
+}
+
+async function syncGitHubMonitorIssue({
+  trackerState,
+  markdown,
+  dateStr,
+  pendingCount,
+  globalReviewedFingerprints,
+  existingBreaches,
+}) {
+  const { apiBase, headers, openIssue, openIssueParsed } = trackerState;
+  const datedTitle = `${ISSUE_TITLE_PREFIX} (${dateStr})`;
+  let activeOpen = openIssue;
+  let closedPreviousNumber = null;
+
+  if (
+    activeOpen &&
+    isOpenIssueBatchCompleted(openIssueParsed, globalReviewedFingerprints, existingBreaches)
+  ) {
+    const closeRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
       method: 'PATCH',
       headers,
-      body: JSON.stringify({ title: issueTitle, body: markdown }),
+      body: JSON.stringify({ state: 'closed' }),
+    });
+    if (!closeRes.ok) {
+      const errTxt = await closeRes.text();
+      throw new Error(`GitHub close completed issue HTTP ${closeRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const closed = await closeRes.json();
+    closedPreviousNumber = closed.number;
+    if (pendingCount === 0) {
+      return { action: 'closed', number: closed.number, url: closed.html_url };
+    }
+    activeOpen = null;
+  }
+
+  if (pendingCount === 0) {
+    if (!activeOpen) {
+      return { action: 'noop', number: null, url: null };
+    }
+    const closeRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ state: 'closed' }),
+    });
+    if (!closeRes.ok) {
+      const errTxt = await closeRes.text();
+      throw new Error(`GitHub close empty issue HTTP ${closeRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const closed = await closeRes.json();
+    return { action: 'closed', number: closed.number, url: closed.html_url };
+  }
+
+  if (activeOpen) {
+    const keepTitle = activeOpen.title && isMonitorIssueTitle(activeOpen.title)
+      ? activeOpen.title
+      : datedTitle;
+    const updRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ title: keepTitle, body: markdown }),
     });
     if (!updRes.ok) {
       const errTxt = await updRes.text();
@@ -1731,74 +2418,79 @@ async function publishToGitHubIssue(markdown) {
   const createRes = await fetch(`${apiBase}/issues`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ title: issueTitle, body: markdown, labels: [labelName] }),
+    body: JSON.stringify({ title: datedTitle, body: markdown, labels: [ISSUE_LABEL] }),
   });
   if (!createRes.ok) {
     const errTxt = await createRes.text();
     throw new Error(`GitHub create issue HTTP ${createRes.status}: ${errTxt.slice(0, 200)}`);
   }
   const created = await createRes.json();
-  return { action: 'created', number: created.number, url: created.html_url };
+  return {
+    action: closedPreviousNumber ? `closed#${closedPreviousNumber}+created` : 'created',
+    number: created.number,
+    url: created.html_url,
+  };
 }
 
-async function publishToForgejoIssue(markdown) {
-  const baseUrl = (process.env.FORGEJO_URL || '').replace(/\/+$/, '');
-  const token = process.env.FORGEJO_TOKEN || '';
-  const repo = process.env.FORGEJO_REPO || '';
-  if (!baseUrl || !token || !repo) {
-    throw new Error('Faltan FORGEJO_URL, FORGEJO_TOKEN o FORGEJO_REPO para --publish-forgejo');
-  }
+async function syncForgejoMonitorIssue({
+  trackerState,
+  markdown,
+  dateStr,
+  pendingCount,
+  globalReviewedFingerprints,
+  existingBreaches,
+}) {
+  const { apiBase, headers, labelId, openIssue, openIssueParsed } = trackerState;
+  const datedTitle = `${ISSUE_TITLE_PREFIX} (${dateStr})`;
+  let activeOpen = openIssue;
+  let closedPreviousNumber = null;
 
-  const apiBase = `${baseUrl}/api/v1/repos/${repo}`;
-  const headers = {
-    Authorization: `token ${token}`,
-    Accept: 'application/json',
-    'User-Agent': USER_AGENT,
-    'Content-Type': 'application/json',
-  };
-  const labelName = 'monitor';
-  const issueTitle = 'Radar de brechas — Sudamérica';
-
-  // Obtener o crear etiqueta "monitor" (Forgejo requiere ID numérico de etiqueta)
-  let labelId = null;
-  const labelsRes = await fetch(`${apiBase}/labels`, { headers });
-  if (labelsRes.ok) {
-    const labels = await labelsRes.json();
-    const found = labels.find((l) => (l.name || '').toLowerCase() === labelName);
-    if (found) labelId = found.id;
-  }
-  if (labelId === null) {
-    const createLblRes = await fetch(`${apiBase}/labels`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        name: labelName,
-        color: '#0e8a16',
-        description: 'Tablero automático de posibles brechas de seguridad en Sudamérica',
-      }),
-    });
-    if (createLblRes.ok) {
-      const createdLbl = await createLblRes.json();
-      labelId = createdLbl.id;
-    }
-  }
-
-  const listRes = await fetch(
-    `${apiBase}/issues?state=open&type=issues&labels=${encodeURIComponent(labelName)}&limit=10`,
-    { headers }
-  );
-  if (!listRes.ok) {
-    const errTxt = await listRes.text();
-    throw new Error(`Forgejo list issues HTTP ${listRes.status}: ${errTxt.slice(0, 200)}`);
-  }
-  const issues = await listRes.json();
-  const existing = issues.find((i) => i.title === issueTitle) || issues[0];
-
-  if (existing) {
-    const updRes = await fetch(`${apiBase}/issues/${existing.number}`, {
+  if (
+    activeOpen &&
+    isOpenIssueBatchCompleted(openIssueParsed, globalReviewedFingerprints, existingBreaches)
+  ) {
+    const closeRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
       method: 'PATCH',
       headers,
-      body: JSON.stringify({ title: issueTitle, body: markdown }),
+      body: JSON.stringify({ state: 'closed' }),
+    });
+    if (!closeRes.ok) {
+      const errTxt = await closeRes.text();
+      throw new Error(`Forgejo close completed issue HTTP ${closeRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const closed = await closeRes.json();
+    closedPreviousNumber = closed.number;
+    if (pendingCount === 0) {
+      return { action: 'closed', number: closed.number, url: closed.html_url };
+    }
+    activeOpen = null;
+  }
+
+  if (pendingCount === 0) {
+    if (!activeOpen) {
+      return { action: 'noop', number: null, url: null };
+    }
+    const closeRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ state: 'closed' }),
+    });
+    if (!closeRes.ok) {
+      const errTxt = await closeRes.text();
+      throw new Error(`Forgejo close empty issue HTTP ${closeRes.status}: ${errTxt.slice(0, 200)}`);
+    }
+    const closed = await closeRes.json();
+    return { action: 'closed', number: closed.number, url: closed.html_url };
+  }
+
+  if (activeOpen) {
+    const keepTitle = activeOpen.title && isMonitorIssueTitle(activeOpen.title)
+      ? activeOpen.title
+      : datedTitle;
+    const updRes = await fetch(`${apiBase}/issues/${activeOpen.number}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ title: keepTitle, body: markdown }),
     });
     if (!updRes.ok) {
       const errTxt = await updRes.text();
@@ -1808,7 +2500,7 @@ async function publishToForgejoIssue(markdown) {
     return { action: 'updated', number: updated.number, url: updated.html_url };
   }
 
-  const createPayload = { title: issueTitle, body: markdown };
+  const createPayload = { title: datedTitle, body: markdown };
   if (labelId !== null) createPayload.labels = [labelId];
   const createRes = await fetch(`${apiBase}/issues`, {
     method: 'POST',
@@ -1820,7 +2512,11 @@ async function publishToForgejoIssue(markdown) {
     throw new Error(`Forgejo create issue HTTP ${createRes.status}: ${errTxt.slice(0, 200)}`);
   }
   const created = await createRes.json();
-  return { action: 'created', number: created.number, url: created.html_url };
+  return {
+    action: closedPreviousNumber ? `closed#${closedPreviousNumber}+created` : 'created',
+    number: created.number,
+    url: created.html_url,
+  };
 }
 
 async function main() {
@@ -1828,8 +2524,27 @@ async function main() {
   const now = Date.now();
   const cutoffMs = now - opts.days * 24 * 60 * 60 * 1000;
   const generatedAt = new Date(now).toISOString();
+  const dateStr = generatedAt.slice(0, 10);
 
   const existingBreaches = loadExistingBreaches();
+
+  // Recolectar historial de tickets cerrados e ítems marcados [x] antes de renderizar/publicar
+  let forgejoTracker = null;
+  let githubTracker = null;
+  const globalReviewedFingerprints = new Set();
+  const carriedReviewedFingerprints = new Set();
+
+  if (opts.publishForgejo) {
+    forgejoTracker = await fetchForgejoMonitorHistory();
+    for (const fp of forgejoTracker.reviewedFingerprints) globalReviewedFingerprints.add(fp);
+    for (const fp of forgejoTracker.openReviewedFingerprints) carriedReviewedFingerprints.add(fp);
+  }
+  if (opts.publishGithub) {
+    githubTracker = await fetchGitHubMonitorHistory();
+    for (const fp of githubTracker.reviewedFingerprints) globalReviewedFingerprints.add(fp);
+    for (const fp of githubTracker.openReviewedFingerprints) carriedReviewedFingerprints.add(fp);
+  }
+
   let sources = buildSources(opts.days);
 
   // Si se filtran países concretos, mantener feeds de esos países + regionales/globales
@@ -1888,9 +2603,16 @@ async function main() {
     });
   }
 
-  const clusters = clusterItems(keptItems);
-  const newClusters = clusters.filter((c) => !c.existingMatch);
-  const updateClusters = clusters.filter((c) => Boolean(c.existingMatch));
+  const allClusters = clusterItems(keptItems);
+  const {
+    newClusters,
+    updateClusters,
+    skippedReviewedNew,
+    skippedReviewedUpdates,
+    skippedAlreadyCitedUpdates,
+  } = filterClustersByHistory(allClusters, globalReviewedFingerprints);
+  const skippedReviewedCount = skippedReviewedNew + skippedReviewedUpdates;
+  const pendingCount = newClusters.length + updateClusters.length;
 
   const markdown = renderMarkdown({
     generatedAt,
@@ -1904,6 +2626,8 @@ async function main() {
     existingCount: existingBreaches.length,
     maxNew: opts.maxNew,
     maxUpdates: opts.maxUpdates,
+    skippedReviewedCount,
+    carriedReviewedFingerprints: [...carriedReviewedFingerprints],
   });
 
   const payload = {
@@ -1918,6 +2642,9 @@ async function main() {
       relevantItems: keptItems.length,
       newClusters: newClusters.length,
       updateClusters: updateClusters.length,
+      skippedReviewedNew,
+      skippedReviewedUpdates,
+      skippedAlreadyCitedUpdates,
     },
     newIncidents: newClusters.map(({ tokens: _t, anchors: _a, ...rest }) => rest),
     existingUpdates: updateClusters.map(({ tokens: _t, anchors: _a, ...rest }) => rest),
@@ -1930,17 +2657,39 @@ async function main() {
   fs.writeFileSync(mdPath, markdown, 'utf-8');
   fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2), 'utf-8');
 
-  if (opts.publishForgejo) {
-    const res = await publishToForgejoIssue(markdown);
+  if (opts.publishForgejo && forgejoTracker) {
+    const res = await syncForgejoMonitorIssue({
+      trackerState: forgejoTracker,
+      markdown,
+      dateStr,
+      pendingCount,
+      globalReviewedFingerprints,
+      existingBreaches,
+    });
     if (!opts.quiet && !opts.jsonStdout) {
-      console.log(`Forgejo Issue #${res.number} (${res.action}): ${res.url}`);
+      if (res.action === 'noop') {
+        console.log('Forgejo: sin novedades pendientes de revisión; no se abrió un nuevo issue.');
+      } else {
+        console.log(`Forgejo Issue #${res.number} (${res.action}): ${res.url}`);
+      }
     }
   }
 
-  if (opts.publishGithub) {
-    const res = await publishToGitHubIssue(markdown);
+  if (opts.publishGithub && githubTracker) {
+    const res = await syncGitHubMonitorIssue({
+      trackerState: githubTracker,
+      markdown,
+      dateStr,
+      pendingCount,
+      globalReviewedFingerprints,
+      existingBreaches,
+    });
     if (!opts.quiet && !opts.jsonStdout) {
-      console.log(`GitHub Issue #${res.number} (${res.action}): ${res.url}`);
+      if (res.action === 'noop') {
+        console.log('GitHub: sin novedades pendientes de revisión; no se abrió un nuevo issue.');
+      } else {
+        console.log(`GitHub Issue #${res.number} (${res.action}): ${res.url}`);
+      }
     }
   }
 
@@ -1952,13 +2701,13 @@ async function main() {
   if (!opts.quiet) {
     const okCount = sourceStats.filter((s) => s.ok).length;
     console.log(
-      `Monitor Radar Brechas — ${generatedAt.slice(0, 10)} (últimos ${opts.days} días)`
+      `Monitor Radar Brechas — ${dateStr} (últimos ${opts.days} días)`
     );
     console.log(
       `Fuentes OK: ${okCount}/${sourceStats.length} | Notas leídas: ${totalRaw} | Relevantes: ${keptItems.length}`
     );
     console.log(
-      `Nuevos candidatos: ${newClusters.length} | Posibles actualizaciones: ${updateClusters.length}`
+      `Nuevos candidatos: ${newClusters.length} | Posibles actualizaciones: ${updateClusters.length} | Omitidos por ya revisados: ${skippedReviewedCount}`
     );
     console.log('');
     for (const c of newClusters.slice(0, 15)) {
@@ -1981,7 +2730,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Error ejecutando el monitor:', err);
-  process.exit(1);
-});
+if (
+  import.meta.url === `file://${path.resolve(process.argv[1] || '').replace(/\\/g, '/')}` ||
+  process.argv[1]?.endsWith('monitor-breaches.mjs')
+) {
+  main().catch((err) => {
+    console.error('Error ejecutando el monitor:', err);
+    process.exit(1);
+  });
+}
