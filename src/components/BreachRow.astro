@@ -35,7 +35,7 @@ const updatesSearchText = (breach.updates || [])
   data-entity-type={breach.entityType}
   data-vector={breach.vector}
   data-year={breach.disclosureDate.slice(0, 4)}
-  data-updated={latestUpdateDate ? 'actualizadas' : 'sin-actualizaciones'}
+  data-updated={latestUpdateDate ? 'si' : 'no'}
   data-exposed={breach.exposedData.join(',')}
   data-search={normalizeSearch(
     `${breach.id} ${breach.entity} ${breach.summary} ${updatesSearchText} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${COUNTRIES[breach.country].name} ${SECTOR_LABELS[breach.sector]}`,

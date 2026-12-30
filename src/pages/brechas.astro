@@ -102,10 +102,10 @@ const years = stats.byYear.map((y) => y.year).reverse();
       </div>
 
       <div class="filter-field">
-        <label for="f-seguimiento">Seguimiento</label>
-        <select id="f-seguimiento" class="filter-select">
+        <label for="f-actualizaciones">Actualizaciones</label>
+        <select id="f-actualizaciones" class="filter-select">
           <option value="">Todas las fichas</option>
-          <option value="actualizadas">Con actualizaciones posteriores</option>
+          <option value="si">Con actualizaciones</option>
         </select>
       </div>
     </div>
@@ -151,7 +151,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
     const sectorEl = document.getElementById('f-sector') as HTMLSelectElement | null;
     const datoEl = document.getElementById('f-dato') as HTMLSelectElement | null;
     const tipoEl = document.getElementById('f-tipo') as HTMLSelectElement | null;
-    const seguimientoEl = document.getElementById('f-seguimiento') as HTMLSelectElement | null;
+    const actualizacionesEl = document.getElementById('f-actualizaciones') as HTMLSelectElement | null;
     const resetBtn = document.getElementById('f-reset');
     const emptyResetBtn = document.getElementById('empty-reset');
     const entityChip = document.getElementById('active-entity-chip') as HTMLButtonElement | null;
@@ -182,7 +182,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
       setSelectSafe(sectorEl, (p.get('sector') || '').trim().toLowerCase());
       setSelectSafe(datoEl, (p.get('dato') || '').trim().toLowerCase());
       setSelectSafe(tipoEl, (p.get('tipo') || '').trim().toLowerCase());
-      setSelectSafe(seguimientoEl, (p.get('seguimiento') || '').trim().toLowerCase());
+      setSelectSafe(actualizacionesEl, (p.get('actualizaciones') || '').trim().toLowerCase());
       const rawEntidad = (p.get('entidad') || '').trim().toLowerCase();
       entidadFilter = SLUG_RE.test(rawEntidad) ? rawEntidad : '';
     };
@@ -196,7 +196,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
       if (sectorEl?.value) p.set('sector', sectorEl.value);
       if (datoEl?.value) p.set('dato', datoEl.value);
       if (tipoEl?.value) p.set('tipo', tipoEl.value);
-      if (seguimientoEl?.value) p.set('seguimiento', seguimientoEl.value);
+      if (actualizacionesEl?.value) p.set('actualizaciones', actualizacionesEl.value);
       if (entidadFilter) p.set('entidad', entidadFilter);
       const qs = p.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
@@ -213,7 +213,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
       const sector = sectorEl?.value || '';
       const dato = datoEl?.value || '';
       const tipo = tipoEl?.value || '';
-      const seguimiento = seguimientoEl?.value || '';
+      const actualizaciones = actualizacionesEl?.value || '';
 
       let visible = 0;
       for (const row of rows) {
@@ -230,8 +230,8 @@ const years = stats.byYear.map((y) => y.year).reverse();
         const matchSector = !sector || row.getAttribute('data-sector') === sector;
         const matchDato = !dato || exposed.includes(dato);
         const matchTipo = !tipo || row.getAttribute('data-entity-type') === tipo;
-        const matchSeguimiento =
-          !seguimiento || row.getAttribute('data-updated') === seguimiento;
+        const matchActualizaciones =
+          !actualizaciones || row.getAttribute('data-updated') === actualizaciones;
         const matchEntidad = !entidadFilter || slug === entidadFilter;
 
         const show =
@@ -242,7 +242,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
           matchSector &&
           matchDato &&
           matchTipo &&
-          matchSeguimiento &&
+          matchActualizaciones &&
           matchEntidad;
         row.hidden = !show;
         if (show) visible++;
@@ -269,7 +269,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
       if (sectorEl) sectorEl.value = '';
       if (datoEl) datoEl.value = '';
       if (tipoEl) tipoEl.value = '';
-      if (seguimientoEl) seguimientoEl.value = '';
+      if (actualizacionesEl) actualizacionesEl.value = '';
       entidadFilter = '';
       applyFilters();
     };
@@ -278,7 +278,7 @@ const years = stats.byYear.map((y) => y.year).reverse();
       entidadFilter = '';
       applyFilters();
     });
-    [qEl, paisEl, riesgoEl, anioEl, sectorEl, datoEl, tipoEl, seguimientoEl].forEach((el) => {
+    [qEl, paisEl, riesgoEl, anioEl, sectorEl, datoEl, tipoEl, actualizacionesEl].forEach((el) => {
       el?.addEventListener('input', applyFilters);
       el?.addEventListener('change', applyFilters);
     });

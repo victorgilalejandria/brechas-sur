@@ -21,11 +21,11 @@ const updatedCountriesCount = new Set(
 
 <Layout
   title="Actualizaciones de incidentes"
-  description="Seguimiento cronológico, comunicados oficiales, investigaciones regulatorias y novedades sobre brechas de seguridad ya registradas en Argentina y Sudamérica."
+  description="Actualizaciones cronológicas, comunicados oficiales, investigaciones regulatorias y novedades sobre brechas de seguridad ya registradas en Argentina y Sudamérica."
   currentPath="/actualizaciones/"
 >
   <header class="page-header">
-    <p class="eyebrow">Seguimiento editorial</p>
+    <p class="eyebrow">Registro actualizado</p>
     <h1>Actualizaciones de incidentes</h1>
     <p class="lead">
       Las brechas de ciberseguridad rara vez terminan el día en que se conocen. Esta sección reúne
@@ -85,7 +85,7 @@ const updatedCountriesCount = new Set(
     </div>
     <div class="kpi-card">
       <div class="kpi-value">{updatedBreaches.length}</div>
-      <div class="kpi-label">Casos publicados con seguimiento posterior</div>
+      <div class="kpi-label">Casos publicados con actualizaciones</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-value">{updatedCountriesCount}</div>
@@ -98,7 +98,7 @@ const updatedCountriesCount = new Set(
       Mostrando {updates.length} de {updates.length} actualizaciones
     </p>
     <div style="display:flex;gap:12px;font-size:13px">
-      <a href="/brechas/?seguimiento=actualizadas" class="section-link">Ver fichas actualizadas &rarr;</a>
+      <a href="/brechas/?actualizaciones=si" class="section-link">Ver fichas actualizadas &rarr;</a>
       <a href="/datos/brechas.json" class="section-link">JSON completo</a>
     </div>
   </div>

@@ -1,16 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BreachRow from '../components/BreachRow.astro';
-import UpdateCard from '../components/UpdateCard.astro';
 import SouthAmericaMap from '../components/SouthAmericaMap.astro';
-import { DATA_GUIDES, RISK_META, SITE } from '../lib/catalog';
-import { getAllBreaches, getAllBreachUpdates, getRegionalStats } from '../lib/breaches';
+import { DATA_GUIDES, RISK_META, SITE, formatDateES } from '../lib/catalog';
+import {
+  getAllBreaches,
+  getAllBreachUpdates,
+  getRegionalStats,
+  type BreachUpdateEntry,
+} from '../lib/breaches';
 
 const breaches = getAllBreaches();
 const allUpdates = getAllBreachUpdates();
-const latestUpdates = allUpdates.slice(0, 5);
 const stats = getRegionalStats();
 const latest = breaches.slice(0, 8);
+
+function shortEntityName(name: string): string {
+  return name
+    .replace(/\s*\([^)]*\)\s*$/g, '')
+    .split(/\s+[—–]\s+/)[0]
+    .trim();
+}
+
+// Destacar hasta 4 entidades distintas en la franja superior y 3 tarjetas variadas debajo
+const distinctEntityUpdates: BreachUpdateEntry[] = [];
+const seenUpdateSlugs = new Set<string>();
+for (const entry of allUpdates) {
+  if (seenUpdateSlugs.has(entry.breach.entitySlug)) continue;
+  seenUpdateSlugs.add(entry.breach.entitySlug);
+  distinctEntityUpdates.push(entry);
+}
+const digestEntities = distinctEntityUpdates.slice(0, 4);
+const featuredUpdates = (distinctEntityUpdates.length >= 3 ? distinctEntityUpdates : allUpdates).slice(
+  0,
+  3,
+);
 const maxYear = Math.max(...stats.byYear.map((y) => y.count), 1);
 const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
 ---
@@ -70,26 +94,31 @@ const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
     </div>
   </section>
 
-  {latestUpdates.length > 0 && (
-    <section class="section" id="actualizaciones">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" style="margin-bottom:4px">Seguimiento en curso</p>
-          <h2>Actualizaciones de casos publicados</h2>
-        </div>
-        <a href="/actualizaciones/" class="section-link">
-          Ver las {allUpdates.length} actualizaciones &rarr;
+  {allUpdates.length > 0 && (
+    <aside class="update-digest-bar" aria-label="Actualizaciones recientes de incidentes publicados">
+      <div class="update-digest-main">
+        <a href="/actualizaciones/" class="update-pill">
+          Actualizaciones · {allUpdates.length}
         </a>
+        <span class="update-digest-entities">
+          <strong>Novedades en:</strong>{' '}
+          {digestEntities.map(({ breach }, idx) => (
+            <>
+              <a href={`/brecha/${breach.id}/#actualizaciones`}>
+                {shortEntityName(breach.entity)}
+              </a>
+              {idx < digestEntities.length - 1 ? ', ' : '.'}
+            </>
+          ))}
+        </span>
       </div>
-      <div class="breach-list">
-        {latestUpdates.map(({ breach, update }) => (
-          <UpdateCard breach={breach} update={update} />
-        ))}
-      </div>
-    </section>
+      <a href="/actualizaciones/" class="section-link" style="font-size:13px;white-space:nowrap">
+        Ver actualizaciones &rarr;
+      </a>
+    </aside>
   )}
 
-  <section class="section">
+  <section class="section" style={allUpdates.length > 0 ? 'margin-top:26px' : undefined}>
     <div class="section-head">
       <h2>Últimas brechas registradas</h2>
       <a href="/brechas/" class="section-link">Ver las {stats.totalBreaches} fichas &rarr;</a>
@@ -98,6 +127,34 @@ const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
       {latest.map((breach) => <BreachRow breach={breach} />)}
     </div>
   </section>
+
+  {featuredUpdates.length > 0 && (
+    <section class="section" id="actualizaciones">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">Actualizaciones</p>
+          <h2>Últimas actualizaciones en casos publicados</h2>
+        </div>
+        <a href="/actualizaciones/" class="section-link">
+          Ver las {allUpdates.length} actualizaciones &rarr;
+        </a>
+      </div>
+      <div class="update-mini-grid">
+        {featuredUpdates.map(({ breach, update }) => (
+          <a href={`/brecha/${breach.id}/#actualizaciones`} class="update-mini-card">
+            <div class="breach-meta-top" style="margin-bottom:2px">
+              <span class="country-badge">
+                <span class="country-code">{breach.country}</span>
+              </span>
+              <span class="update-pill">{formatDateES(update.date)}</span>
+            </div>
+            <span class="update-mini-entity">{shortEntityName(breach.entity)}</span>
+            <h3 class="update-mini-title">{update.title}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="section-head">
