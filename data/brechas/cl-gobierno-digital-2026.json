@@ -1,0 +1,41 @@
+{
+  "id": "cl-gobierno-digital-2026",
+  "entity": "Gobierno Digital",
+  "entitySlug": "gobierno-digital",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "estado",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-29",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "credenciales",
+    "identidad",
+    "documentos"
+  ],
+  "summary": "El acceso no autorizado ocurrió en un ambiente exclusivo para probar aplicaciones y no afectó la operación de los servicios ni expuso información ciudadana. Tampoco se requiere que las personas modifiquen sus contraseñas.",
+  "details": "El acceso no autorizado ocurrió en un ambiente exclusivo para probar aplicaciones y no afectó la operación de los servicios ni expuso información ciudadana. Tampoco se requiere que las personas modifiquen sus contraseñas. Un incidente de ciberseguridad afectó a un entorno de pruebas vinculado a plataformas estatales clave, según confirmó este martes 29 de diciembre la Secretaría de Gobierno Digital . El organismo aseguró que la situación ya fue contenida y que no se produjo filtración de datos personales. El episodio se originó tras un acceso no autorizado en un ambiente destinado únicamente a testear aplicaciones.",
+  "officialResponse": "Un incidente de ciberseguridad afectó a un entorno de pruebas vinculado a plataformas estatales clave, según confirmó este martes 29 de diciembre la Secretaría de Gobierno Digital . El organismo aseguró que la situación ya fue contenida y que no se produjo filtración de datos personales.",
+  "recommendations": [
+    "Cambiá de inmediato tu contraseña en el servicio afectado y en cualquier otro sitio donde la hayas reutilizado, y activá verificación en dos pasos (2FA).",
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas.",
+    "Desconfiá de comunicaciones que citen números de expediente, contratos o trámites reales para exigir pagos urgentes o abrir archivos adjuntos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Gobierno Digital confirma incidente de ciberseguridad en ClaveÚnica y otras plataformas, pero descarta filtración de datos",
+      "publisher": "Epicentro Chile",
+      "url": "https://www.epicentrochile.com/2026/12/30/gobierno-digital-confirma-incidente-de-ciberseguridad-en-claveunica-y-otras-plataformas-pero-descarta-filtracion-de-datos/",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "ClaveÚnica: Reportan incidente de ciberseguridad, pero descartan filtración de datos",
+      "publisher": "CNN Chile",
+      "url": "https://www.cnnchile.com/pais/claveunica-gobierno-digital-informa-incidente-de-ciberseguridad-y-descarta-filtracion-de-datos/",
+      "date": "2026-12-29"
+    }
+  ]
+}
