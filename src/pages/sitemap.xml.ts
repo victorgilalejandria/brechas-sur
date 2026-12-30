@@ -17,6 +17,7 @@ export const GET: APIRoute = ({ site }) => {
   const staticRoutes = [
     '/',
     '/brechas/',
+    '/actualizaciones/',
     '/entidades/',
     '/proveedores/',
     '/estadisticas/',

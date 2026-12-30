@@ -5,26 +5,62 @@
   "entityType": "privado",
   "country": "AR",
   "sector": "retail",
-  "incidentDate": "2026-12",
+  "incidentDate": "2026-12-19",
   "disclosureDate": "2026-12-20",
   "risk": "medio",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Plataforma de e-commerce suspendida preventivamente",
-  "exposedData": ["contacto", "credenciales"],
-  "summary": "La cadena de supermercados Coto suspendió preventivamente su plataforma Coto Digital en plena temporada de fiestas tras detectar un incidente informático y accesos no autorizados.",
-  "details": "El episodio obligó a activar protocolos de contención de crisis y revisión de seguridad sobre los sistemas de comercio electrónico de la compañía, en paralelo con otros incidentes reportados en el sector minorista argentino hacia fines de 2026.",
-  "officialResponse": "La compañía dispuso la suspensión preventiva del canal online para auditar y restablecer la operación con controles reforzados.",
+  "affectedCountLabel": "Plataforma de e-commerce suspendida preventivamente en semana de Navidad; sucursales físicas y entregas previas operativas",
+  "exposedData": [
+    "contacto",
+    "credenciales"
+  ],
+  "summary": "La cadena de supermercados Coto bloqueó preventivamente su tienda online Coto Digital en la previa de Navidad tras detectar actividades inusuales que comprometían su seguridad informática, garantizando la entrega de compras ya programadas y la atención normal en sucursales.",
+  "details": "Tras los primeros reportes de fallas el sábado 19 de diciembre de 2026, el domingo 20 por la noche la compañía emitió un aviso oficial pausando temporalmente las ventas en Coto Digital al detectar indicios que ponían en riesgo la seguridad informática de la plataforma. Durante la semana previa a Nochebuena y Navidad el canal de comercio electrónico permaneció bloqueado mientras se auditaban los sistemas, aunque las sucursales físicas y líneas de cajas operaron con normalidad y la empresa confirmó que los pedidos online abonados con anterioridad se entregarían según lo planificado. El episodio coincidió con un intento de intrusión paralelo neutralizado por la cadena La Anónima en una terminal de sus frigoríficos.",
+  "officialResponse": "Coto informó en su sitio web y redes sociales la activación preventiva de sus protocolos de protección informática, habilitó una línea oficial de consultas por WhatsApp para clientes con compras en curso y confirmó el cumplimiento del cronograma de entregas previas a Navidad mientras avanzaban las tareas de restablecimiento.",
   "recommendations": [
-    "Si tenés cuenta en Coto Digital, cambiá tu contraseña en cuanto el servicio esté operativo —especialmente si la reutilizabas en otros sitios.",
-    "Desconfiá de correos o mensajes sobre pedidos cancelados que pidan volver a cargar datos de tarjeta en enlaces externos."
+    "Si tenés cuenta en Coto Digital, cambiá tu contraseña en cuanto el servicio esté operativo —especialmente si la reutilizabas en otros comercios o correo electrónico.",
+    "Desconfiá de correos, llamadas o cuentas de WhatsApp no verificadas que aleguen problemas con pedidos navideños para pedirte volver a ingresar datos de tarjeta o códigos bancarios en enlaces externos."
   ],
   "status": "confirmado",
+  "updates": [
+    {
+      "date": "2026-12-22",
+      "title": "Coto garantiza la entrega de pedidos navideños previos mientras mantiene pausadas las ventas online",
+      "summary": "Con la tienda virtual aún bloqueada de forma preventiva en vísperas de Nochebuena por actividades inusuales en sus sistemas, Coto comunicó oficialmente que todas las compras realizadas antes de la suspensión se entregarían según lo planificado, confirmó la normalidad operativa en sus sucursales físicas y habilitó un canal oficial de WhatsApp para consultas de clientes.",
+      "sources": [
+        {
+          "title": "Coto sigue sin ventas online tras el ciberataque: qué pasará con los pedidos de Navidad",
+          "publisher": "El Día de La Plata",
+          "url": "https://www.eldia.com/informacion-general/coto-sigue-sin-ventas-online-tras-el-ciberataque-que-pasara-con-los-pedidos-de-navidad-informacion-general_1797946197",
+          "date": "2026-12-22"
+        },
+        {
+          "title": "Qué se sabe de los ciberataques a los supermercados Coto y La Anónima en la Argentina",
+          "publisher": "La Nación",
+          "url": "https://www.lanacion.com.ar/tecnologia/que-se-sabe-de-los-supuestos-ciberataques-a-los-supermercados-coto-y-la-anonima-en-la-argentina-nid22122026/",
+          "date": "2026-12-22"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Ciberataques a Coto, La Anónima y Woolworths antes de Navidad: qué se sabe",
       "publisher": "iProfesional",
       "url": "https://www.iprofesional.com/tecnologia/472987-ciberataques-a-coto-la-anonima-y-woolworths-antes-de-navidad-que-se-sabe",
       "date": "2026-12-21"
+    },
+    {
+      "title": "Coto sigue sin ventas online tras el ciberataque: qué pasará con los pedidos de Navidad",
+      "publisher": "El Día de La Plata",
+      "url": "https://www.eldia.com/informacion-general/coto-sigue-sin-ventas-online-tras-el-ciberataque-que-pasara-con-los-pedidos-de-navidad-informacion-general_1797946197",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Qué se sabe de los ciberataques a los supermercados Coto y La Anónima en la Argentina",
+      "publisher": "La Nación",
+      "url": "https://www.lanacion.com.ar/tecnologia/que-se-sabe-de-los-supuestos-ciberataques-a-los-supermercados-coto-y-la-anonima-en-la-argentina-nid22122026/",
+      "date": "2026-12-22"
     }
   ]
 }

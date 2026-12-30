@@ -1,6 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { BreachRecord, CountryCode, DataTypeId, RiskLevel, SectorId, AttackVectorId } from './types';
+import type {
+  BreachRecord,
+  BreachUpdate,
+  CountryCode,
+  DataTypeId,
+  RiskLevel,
+  SectorId,
+  AttackVectorId,
+} from './types';
 import { COUNTRIES, RISK_META } from './catalog';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data', 'brechas');
@@ -96,6 +104,45 @@ export function getSupplyChainBreaches(): BreachRecord[] {
   );
 }
 
+export interface BreachUpdateEntry {
+  breach: BreachRecord;
+  update: BreachUpdate;
+}
+
+export function getLatestUpdateDate(b: BreachRecord): string | null {
+  if (!b.updates || b.updates.length === 0) return null;
+  return b.updates.reduce((max, u) => (u.date > max ? u.date : max), b.updates[0].date);
+}
+
+export function getUpdatedBreaches(): BreachRecord[] {
+  return getAllBreaches()
+    .filter((b) => Boolean(b.updates && b.updates.length > 0))
+    .sort((a, b) => {
+      const aDate = getLatestUpdateDate(a) || a.disclosureDate;
+      const bDate = getLatestUpdateDate(b) || b.disclosureDate;
+      const cmp = bDate.localeCompare(aDate);
+      if (cmp !== 0) return cmp;
+      return RISK_META[b.risk].rank - RISK_META[a.risk].rank;
+    });
+}
+
+export function getAllBreachUpdates(): BreachUpdateEntry[] {
+  const entries: BreachUpdateEntry[] = [];
+  for (const breach of getAllBreaches()) {
+    if (!breach.updates || breach.updates.length === 0) continue;
+    for (const update of breach.updates) {
+      entries.push({ breach, update });
+    }
+  }
+  return entries.sort((a, b) => {
+    const dateCmp = b.update.date.localeCompare(a.update.date);
+    if (dateCmp !== 0) return dateCmp;
+    const riskCmp = RISK_META[b.breach.risk].rank - RISK_META[a.breach.risk].rank;
+    if (riskCmp !== 0) return riskCmp;
+    return b.breach.disclosureDate.localeCompare(a.breach.disclosureDate);
+  });
+}
+
 export interface RegionalStats {
   totalBreaches: number;
   totalEntities: number;
@@ -103,6 +150,8 @@ export interface RegionalStats {
   criticalCount: number;
   highOrCriticalCount: number;
   supplyChainCount: number;
+  updatedBreachesCount: number;
+  totalUpdates: number;
   byCountry: Array<{ code: CountryCode; name: string; count: number; critical: number }>;
   byYear: Array<{ year: number; count: number }>;
   byRisk: Array<{ risk: RiskLevel; count: number }>;
@@ -200,6 +249,8 @@ export function getRegionalStats(): RegionalStats {
     criticalCount: riskCounts.get('critico') || 0,
     highOrCriticalCount: (riskCounts.get('critico') || 0) + (riskCounts.get('alto') || 0),
     supplyChainCount: getSupplyChainBreaches().length,
+    updatedBreachesCount: getUpdatedBreaches().length,
+    totalUpdates: getAllBreachUpdates().length,
     byCountry,
     byYear,
     byRisk,

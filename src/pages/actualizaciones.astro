@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+import UpdateCard from '../components/UpdateCard.astro';
+import {
+  COUNTRIES,
+  COUNTRY_ORDER,
+  RISK_META,
+  SECTOR_LABELS,
+  SITE,
+} from '../lib/catalog';
+import { getAllBreachUpdates, getUpdatedBreaches } from '../lib/breaches';
+
+const updates = getAllBreachUpdates();
+const updatedBreaches = getUpdatedBreaches();
+const updatedCountriesCount = new Set(
+  updatedBreaches
+    .flatMap((b) => [b.country, ...(b.affectedCountries || [])])
+    .filter((c) => c !== 'REG'),
+).size;
+---
+
+<Layout
+  title="Actualizaciones de incidentes"
+  description="Seguimiento cronológico, comunicados oficiales, investigaciones regulatorias y novedades sobre brechas de seguridad ya registradas en Argentina y Sudamérica."
+  currentPath="/actualizaciones/"
+>
+  <header class="page-header">
+    <p class="eyebrow">Seguimiento editorial</p>
+    <h1>Actualizaciones de incidentes</h1>
+    <p class="lead">
+      Las brechas de ciberseguridad rara vez terminan el día en que se conocen. Esta sección reúne
+      las novedades verificadas sobre casos ya publicados en el registro: peritajes oficiales,
+      actuaciones de reguladores, restablecimiento de servicios y hallazgos posteriores.
+    </p>
+
+    <div class="search-box">
+      <label for="u-q" class="sr-only">Buscar en actualizaciones</label>
+      <input
+        id="u-q"
+        type="search"
+        class="search-input"
+        placeholder="Filtrar por entidad, regulador, plataforma o novedad..."
+        autocomplete="off"
+      />
+      <button type="button" id="u-reset" class="btn">Limpiar</button>
+    </div>
+
+    <div class="filter-grid">
+      <div class="filter-field">
+        <label for="u-pais">País</label>
+        <select id="u-pais" class="filter-select">
+          <option value="">Todos los países</option>
+          {COUNTRY_ORDER.map((code) => (
+            <option value={code}>{COUNTRIES[code].shortName} ({code})</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="u-riesgo">Riesgo de la ficha</label>
+        <select id="u-riesgo" class="filter-select">
+          <option value="">Todos los niveles</option>
+          {(['critico', 'alto', 'medio', 'bajo'] as const).map((r) => (
+            <option value={r}>{RISK_META[r].label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="u-sector">Sector</label>
+        <select id="u-sector" class="filter-select">
+          <option value="">Todos los sectores</option>
+          {Object.entries(SECTOR_LABELS).map(([k, label]) => (
+            <option value={k}>{label}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Resumen de actualizaciones" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+    <div class="kpi-card">
+      <div class="kpi-value accent">{updates.length}</div>
+      <div class="kpi-label">Actualizaciones cronológicas verificadas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{updatedBreaches.length}</div>
+      <div class="kpi-label">Casos publicados con seguimiento posterior</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">{updatedCountriesCount}</div>
+      <div class="kpi-label">Países con novedades recientes</div>
+    </div>
+  </section>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+    <p id="updates-count" style="margin:0;font-size:14px;color:var(--muted)">
+      Mostrando {updates.length} de {updates.length} actualizaciones
+    </p>
+    <div style="display:flex;gap:12px;font-size:13px">
+      <a href="/brechas/?seguimiento=actualizadas" class="section-link">Ver fichas actualizadas &rarr;</a>
+      <a href="/datos/brechas.json" class="section-link">JSON completo</a>
+    </div>
+  </div>
+
+  {updates.length > 0 ? (
+    <div class="breach-list" id="updates-list">
+      {updates.map(({ breach, update }) => <UpdateCard breach={breach} update={update} />)}
+    </div>
+  ) : (
+    <div class="card" style="padding:28px;text-align:center">
+      <h3>Aún no hay actualizaciones registradas</h3>
+      <p style="margin-top:8px">
+        Cuando se publiquen comunicados posteriores o avances de investigación sobre fichas
+        existentes, aparecerán ordenados cronológicamente en esta sección.
+      </p>
+    </div>
+  )}
+
+  <div id="updates-empty" class="card" hidden style="margin-top:20px;text-align:center;padding:32px">
+    <h3>Sin actualizaciones para esos filtros</h3>
+    <p style="margin-top:8px">
+      Probá limpiar la búsqueda o consultar el <a href="/brechas/">registro completo de brechas</a>.
+      Si tenés un comunicado oficial o ampliación verificable sobre un caso ya publicado, podés
+      aportarlo por <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a> o
+      por el <a href="/avisar/">buzón cifrado</a>.
+    </p>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" id="updates-empty-reset" class="btn btn-primary">
+        Ver todas las actualizaciones
+      </button>
+      <a href="/avisar/" class="btn">Enviar actualización o réplica</a>
+    </div>
+  </div>
+
+  <script>
+    const qEl = document.getElementById('u-q') as HTMLInputElement | null;
+    const paisEl = document.getElementById('u-pais') as HTMLSelectElement | null;
+    const riesgoEl = document.getElementById('u-riesgo') as HTMLSelectElement | null;
+    const sectorEl = document.getElementById('u-sector') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('u-reset');
+    const emptyResetBtn = document.getElementById('updates-empty-reset');
+    const countEl = document.getElementById('updates-count');
+    const emptyEl = document.getElementById('updates-empty');
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-update-row]'));
+
+    const setSelectSafe = (el: HTMLSelectElement | null, val: string) => {
+      if (!el) return;
+      el.value = val;
+      if (el.selectedIndex === -1) el.value = '';
+    };
+
+    const normalize = (val: string) =>
+      val
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const readParams = () => {
+      const p = new URLSearchParams(window.location.search);
+      if (qEl) qEl.value = p.get('q') || '';
+      setSelectSafe(paisEl, (p.get('pais') || '').trim().toUpperCase());
+      setSelectSafe(riesgoEl, (p.get('riesgo') || '').trim().toLowerCase());
+      setSelectSafe(sectorEl, (p.get('sector') || '').trim().toLowerCase());
+    };
+
+    const syncUrl = () => {
+      const p = new URLSearchParams();
+      if (qEl?.value.trim()) p.set('q', qEl.value.trim());
+      if (paisEl?.value) p.set('pais', paisEl.value);
+      if (riesgoEl?.value) p.set('riesgo', riesgoEl.value);
+      if (sectorEl?.value) p.set('sector', sectorEl.value);
+      const qs = p.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState({}, '', nextUrl);
+    };
+
+    const applyFilters = () => {
+      if (rows.length === 0) return;
+      const qTerms = normalize(qEl?.value.trim() || '')
+        .split(/\s+/)
+        .filter(Boolean);
+      const pais = paisEl?.value || '';
+      const riesgo = riesgoEl?.value || '';
+      const sector = sectorEl?.value || '';
+
+      let visible = 0;
+      for (const row of rows) {
+        const rowCountry = row.getAttribute('data-country') || '';
+        const affected = (row.getAttribute('data-affected-countries') || '').split(',').filter(Boolean);
+        const hay = row.getAttribute('data-search') || '';
+
+        const matchQ = qTerms.length === 0 || qTerms.every((term) => hay.includes(term));
+        const matchPais = !pais || rowCountry === pais || affected.includes(pais);
+        const matchRiesgo = !riesgo || row.getAttribute('data-risk') === riesgo;
+        const matchSector = !sector || row.getAttribute('data-sector') === sector;
+
+        const show = matchQ && matchPais && matchRiesgo && matchSector;
+        row.hidden = !show;
+        if (show) visible++;
+      }
+
+      if (countEl) {
+        countEl.textContent = `Mostrando ${visible} de ${rows.length} actualizaciones`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+      syncUrl();
+    };
+
+    const resetAll = () => {
+      if (qEl) qEl.value = '';
+      if (paisEl) paisEl.value = '';
+      if (riesgoEl) riesgoEl.value = '';
+      if (sectorEl) sectorEl.value = '';
+      applyFilters();
+    };
+
+    [qEl, paisEl, riesgoEl, sectorEl].forEach((el) => {
+      el?.addEventListener('input', applyFilters);
+      el?.addEventListener('change', applyFilters);
+    });
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
+    window.addEventListener('popstate', () => {
+      readParams();
+      applyFilters();
+    });
+
+    readParams();
+    applyFilters();
+  </script>
+</Layout>

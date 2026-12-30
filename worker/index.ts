@@ -37,6 +37,12 @@ interface BreachDatasetItem {
   officialResponse: string;
   recommendations: string[];
   status: string;
+  updates?: Array<{
+    date: string;
+    title: string;
+    summary: string;
+    sources?: Array<{ title: string; publisher: string; url: string; date: string }>;
+  }>;
   sources: Array<{ title: string; publisher: string; url: string; date: string }>;
 }
 
@@ -58,6 +64,7 @@ const MAX_RECENT_HASHES = 2048;
 const ACTIVE_KEY_KID = tipPublicKey.kid;
 
 const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Content-Security-Policy':
     "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
   'Referrer-Policy': 'no-referrer',
@@ -447,8 +454,11 @@ async function handleMcp(request: Request, env: Env): Promise<Response> {
         if (sector && b.sector !== sector) return false;
         if (dataType && !b.exposedData.includes(dataType)) return false;
         if (qTerms.length > 0) {
+          const updatesText = (b.updates || [])
+            .map((u) => `${u.title} ${u.summary}`)
+            .join(' ');
           const hay = normalizeSearch(
-            `${b.id} ${b.entity} ${b.country} ${(b.affectedCountries || []).join(' ')} ${b.supplyChainProvider || ''} ${b.threatActor || ''} ${b.exposedData.join(' ')} ${b.summary} ${b.details} ${b.sector} ${b.vector}`,
+            `${b.id} ${b.entity} ${b.country} ${(b.affectedCountries || []).join(' ')} ${b.supplyChainProvider || ''} ${b.threatActor || ''} ${b.exposedData.join(' ')} ${b.summary} ${b.details} ${updatesText} ${b.sector} ${b.vector}`,
           );
           if (!qTerms.every((term) => hay.includes(term))) return false;
         }
@@ -462,6 +472,11 @@ async function handleMcp(request: Request, env: Env): Promise<Response> {
         sector: b.sector,
         risk: b.risk,
         disclosureDate: b.disclosureDate,
+        latestUpdateDate:
+          b.updates && b.updates.length > 0
+            ? b.updates.reduce((max, u) => (u.date > max ? u.date : max), b.updates[0].date)
+            : undefined,
+        updatesCount: b.updates ? b.updates.length : 0,
         supplyChainProvider: b.supplyChainProvider,
         threatActor: b.threatActor,
         exposedData: b.exposedData,
@@ -646,6 +661,9 @@ export default {
     }
     if (cleanPath === '/api/aviso') {
       return handleTip(request, env);
+    }
+    if (cleanPath === '/api' || cleanPath.startsWith('/api/')) {
+      return withSecurityHeaders(new Response('Not Found', { status: 404 }), url.pathname);
     }
     const assetResponse = await env.ASSETS.fetch(request);
     return withSecurityHeaders(assetResponse, url.pathname);

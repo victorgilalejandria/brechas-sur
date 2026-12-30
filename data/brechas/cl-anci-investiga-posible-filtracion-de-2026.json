@@ -1,6 +1,6 @@
 {
   "id": "cl-anci-investiga-posible-filtracion-de-2026",
-  "entity": "ANCI investiga posible filtración de",
+  "entity": "Autoridades de Gobierno de Chile (investigación ANCI)",
   "entitySlug": "anci-investiga-posible-filtracion-de",
   "entityType": "publico",
   "country": "CL",
@@ -9,26 +9,36 @@
   "disclosureDate": "2026-12-29",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "affectedCountLabel": "Antecedentes personales de autoridades y exautoridades bajo peritaje del CSIRT Nacional",
   "exposedData": [
+    "identidad",
     "fiscales",
-    "identidad"
+    "contacto"
   ],
-  "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación tras la difusión en internet de supuestos datos personales pertenecientes al Presidente José Antonio Kast, al expresidente Gabriel Boric y a diversas autoridades del actual Gobierno.",
-  "details": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación tras la difusión en internet de supuestos datos personales pertenecientes al Presidente José Antonio Kast, al expresidente Gabriel Boric y a diversas autoridades del actual Gobierno. Los antecedentes fueron publicados por presuntas agrupaciones de hackers, quienes vincularon la acción con la reciente emergencia ambiental registrada en Entre las autoridades cuyos nombres figuran en las filtraciones se encuentran la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el titular de Minería, Daniel Mas; y la ministra de Salud, May Chomalí.",
-  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación a través del CSIRT Nacional tras la difusión en internet de supuestos datos personales del presidente José Antonio Kast, del expresidente Gabriel Boric y de ministros de Estado.",
+  "details": "A fines de diciembre de 2026, agrupaciones hacktivistas difundieron en internet presuntos antecedentes personales del presidente José Antonio Kast, del exmandatario Gabriel Boric y de integrantes del gabinete —entre ellos la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el ministro de Minería, Daniel Mas; y la ministra de Salud, May Chomalí—, vinculando la publicación a modo de presión con la emergencia ambiental por contaminación en el río Mapocho. A través del CSIRT Nacional, la ANCI activó indagatorias junto a organismos públicos para determinar si la información proviene de una intrusión reciente a sistemas institucionales, de la recopilación cruzada de filtraciones históricas («efecto mosaico») o de fuentes abiertas.",
+  "officialResponse": "La ANCI confirmó la apertura de indagatorias técnicas a través del CSIRT Nacional en coordinación con otras instituciones públicas mientras monitorea nuevas amenazas de filtración y verifica el origen exacto de los datos difundidos.",
   "recommendations": [
-    "No abras adjuntos ni enlaces de supuestas intimaciones fiscales por correo o WhatsApp; ingresá siempre tipeando el portal oficial del organismo tributario.",
-    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+    "No abras adjuntos ni enlaces de supuestas intimaciones fiscales o notificaciones oficiales por correo o WhatsApp; ingresá siempre tipeando el portal institucional.",
+    "Revisá periódicamente tus reportes comerciales y activá segundo factor de autenticación (2FA) por aplicación en cuentas estatales, correo y servicios financieros."
   ],
   "status": "en-investigacion",
-  "sources": [
+  "updates": [
     {
-      "title": "ANCI investiga posible filtración de datos personales del Presidente Kast, el expresidente Boric y ministros de Estado - El Gong - Chile",
-      "publisher": "El Gong - Chile - El Gong es un medio de comunicación con 25 años de trayectoria",
-      "url": "https://elgong.cl/anci-investiga-posible-filtracion-de-datos-personales-del-presidente-kast-el-expresidente-boric-y-ministros-de-estado/",
-      "date": "2026-12-30"
-    },
+      "date": "2026-12-29",
+      "title": "ANCI y CSIRT Nacional indagan origen de los datos difundidos ante nuevas amenazas de filtración",
+      "summary": "La ANCI confirmó que el CSIRT Nacional trabaja junto a otras reparticiones públicas para establecer si los antecedentes de Kast, Boric y cuatro ministros provienen de una vulneración reciente de sistemas estatales, de filtraciones pasadas recopiladas por efecto mosaico o de registros públicos, mientras se monitorean nuevas amenazas de publicación vinculadas a la crisis del río Mapocho.",
+      "sources": [
+        {
+          "title": "ANCI investiga filtración de datos de Kast y ministros",
+          "publisher": "24Horas",
+          "url": "https://www.24horas.cl/actualidad/nacional/anci-investiga-filtracion-datos-kast-ministros",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ],
+  "sources": [
     {
       "title": "Filtración de datos de Kast: ANCI investiga a hackers que difundieron datos de ministros y de Boric",
       "publisher": "Central Noticia",
@@ -40,6 +50,18 @@
       "publisher": "ADN Radio",
       "url": "https://www.adnradio.cl/2026/12/29/hackers-vinculan-supuesta-filtracion-de-datos-de-kast-boric-y-cuatro-ministros-con-la-contaminacion-del-rio-mapocho/",
       "date": "2026-12-29"
+    },
+    {
+      "title": "ANCI investiga filtración de datos de Kast y ministros",
+      "publisher": "24Horas",
+      "url": "https://www.24horas.cl/actualidad/nacional/anci-investiga-filtracion-datos-kast-ministros",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "ANCI investiga posible filtración de datos personales del Presidente Kast, el expresidente Boric y ministros de Estado",
+      "publisher": "El Gong",
+      "url": "https://elgong.cl/anci-investiga-posible-filtracion-de-datos-personales-del-presidente-kast-el-expresidente-boric-y-ministros-de-estado/",
+      "date": "2026-12-30"
     }
   ]
 }

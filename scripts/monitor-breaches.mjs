@@ -1231,7 +1231,11 @@ export function loadExistingBreaches(dataDir = DATA_DIR) {
       const sourceUrls = new Set();
       const sourceTitleKeys = new Set();
       const sourceTitlePrefixes = new Set();
-      for (const s of data.sources || []) {
+      const allSources = [
+        ...(data.sources || []),
+        ...((data.updates || []).flatMap((u) => u.sources || [])),
+      ];
+      for (const s of allSources) {
         const uKey = normUrlKey(s.url);
         if (uKey) sourceUrls.add(uKey);
         if (s.url) sourceUrls.add(String(s.url).replace(/\/+$/, '').toLowerCase());

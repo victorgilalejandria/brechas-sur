@@ -54,6 +54,13 @@ export interface BreachSource {
   date: string; // YYYY-MM-DD
 }
 
+export interface BreachUpdate {
+  date: string; // YYYY-MM-DD
+  title: string;
+  summary: string;
+  sources?: BreachSource[];
+}
+
 export interface BreachRecord {
   id: string;
   entity: string;
@@ -76,6 +83,7 @@ export interface BreachRecord {
   officialResponse: string;
   recommendations: string[];
   status: 'confirmado' | 'en-investigacion' | 'reivindicado';
+  updates?: BreachUpdate[];
   sources: BreachSource[];
 }
 

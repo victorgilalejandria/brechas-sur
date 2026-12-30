@@ -472,6 +472,9 @@ function canonicalizeRecord(record) {
   ordered.officialResponse = record.officialResponse;
   ordered.recommendations = record.recommendations;
   ordered.status = record.status;
+  if (Array.isArray(record.updates) && record.updates.length > 0) {
+    ordered.updates = record.updates;
+  }
   ordered.sources = record.sources;
   return ordered;
 }
@@ -523,6 +526,15 @@ function parseCliArgs(argv) {
     } else if (token === '--fields' && next !== undefined) {
       args.fields = next;
       i++;
+    } else if (token === '--update-title' && next !== undefined) {
+      args.updateTitle = next;
+      i++;
+    } else if (token === '--update-summary' && next !== undefined) {
+      args.updateSummary = next;
+      i++;
+    } else if (token === '--update-date' && next !== undefined) {
+      args.updateDate = next;
+      i++;
     } else if (token === '--help' || token === '-h') {
       console.log(`Uso:
   node scripts/update-breach.mjs --id <breach-id> [opciones]
@@ -564,6 +576,9 @@ async function main() {
   const rawDetails = (cli.details ?? process.env.BREACH_DETAILS ?? '').trim();
   const rawExposedData = (cli.exposedData ?? process.env.BREACH_EXPOSED_DATA ?? '').trim();
   const rawFields = (cli.fields ?? process.env.BREACH_FIELDS ?? '').trim();
+  const rawUpdateTitle = (cli.updateTitle ?? process.env.BREACH_UPDATE_TITLE ?? '').trim();
+  const rawUpdateSummary = (cli.updateSummary ?? process.env.BREACH_UPDATE_SUMMARY ?? '').trim();
+  const rawUpdateDate = (cli.updateDate ?? process.env.BREACH_UPDATE_DATE ?? '').trim();
   const dryRun = cli.dryRun || isTruthyFlag(process.env.BREACH_DRY_RUN);
 
   const originalId = normalizeBreachIdInput(rawId);
@@ -814,6 +829,38 @@ async function main() {
         console.log(`Fuente ya presente (omitida): ${page.source.url}`);
       }
     }
+  }
+
+  // 6b. Agregar entrada cronológica en "updates" si se indicó título o resumen de actualización
+  if (rawUpdateTitle || rawUpdateSummary) {
+    if (!rawUpdateTitle || rawUpdateTitle.length < 3) {
+      throw new Error('Para registrar una entrada en "updates" debés indicar update_title (>= 3 caracteres).');
+    }
+    if (!rawUpdateSummary || rawUpdateSummary.length < 10) {
+      throw new Error('Para registrar una entrada en "updates" debés indicar update_summary (>= 10 caracteres).');
+    }
+    const latestFetchedDate = fetchedPages
+      .map((p) => p.source.date)
+      .filter(Boolean)
+      .sort()
+      .pop();
+    const updDate = rawUpdateDate || latestFetchedDate || todayIso();
+    const isoUpd = extractIsoDate(updDate);
+    if (!isoUpd || isoUpd !== updDate) {
+      throw new Error(`updateDate inválido ("${updDate}"). Usá YYYY-MM-DD.`);
+    }
+    const entry = {
+      date: isoUpd,
+      title: sanitizeSingleLine(rawUpdateTitle),
+      summary: rawUpdateSummary.trim(),
+    };
+    if (fetchedPages.length > 0) {
+      entry.sources = fetchedPages.map((p) => p.source);
+    }
+    const list = Array.isArray(record.updates) ? [...record.updates] : [];
+    list.push(entry);
+    list.sort((a, b) => b.date.localeCompare(a.date));
+    record.updates = list;
   }
 
   if (fields.removeSources) {

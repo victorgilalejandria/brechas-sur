@@ -14,7 +14,7 @@ import {
   VECTOR_LABELS,
   formatDateES,
 } from '../../lib/catalog';
-import { getAllBreaches, getRelatedBreaches } from '../../lib/breaches';
+import { getAllBreaches, getLatestUpdateDate, getRelatedBreaches } from '../../lib/breaches';
 import type { BreachRecord } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -31,6 +31,10 @@ interface Props {
 const { breach } = Astro.props;
 const country = COUNTRIES[breach.country];
 const related = getRelatedBreaches(breach, 3);
+const latestUpdateDate = getLatestUpdateDate(breach);
+const sortedUpdates = breach.updates
+  ? [...breach.updates].sort((a, b) => b.date.localeCompare(a.date))
+  : [];
 ---
 
 <Layout
@@ -49,6 +53,11 @@ const related = getRelatedBreaches(breach, 3);
       <span class="tag">{ENTITY_TYPE_LABELS[breach.entityType]}</span>
       <span class="tag">{SECTOR_LABELS[breach.sector]}</span>
       <span class="tag">{STATUS_LABELS[breach.status]}</span>
+      {latestUpdateDate && (
+        <a href="#actualizaciones" class="update-pill">
+          Actualizado {formatDateES(latestUpdateDate)}
+        </a>
+      )}
     </div>
 
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -127,6 +136,36 @@ const related = getRelatedBreaches(breach, 3);
       <p>{breach.details}</p>
     </div>
   </section>
+
+  {sortedUpdates.length > 0 && (
+    <section class="section" id="actualizaciones">
+      <div class="section-head">
+        <h2>Actualizaciones y seguimiento ({sortedUpdates.length})</h2>
+        <a href="/actualizaciones/" class="section-link">Ver todas las actualizaciones &rarr;</a>
+      </div>
+      <div class="update-timeline">
+        {sortedUpdates.map((upd) => (
+          <article class="update-timeline-item">
+            <div class="update-timeline-meta">
+              <span class="update-timeline-date">{formatDateES(upd.date)}</span>
+            </div>
+            <h3 class="update-timeline-title">{upd.title}</h3>
+            <p class="update-timeline-summary">{upd.summary}</p>
+            {upd.sources && upd.sources.length > 0 && (
+              <div class="update-sources">
+                <span>Fuentes:</span>
+                {upd.sources.map((src) => (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">
+                    {src.title} — {src.publisher} ({formatDateES(src.date)})
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <h2>Datos comprometidos y guías de acción</h2>

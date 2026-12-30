@@ -8,6 +8,7 @@ import {
   formatDateES,
   normalizeSearch,
 } from '../lib/catalog';
+import { getLatestUpdateDate } from '../lib/breaches';
 import RiskBadge from './RiskBadge.astro';
 import CountryBadge from './CountryBadge.astro';
 
@@ -16,6 +17,10 @@ interface Props {
 }
 
 const { breach } = Astro.props;
+const latestUpdateDate = getLatestUpdateDate(breach);
+const updatesSearchText = (breach.updates || [])
+  .map((u) => `${u.title} ${u.summary}`)
+  .join(' ');
 ---
 
 <article
@@ -30,9 +35,10 @@ const { breach } = Astro.props;
   data-entity-type={breach.entityType}
   data-vector={breach.vector}
   data-year={breach.disclosureDate.slice(0, 4)}
+  data-updated={latestUpdateDate ? 'actualizadas' : 'sin-actualizaciones'}
   data-exposed={breach.exposedData.join(',')}
   data-search={normalizeSearch(
-    `${breach.id} ${breach.entity} ${breach.summary} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${COUNTRIES[breach.country].name} ${SECTOR_LABELS[breach.sector]}`,
+    `${breach.id} ${breach.entity} ${breach.summary} ${updatesSearchText} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${COUNTRIES[breach.country].name} ${SECTOR_LABELS[breach.sector]}`,
   )}
 >
   <div>
@@ -43,6 +49,15 @@ const { breach } = Astro.props;
         {formatDateES(breach.disclosureDate)}
       </span>
       <span class="breach-date">· {ENTITY_TYPE_LABELS[breach.entityType]}</span>
+      {latestUpdateDate && (
+        <a
+          href={`/brecha/${breach.id}/#actualizaciones`}
+          class="update-pill"
+          title="Esta ficha cuenta con actualizaciones posteriores"
+        >
+          Actualizado {formatDateES(latestUpdateDate)}
+        </a>
+      )}
     </div>
 
     <h3 class="breach-title">

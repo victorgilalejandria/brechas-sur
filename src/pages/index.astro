@@ -1,11 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BreachRow from '../components/BreachRow.astro';
+import UpdateCard from '../components/UpdateCard.astro';
 import SouthAmericaMap from '../components/SouthAmericaMap.astro';
 import { DATA_GUIDES, RISK_META, SITE } from '../lib/catalog';
-import { getAllBreaches, getRegionalStats } from '../lib/breaches';
+import { getAllBreaches, getAllBreachUpdates, getRegionalStats } from '../lib/breaches';
 
 const breaches = getAllBreaches();
+const allUpdates = getAllBreachUpdates();
+const latestUpdates = allUpdates.slice(0, 5);
 const stats = getRegionalStats();
 const latest = breaches.slice(0, 8);
 const maxYear = Math.max(...stats.byYear.map((y) => y.count), 1);
@@ -37,6 +40,7 @@ const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
       </form>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+        <a href="/actualizaciones/" class="tag">Actualizaciones recientes</a>
         <a href="/brechas/?pais=AR" class="tag">Argentina</a>
         <a href="/brechas/?riesgo=critico" class="tag">Riesgo crítico</a>
         <a href="/proveedores/" class="tag">Cadena de suministro</a>
@@ -65,6 +69,25 @@ const maxData = Math.max(...stats.byDataType.map((d) => d.count), 1);
       <div class="kpi-label">Casos vía proveedores / terceros</div>
     </div>
   </section>
+
+  {latestUpdates.length > 0 && (
+    <section class="section" id="actualizaciones">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">Seguimiento en curso</p>
+          <h2>Actualizaciones de casos publicados</h2>
+        </div>
+        <a href="/actualizaciones/" class="section-link">
+          Ver las {allUpdates.length} actualizaciones &rarr;
+        </a>
+      </div>
+      <div class="breach-list">
+        {latestUpdates.map(({ breach, update }) => (
+          <UpdateCard breach={breach} update={update} />
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="section-head">

@@ -62,10 +62,12 @@ const ALLOWED_TOP_KEYS = new Set([
   'officialResponse',
   'recommendations',
   'status',
+  'updates',
   'sources',
 ]);
 
 const ALLOWED_SOURCE_KEYS = new Set(['title', 'publisher', 'url', 'date']);
+const ALLOWED_UPDATE_KEYS = new Set(['date', 'title', 'summary', 'sources']);
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CONTROL_OR_BIDI_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/;
@@ -453,6 +455,92 @@ for (const file of files) {
       } else {
         const hygieneErr = checkTextHygiene(rec, { singleLine: false });
         if (hygieneErr) errors.push(`${prefix}: recommendations ${hygieneErr}`);
+      }
+    }
+  }
+
+  if (data.updates !== undefined) {
+    if (!Array.isArray(data.updates) || data.updates.length === 0) {
+      errors.push(`${prefix}: updates debe ser un arreglo no vacío si se incluye`);
+    } else {
+      for (const [uIdx, upd] of data.updates.entries()) {
+        if (!upd || typeof upd !== 'object' || Array.isArray(upd)) {
+          errors.push(`${prefix}: updates[${uIdx}] malformado`);
+          continue;
+        }
+        for (const k of Object.keys(upd)) {
+          if (!ALLOWED_UPDATE_KEYS.has(k)) {
+            errors.push(`${prefix}: propiedad desconocida en updates[${uIdx}] ("${k}")`);
+          }
+        }
+        if (!isValidFullDate(upd.date)) {
+          errors.push(`${prefix}: updates[${uIdx}].date debe ser YYYY-MM-DD válido ("${upd.date}")`);
+        } else if (incidentDateOk) {
+          const comparableUpd = upd.date.slice(0, data.incidentDate.length);
+          if (data.incidentDate > comparableUpd) {
+            errors.push(
+              `${prefix}: updates[${uIdx}].date ("${upd.date}") no puede ser anterior a incidentDate ("${data.incidentDate}")`,
+            );
+          }
+        }
+        if (typeof upd.title !== 'string' || upd.title.trim().length < 3) {
+          errors.push(`${prefix}: updates[${uIdx}].title requerido y descriptivo`);
+        } else {
+          const tErr = checkTextHygiene(upd.title, { singleLine: true });
+          if (tErr) errors.push(`${prefix}: updates[${uIdx}].title ${tErr}`);
+        }
+        if (typeof upd.summary !== 'string' || upd.summary.trim().length < 10) {
+          errors.push(`${prefix}: updates[${uIdx}].summary requerido y descriptivo`);
+        } else {
+          const sErr = checkTextHygiene(upd.summary, { singleLine: false });
+          if (sErr) errors.push(`${prefix}: updates[${uIdx}].summary ${sErr}`);
+        }
+        if (upd.sources !== undefined) {
+          if (!Array.isArray(upd.sources) || upd.sources.length === 0) {
+            errors.push(`${prefix}: updates[${uIdx}].sources debe ser un arreglo no vacío si se incluye`);
+          } else {
+            const seenUpdUrls = new Set();
+            for (const src of upd.sources) {
+              if (!src || typeof src !== 'object' || Array.isArray(src)) {
+                errors.push(`${prefix}: fuente malformada en updates[${uIdx}]`);
+                continue;
+              }
+              for (const k of Object.keys(src)) {
+                if (!ALLOWED_SOURCE_KEYS.has(k)) {
+                  errors.push(`${prefix}: propiedad desconocida en fuente de updates[${uIdx}] ("${k}")`);
+                }
+              }
+              if (
+                typeof src.title !== 'string' ||
+                src.title.trim().length < 3 ||
+                typeof src.publisher !== 'string' ||
+                src.publisher.trim().length < 2 ||
+                typeof src.url !== 'string' ||
+                !isValidFullDate(src.date)
+              ) {
+                errors.push(`${prefix}: fuente incompleta o fecha inválida en updates[${uIdx}]`);
+                continue;
+              }
+              const titleErr = checkTextHygiene(src.title, { singleLine: true });
+              if (titleErr) errors.push(`${prefix}: título de fuente en updates[${uIdx}] ${titleErr}`);
+              const pubErr = checkTextHygiene(src.publisher, { singleLine: true });
+              if (pubErr) errors.push(`${prefix}: editorial de fuente en updates[${uIdx}] ${pubErr}`);
+              let urlErr = null;
+              try {
+                urlErr = validateSourceUrl(src.url);
+              } catch {
+                urlErr = `URL de fuente malformada (${src.url})`;
+              }
+              if (urlErr) {
+                errors.push(`${prefix}: updates[${uIdx}] ${urlErr}`);
+              } else if (seenUpdUrls.has(src.url)) {
+                errors.push(`${prefix}: URL duplicada en updates[${uIdx}] (${src.url})`);
+              } else {
+                seenUpdUrls.add(src.url);
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -1,0 +1,83 @@
+---
+import type { BreachRecord, BreachUpdate } from '../lib/types';
+import {
+  COUNTRIES,
+  SECTOR_LABELS,
+  STATUS_LABELS,
+  formatDateES,
+  normalizeSearch,
+} from '../lib/catalog';
+import CountryBadge from './CountryBadge.astro';
+import RiskBadge from './RiskBadge.astro';
+
+interface Props {
+  breach: BreachRecord;
+  update: BreachUpdate;
+}
+
+const { breach, update } = Astro.props;
+---
+
+<article
+  class="breach-row"
+  data-update-row
+  data-id={breach.id}
+  data-entity-slug={breach.entitySlug}
+  data-country={breach.country}
+  data-affected-countries={(breach.affectedCountries || []).join(',')}
+  data-risk={breach.risk}
+  data-sector={breach.sector}
+  data-search={normalizeSearch(
+    `${breach.id} ${breach.entity} ${update.title} ${update.summary} ${breach.summary} ${breach.threatActor || ''} ${breach.supplyChainProvider || ''} ${breach.country} ${COUNTRIES[breach.country].name} ${SECTOR_LABELS[breach.sector]}`,
+  )}
+>
+  <div>
+    <div class="breach-meta-top">
+      <CountryBadge code={breach.country} href={`/actualizaciones/?pais=${breach.country}`} />
+      <RiskBadge risk={breach.risk} />
+      <span class="update-pill" title="Fecha de la actualización">
+        Actualización · {formatDateES(update.date)}
+      </span>
+      <span class="breach-date" title="Fecha de divulgación inicial de la ficha">
+        · Ficha original: {formatDateES(breach.disclosureDate)}
+      </span>
+    </div>
+
+    <p class="update-entity-kicker">
+      <a href={`/brecha/${breach.id}/`}>{breach.entity}</a>
+      <span> · {STATUS_LABELS[breach.status]}</span>
+    </p>
+
+    <h3 class="breach-title">
+      <a href={`/brecha/${breach.id}/#actualizaciones`}>{update.title}</a>
+    </h3>
+
+    <p class="breach-summary">{update.summary}</p>
+
+    {update.sources && update.sources.length > 0 && (
+      <div class="update-sources">
+        <span>Fuentes del seguimiento:</span>
+        {update.sources.map((src) => (
+          <a href={src.url} target="_blank" rel="noopener noreferrer">
+            {src.publisher} ({formatDateES(src.date)})
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="breach-actions">
+    <button
+      type="button"
+      class="watch-btn"
+      data-watch-slug={breach.entitySlug}
+      aria-pressed="false"
+      title={`Seguir a ${breach.entity} en Mis entidades`}
+    >
+      + Seguir
+    </button>
+    <a href={`/brecha/${breach.id}/#actualizaciones`} class="section-link" style="font-size:13px">
+      Ver seguimiento &rarr;
+    </a>
+  </div>
+</article>

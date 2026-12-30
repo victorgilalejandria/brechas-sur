@@ -48,6 +48,21 @@ on:
         required: false
         default: ''
         type: string
+      update_title:
+        description: 'Opcional: título breve para publicar en la sección Actualizaciones de la ficha y del sitio'
+        required: false
+        default: ''
+        type: string
+      update_summary:
+        description: 'Opcional: resumen de la novedad para la línea de tiempo de Actualizaciones (requiere update_title)'
+        required: false
+        default: ''
+        type: string
+      update_date:
+        description: 'Opcional: fecha YYYY-MM-DD de la actualización (por defecto toma la fecha de la nueva fuente o hoy)'
+        required: false
+        default: ''
+        type: string
       exposed_data:
         description: 'Opcional: reemplazar lista (ej: identidad, contacto) o ajustar con +/- (ej: +laborales, -bancarios). Vacío = sin cambios'
         required: false
@@ -91,6 +106,9 @@ jobs:
           BREACH_DETAILS: ${{ inputs.details }}
           BREACH_EXPOSED_DATA: ${{ inputs.exposed_data }}
           BREACH_FIELDS: ${{ inputs.fields }}
+          BREACH_UPDATE_TITLE: ${{ inputs.update_title }}
+          BREACH_UPDATE_SUMMARY: ${{ inputs.update_summary }}
+          BREACH_UPDATE_DATE: ${{ inputs.update_date }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           node scripts/update-breach.mjs

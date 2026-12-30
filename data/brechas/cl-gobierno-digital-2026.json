@@ -1,41 +1,85 @@
 {
   "id": "cl-gobierno-digital-2026",
-  "entity": "Gobierno Digital",
+  "entity": "Secretaría de Gobierno Digital (PISEE y ClaveÚnica)",
   "entitySlug": "gobierno-digital",
   "entityType": "publico",
   "country": "CL",
   "sector": "estado",
   "incidentDate": "2026-12",
   "disclosureDate": "2026-12-29",
-  "risk": "alto",
+  "risk": "medio",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "affectedCountLabel": "Sustracción de archivos de código en entorno de pruebas de PISEE, ClaveÚnica, DocDigital y FirmaGob; sin filtración de datos ciudadanos",
   "exposedData": [
     "credenciales",
-    "identidad",
     "documentos"
   ],
-  "summary": "El acceso no autorizado ocurrió en un ambiente exclusivo para probar aplicaciones y no afectó la operación de los servicios ni expuso información ciudadana. Tampoco se requiere que las personas modifiquen sus contraseñas.",
-  "details": "El acceso no autorizado ocurrió en un ambiente exclusivo para probar aplicaciones y no afectó la operación de los servicios ni expuso información ciudadana. Tampoco se requiere que las personas modifiquen sus contraseñas. Un incidente de ciberseguridad afectó a un entorno de pruebas vinculado a plataformas estatales clave, según confirmó este martes 29 de diciembre la Secretaría de Gobierno Digital . El organismo aseguró que la situación ya fue contenida y que no se produjo filtración de datos personales. El episodio se originó tras un acceso no autorizado en un ambiente destinado únicamente a testear aplicaciones.",
-  "officialResponse": "Un incidente de ciberseguridad afectó a un entorno de pruebas vinculado a plataformas estatales clave, según confirmó este martes 29 de diciembre la Secretaría de Gobierno Digital . El organismo aseguró que la situación ya fue contenida y que no se produjo filtración de datos personales.",
+  "summary": "La Secretaría de Gobierno Digital de Chile confirmó un acceso no autorizado al entorno de pruebas de la plataforma estatal PISEE del que se sustrajeron archivos de código y componentes de ejecución vinculados a PISEE, ClaveÚnica, DocDigital y FirmaGob, descartando exposición de datos personales ciudadanos.",
+  "details": "El martes 29 de diciembre de 2026 la Secretaría de Gobierno Digital informó la contención de un incidente de ciberseguridad registrado en un ambiente aislado destinado exclusivamente a pruebas de aplicaciones vinculadas a la Plataforma de Interoperabilidad de Servicios Electrónicos del Estado (PISEE). Desde esa infraestructura de testing los atacantes lograron extraer archivos de código fuente y componentes de ejecución asociados a cuatro servicios transversales del Estado chileno: PISEE, ClaveÚnica, DocDigital y FirmaGob. La autoridad enfatizó que el entorno vulnerado no almacena información ciudadana ni afectó la operación en producción, y dispuso la revocación inmediata de accesos junto con la rotación interna de credenciales y certificados criptográficos.",
+  "officialResponse": "La Secretaría de Gobierno Digital confirmó la sustracción acotada a componentes de código en el entorno de pruebas de PISEE, ejecutó la revocación de accesos y renovación de credenciales y certificados internos, descartó filtración de datos personales y aclaró que las personas usuarias no necesitan modificar su contraseña de ClaveÚnica.",
   "recommendations": [
-    "Cambiá de inmediato tu contraseña en el servicio afectado y en cualquier otro sitio donde la hayas reutilizado, y activá verificación en dos pasos (2FA).",
-    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas.",
-    "Desconfiá de comunicaciones que citen números de expediente, contratos o trámites reales para exigir pagos urgentes o abrir archivos adjuntos."
+    "Desconfiá de correos, SMS o mensajes de WhatsApp que invoquen este incidente para pedirte actualizar o validar tu ClaveÚnica en enlaces externos: la autoridad confirmó que no se requiere cambio de contraseña ciudadana.",
+    "Para equipos técnicos e integradores estatales vinculados a PISEE, DocDigital o FirmaGob: verificá la rotación de certificados, tokens y credenciales de ambientes de integración conforme a las directivas del CSIRT Nacional.",
+    "Ingresá siempre a trámites públicos tipeando directamente los dominios oficiales .gob.cl y mantené activo el segundo factor de autenticación donde esté disponible."
   ],
   "status": "confirmado",
-  "sources": [
+  "updates": [
     {
-      "title": "Gobierno Digital confirma incidente de ciberseguridad en ClaveÚnica y otras plataformas, pero descarta filtración de datos",
-      "publisher": "Epicentro Chile",
-      "url": "https://www.epicentrochile.com/2026/12/30/gobierno-digital-confirma-incidente-de-ciberseguridad-en-claveunica-y-otras-plataformas-pero-descarta-filtracion-de-datos/",
-      "date": "2026-12-30"
-    },
+      "date": "2026-12-29",
+      "title": "Precisan alcance técnico en PISEE: sustracción de código de cuatro plataformas y rotación de certificados",
+      "summary": "Reportes técnicos y cobertura especializada precisaron que la intrusión se produjo sobre los entornos de prueba de la Plataforma de Interoperabilidad de Servicios Electrónicos del Estado (PISEE), desde donde se sustrajeron archivos de código y componentes de ejecución de PISEE, ClaveÚnica, DocDigital y FirmaGob. Los equipos estatales revocaron accesos comprometidos y renovaron credenciales internas y certificados de seguridad de las plataformas involucradas.",
+      "sources": [
+        {
+          "title": "Gobierno Digital confirma acceso no autorizado en entornos de prueba PISEE",
+          "publisher": "Security-Chu",
+          "url": "https://www.security-chu.com/2026/12/Gobierno-Digital-confirma-acceso-no-autorizado-a-entornos-de-prueba-PISEE-Chile.html",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Incidente de seguridad en plataformas del Estado: Gobierno confirma sustracción de archivos de código de ClaveÚnica",
+          "publisher": "La Tercera",
+          "url": "https://www.latercera.com/nacional/noticia/ciberataque-a-plataformas-del-estado-gobierno-confirma-sustraccion-de-archivos-de-codigo-de-claveunica/",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Gobierno contuvo incidente de ciberseguridad en entornos de prueba de PISEE y ClaveÚnica",
+          "publisher": "Cooperativa.cl",
+          "url": "https://www.cooperativa.cl/noticias/pais/servicios-basicos/gobierno-contuvo-incidente-de-ciberseguridad-en-entornos-de-prueba-de/2026-12-29/193336.html",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ],
+  "sources": [
     {
       "title": "ClaveÚnica: Reportan incidente de ciberseguridad, pero descartan filtración de datos",
       "publisher": "CNN Chile",
       "url": "https://www.cnnchile.com/pais/claveunica-gobierno-digital-informa-incidente-de-ciberseguridad-y-descarta-filtracion-de-datos/",
       "date": "2026-12-29"
+    },
+    {
+      "title": "Gobierno Digital confirma acceso no autorizado en entornos de prueba PISEE",
+      "publisher": "Security-Chu",
+      "url": "https://www.security-chu.com/2026/12/Gobierno-Digital-confirma-acceso-no-autorizado-a-entornos-de-prueba-PISEE-Chile.html",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Incidente de seguridad en plataformas del Estado: Gobierno confirma sustracción de archivos de código de ClaveÚnica",
+      "publisher": "La Tercera",
+      "url": "https://www.latercera.com/nacional/noticia/ciberataque-a-plataformas-del-estado-gobierno-confirma-sustraccion-de-archivos-de-codigo-de-claveunica/",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Gobierno contuvo incidente de ciberseguridad en entornos de prueba de PISEE y ClaveÚnica",
+      "publisher": "Cooperativa.cl",
+      "url": "https://www.cooperativa.cl/noticias/pais/servicios-basicos/gobierno-contuvo-incidente-de-ciberseguridad-en-entornos-de-prueba-de/2026-12-29/193336.html",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Gobierno Digital confirma incidente de ciberseguridad en ClaveÚnica y otras plataformas, pero descarta filtración de datos",
+      "publisher": "Epicentro Chile",
+      "url": "https://www.epicentrochile.com/2026/12/30/gobierno-digital-confirma-incidente-de-ciberseguridad-en-claveunica-y-otras-plataformas-pero-descarta-filtracion-de-datos/",
+      "date": "2026-12-30"
     }
   ]
 }

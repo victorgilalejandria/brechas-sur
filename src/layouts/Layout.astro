@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../lib/catalog';
-import { getAllBreaches, getSupplyChainBreaches } from '../lib/breaches';
+import { getAllBreaches, getAllBreachUpdates, getSupplyChainBreaches } from '../lib/breaches';
 
 interface Props {
   title?: string;
@@ -17,6 +17,7 @@ const {
 
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 const totalBreaches = getAllBreaches().length;
+const totalUpdates = getAllBreachUpdates().length;
 const supplyCount = getSupplyChainBreaches().length;
 
 function isActive(href: string): boolean {
@@ -87,6 +88,12 @@ function isActive(href: string): boolean {
                 <a href="/brechas/" class:list={['nav-link', { active: isActive('/brechas') || isActive('/brecha/') }]}>
                   <span>Todas las brechas</span>
                   <span class="nav-pill">{totalBreaches}</span>
+                </a>
+              </li>
+              <li>
+                <a href="/actualizaciones/" class:list={['nav-link', { active: isActive('/actualizaciones') }]}>
+                  <span>Actualizaciones</span>
+                  <span class="nav-pill">{totalUpdates}</span>
                 </a>
               </li>
               <li>
@@ -184,6 +191,7 @@ function isActive(href: string): boolean {
             </div>
             <div class="footer-links">
               <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="/actualizaciones/">Actualizaciones</a>
               <a href="/criterios/">Criterios</a>
               <a href="/datos/brechas.json">JSON</a>
               <a href="/datos/brechas.csv">CSV</a>

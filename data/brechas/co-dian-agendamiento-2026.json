@@ -11,21 +11,46 @@
   "vector": "cadena-suministro",
   "supplyChainProvider": "Proveedor externo de agendamiento de citas",
   "affectedCountLabel": "Datos de contribuyentes del sistema de agendamiento de citas",
-  "exposedData": ["identidad", "fiscales", "contacto"],
-  "summary": "Confirmación de un incidente de filtración de datos y extorsión en la plataforma de agendamiento de citas de la DIAN en Colombia, operada a través de un proveedor tecnológico externo.",
-  "details": "La brecha no se produjo sobre el núcleo tributario principal sino sobre un servicio tercerizado de gestión de turnos, exponiendo datos personales y de contacto de ciudadanos que habían agendado trámites ante la autoridad fiscal.",
-  "officialResponse": "La DIAN confirmó la afectación sobre el servicio operado por el tercero, restringió integraciones y dio aviso a las autoridades competentes.",
+  "exposedData": [
+    "identidad",
+    "fiscales",
+    "contacto"
+  ],
+  "summary": "Confirmación de un incidente de filtración de datos y extorsión en la plataforma de agendamiento de citas de la DIAN en Colombia en marzo de 2026, operada a través de un proveedor tecnológico externo.",
+  "details": "La brecha de marzo de 2026 no se produjo sobre el núcleo tributario principal sino sobre un servicio tercerizado de gestión de turnos, exponiendo datos personales y de contacto de ciudadanos que habían agendado trámites ante la autoridad fiscal. A fines de diciembre de 2026 la DIAN sufrió un segundo ciberataque independiente centrado en los servicios aduaneros de Certificados de Origen, durante cuya contingencia también se suspendió temporalmente el portal de citas.",
+  "officialResponse": "La DIAN confirmó la afectación sobre el servicio operado por el tercero en marzo de 2026, restringió integraciones y dio aviso a las autoridades competentes.",
   "recommendations": [
     "No abras enlaces ni adjuntos de supuestos «requerimientos de la DIAN» recibidos por correo o WhatsApp; ingresá siempre manualmente a dian.gov.co.",
     "Verificá tu buzón oficial y el estado de tu RUT directamente en el portal institucional."
   ],
   "status": "confirmado",
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Nuevo ciberataque independiente en diciembre afecta Certificados de Origen y suspende página de citas",
+      "summary": "El 30 de diciembre de 2026 la DIAN confirmó un nuevo ataque informático —distinto de la brecha de marzo— dirigido contra los servicios aduaneros de Certificados de Origen (registrado en ficha separada), durante cuya contingencia también quedó suspendida preventivamente la página de agendamiento de citas.",
+      "sources": [
+        {
+          "title": "Reportan nuevo ciberataque a la Dian y activan plan de contingencia; así puede hacer trámites y certificados de origen mientras se recupera",
+          "publisher": "El Tiempo",
+          "url": "https://www.eltiempo.com/economia/finanzas-personales/reportan-nuevo-ciberataque-a-la-dian-y-activan-plan-de-contingencia-asi-puede-hacer-tramites-y-certificados-de-origen-mientras-se-recupera-3612720",
+          "date": "2026-12-30"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Ciberataques en Colombia 2026: incidente en el sistema de agendamiento de la DIAN",
       "publisher": "NSIT Colombia",
       "url": "https://www.nsit.com.co/ciberataques-en-colombia-2026/",
       "date": "2026-03-19"
+    },
+    {
+      "title": "Reportan nuevo ciberataque a la Dian y activan plan de contingencia; así puede hacer trámites y certificados de origen mientras se recupera",
+      "publisher": "El Tiempo",
+      "url": "https://www.eltiempo.com/economia/finanzas-personales/reportan-nuevo-ciberataque-a-la-dian-y-activan-plan-de-contingencia-asi-puede-hacer-tramites-y-certificados-de-origen-mientras-se-recupera-3612720",
+      "date": "2026-12-30"
     }
   ]
 }

@@ -10,21 +10,48 @@
   "risk": "alto",
   "vector": "acceso-no-autorizado",
   "threatActor": "GordonFreeman1 (reivindicación no verificada)",
-  "affectedCountLabel": "Servicios registrales suspendidos a nivel nacional y consular; presunta filtración biométrica descartada oficialmente",
+  "affectedCountLabel": "Servicios registrales suspendidos a nivel nacional y consular; SPDP investiga tras negativa oficial de filtración",
   "exposedData": [
     "identidad",
     "biometricos",
     "credenciales"
   ],
-  "summary": "Un ciberataque contra la infraestructura tecnológica del Registro Civil del Ecuador (DIGERCIC) el 26 de diciembre de 2026 obligó a suspender la emisión de cédulas, pasaportes y la Agencia Virtual; aunque en foros se reivindicó una extracción masiva de datos biométricos, la evaluación oficial junto al Comando de Ciberdefensa (COCIBER) descartó filtraciones o duplicación de bases.",
-  "details": "El sábado 26 de diciembre de 2026 un ataque cibernético impactó las plataformas del Registro Civil, paralizando la emisión de cédulas y pasaportes en agencias del país y consulados en el exterior, inhabilitando la Agencia Virtual (con excepción de inscripciones de nacimientos y defunciones) y afectando servicios interconectados de validación de identidad y firma electrónica. Tras una alerta en Daily Dark Web —clasificada por el propio monitor como afirmación no verificada («Unverified Claim»)— en la que el usuario GordonFreeman1 se atribuyó la sustracción de datos civiles de más de 23 millones de personas, 16,7 millones de imágenes faciales y 166,7 millones de huellas dactilares, especialistas de la institución y del Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) realizaron un análisis técnico que descartó indicios de extracción o duplicación de las bases de datos. Como medida de contingencia, el organismo extendió la vigencia de las cédulas caducadas hasta el 31 de enero de 2027 mientras continúa la recuperación de los sistemas sin fecha confirmada de normalización total.",
-  "officialResponse": "El lunes 28 de diciembre de 2026 el Registro Civil informó que la evaluación conjunta con el COCIBER no halló evidencias de vulneración ni copia de datos personales, reforzó controles y monitoreo informático, prorrogó la validez de cédulas vencidas hasta el 31 de enero de 2027 y presentó una denuncia ante la Fiscalía General del Estado aportando indicios técnicos sobre los presuntos responsables.",
+  "summary": "Un ciberataque contra la infraestructura tecnológica del Registro Civil del Ecuador (DIGERCIC) el 26 de diciembre de 2026 obligó a suspender la emisión de cédulas, pasaportes y la Agencia Virtual; mientras el organismo y el COCIBER descartaron filtraciones, la Superintendencia de Protección de Datos abrió una investigación propia.",
+  "details": "El sábado 26 de diciembre de 2026 un ataque cibernético impactó las plataformas del Registro Civil, paralizando la emisión de cédulas y pasaportes en agencias del país y consulados en el exterior, inhabilitando la Agencia Virtual y generando demoras colaterales en servicios de validación de identidad, firma electrónica e inscripciones. Tras una alerta en Daily Dark Web —clasificada como afirmación no verificada («Unverified Claim»)— en la que el alias GordonFreeman1 se atribuyó la sustracción de datos civiles de más de 23 millones de personas, 16,7 millones de imágenes faciales y 166,7 millones de huellas dactilares, especialistas del organismo y del Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) descartaron indicios de extracción o duplicación de bases. Sin embargo, el 29 y 30 de diciembre la Superintendencia de Protección de Datos Personales (SPDP) inició su propia investigación de oficio y especialistas académicos y forenses reclamaron públicamente un peritaje independiente ante la ausencia de informes técnicos detallados.",
+  "officialResponse": "El Registro Civil informó mediante comunicados en redes sociales que la evaluación conjunta con el COCIBER no halló evidencias de vulneración ni copia de datos personales, prorrogó la validez de cédulas vencidas hasta el 31 de enero de 2027 y presentó denuncia ante la Fiscalía General del Estado. En paralelo, la Superintendencia de Protección de Datos Personales (SPDP) abrió una actuación independiente para verificar el alcance real del incidente.",
   "recommendations": [
     "Si tenés cuenta en la Agencia Virtual del Registro Civil o servicios estatales ecuatorianos vinculados, renová tu contraseña apenas se restablezca el portal y evitá reutilizarla en correo o banca en línea.",
     "Desconfiá de mensajes, llamadas o supuestos tramitadores que ofrezcan turnos urgentes de cedulación, pasaportes o validación de firma electrónica fuera de los canales oficiales durante la contingencia.",
-    "De forma preventiva ante reivindicaciones no verificadas en foros, mantené activo el segundo factor de autenticación por aplicación (TOTP) y las alertas de movimientos en tus cuentas bancarias y cooperativas."
+    "De forma preventiva ante reivindicaciones no verificadas y riesgos de suplantación biométrica asistida por IA, mantené activo el segundo factor por aplicación (TOTP) y alertas de movimientos en tus cuentas bancarias y cooperativas."
   ],
   "status": "en-investigacion",
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "La Superintendencia de Protección de Datos abre investigación propia y especialistas exigen auditoría forense",
+      "summary": "Mientras el Registro Civil reiteró por comunicados en redes sociales que no existió vulneración ni duplicación de bases ciudadanas y afirmó haber remitido indicios sobre los responsables a la Fiscalía, la Superintendencia de Protección de Datos Personales (SPDP) inició una investigación independiente. Especialistas en ciberseguridad como Fabián Hurtado y Fabricio Jara reclamaron un peritaje forense externo y transparente, advirtiendo que se trata del segundo incidente del organismo en el año y alertando sobre riesgos de suplantación de identidad y falsificación de firmas mediante IA en caso de exposición biométrica.",
+      "sources": [
+        {
+          "title": "El Registro Civil no explica el ciberataque y solo informa mediante las redes",
+          "publisher": "Ecuavisa",
+          "url": "https://www.ecuavisa.com/seguridad/registro-civil-no-explica-ciberataque-y-solo-informa-mediante-redes-ecuador-20261229-0064.html",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "El ciberataque al Registro Civil expone a los ecuatorianos a posibles suplantaciones de identidad mediante IA; experto exige una auditoría forense",
+          "publisher": "FM Mundo",
+          "url": "https://fmmundo.com/notimundo/comunidad/el-ciberataque-registro-civil-expone-ecuatorianos-posibles-suplantaciones-identidad-mediante-ia-experto-exige-una-auditoria-forense-n90942",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Registro Civil descarta filtración de datos tras ciberataque en Ecuador",
+          "publisher": "Primicias",
+          "url": "https://www.primicias.ec/sociedad/registro-civil-ciberataque-datos-filtracion-vulneracion-ecuador-140446/",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Registro Civil descarta filtración de datos personales tras ataque cibernético en Ecuador",
@@ -43,6 +70,24 @@
       "publisher": "El Diario (Ecuador)",
       "url": "https://www.eldiario.ec/ecuador/registro-civil-de-ecuador-descarta-filtracion-de-datos-tras-ataque-cibernetico-y-mantiene-suspendidos-varios-servicios-28122026/",
       "date": "2026-12-28"
+    },
+    {
+      "title": "Registro Civil descarta filtración de datos tras ciberataque en Ecuador",
+      "publisher": "Primicias",
+      "url": "https://www.primicias.ec/sociedad/registro-civil-ciberataque-datos-filtracion-vulneracion-ecuador-140446/",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "El ciberataque al Registro Civil expone a los ecuatorianos a posibles suplantaciones de identidad mediante IA; experto exige una auditoría forense",
+      "publisher": "FM Mundo",
+      "url": "https://fmmundo.com/notimundo/comunidad/el-ciberataque-registro-civil-expone-ecuatorianos-posibles-suplantaciones-identidad-mediante-ia-experto-exige-una-auditoria-forense-n90942",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "El Registro Civil no explica el ciberataque y solo informa mediante las redes",
+      "publisher": "Ecuavisa",
+      "url": "https://www.ecuavisa.com/seguridad/registro-civil-no-explica-ciberataque-y-solo-informa-mediante-redes-ecuador-20261229-0064.html",
+      "date": "2026-12-30"
     }
   ]
 }

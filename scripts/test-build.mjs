@@ -23,6 +23,7 @@ function collectHtmlFiles(dir, acc = []) {
 const requiredRoutes = [
   'index.html',
   'brechas/index.html',
+  'actualizaciones/index.html',
   'entidades/index.html',
   'proveedores/index.html',
   'estadisticas/index.html',
@@ -36,6 +37,9 @@ const requiredRoutes = [
   '404.html',
   'rss.xml',
   'sitemap.xml',
+  'robots.txt',
+  'favicon.svg',
+  'favicon.ico',
   'datos/brechas.json',
   'datos/brechas.csv',
   '_headers',
@@ -52,11 +56,26 @@ const jsonData = JSON.parse(fs.readFileSync(path.join(DIST, 'datos/brechas.json'
 assert(Array.isArray(jsonData.breaches) && jsonData.breaches.length >= 25, 'brechas.json debe incluir al menos 25 fichas');
 assert(jsonData.stats.countriesCovered >= 9, 'stats debe cubrir al menos 9 países sudamericanos');
 
-// 3. Every breach has its detail page generated
+// 3. Every breach has its detail page generated (and renders #actualizaciones if it has updates)
+const updatedBreaches = jsonData.breaches.filter((b) => Array.isArray(b.updates) && b.updates.length > 0);
+assert(updatedBreaches.length >= 5, 'El dataset debe incluir fichas con seguimiento en updates[]');
 for (const b of jsonData.breaches) {
-  const detailHtml = path.join(DIST, 'brecha', b.id, 'index.html');
-  assert(fs.existsSync(detailHtml), `Falta página de ficha: dist/brecha/${b.id}/index.html`);
+  const detailHtmlPath = path.join(DIST, 'brecha', b.id, 'index.html');
+  assert(fs.existsSync(detailHtmlPath), `Falta página de ficha: dist/brecha/${b.id}/index.html`);
+  if (Array.isArray(b.updates) && b.updates.length > 0) {
+    const detailHtml = fs.readFileSync(detailHtmlPath, 'utf-8');
+    assert(
+      detailHtml.includes('id="actualizaciones"'),
+      `La ficha ${b.id} tiene updates pero no renderizó la sección #actualizaciones`,
+    );
+  }
 }
+
+const updatesPageHtml = fs.readFileSync(path.join(DIST, 'actualizaciones/index.html'), 'utf-8');
+assert(
+  updatesPageHtml.includes('Actualizaciones de incidentes') && updatesPageHtml.includes('data-update-row'),
+  'actualizaciones/index.html debe renderizar el listado de actualizaciones',
+);
 
 // 4. Validate CSV export & formula-injection safety
 const csv = fs.readFileSync(path.join(DIST, 'datos/brechas.csv'), 'utf-8').replace(/^\uFEFF/, '');
@@ -88,8 +107,10 @@ assert(avisarHtml.includes('value="VE"'), 'avisar/index.html debe incluir Venezu
 // 9. Validate _headers enforces CSP script-src 'self' & Referrer-Policy: no-referrer
 const headersFile = fs.readFileSync(path.join(DIST, '_headers'), 'utf-8');
 assert(
-  headersFile.includes("script-src 'self'") && headersFile.includes('Referrer-Policy: no-referrer'),
-  'dist/_headers debe definir CSP script-src \'self\' y Referrer-Policy: no-referrer',
+  headersFile.includes("script-src 'self'") &&
+    headersFile.includes('Referrer-Policy: no-referrer') &&
+    headersFile.includes('Strict-Transport-Security:'),
+  'dist/_headers debe definir HSTS, CSP script-src \'self\' y Referrer-Policy: no-referrer',
 );
 
 // 10. Verify zero inline executable <script> blocks across ALL generated HTML pages (CSP compliance)
