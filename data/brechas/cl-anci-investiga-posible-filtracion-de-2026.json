@@ -1,0 +1,45 @@
+{
+  "id": "cl-anci-investiga-posible-filtracion-de-2026",
+  "entity": "ANCI investiga posible filtración de",
+  "entitySlug": "anci-investiga-posible-filtracion-de",
+  "entityType": "publico",
+  "country": "CL",
+  "sector": "estado",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-29",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "fiscales",
+    "identidad"
+  ],
+  "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación tras la difusión en internet de supuestos datos personales pertenecientes al Presidente José Antonio Kast, al expresidente Gabriel Boric y a diversas autoridades del actual Gobierno.",
+  "details": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación tras la difusión en internet de supuestos datos personales pertenecientes al Presidente José Antonio Kast, al expresidente Gabriel Boric y a diversas autoridades del actual Gobierno. Los antecedentes fueron publicados por presuntas agrupaciones de hackers, quienes vincularon la acción con la reciente emergencia ambiental registrada en Entre las autoridades cuyos nombres figuran en las filtraciones se encuentran la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el titular de Minería, Daniel Mas; y la ministra de Salud, May Chomalí.",
+  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "recommendations": [
+    "No abras adjuntos ni enlaces de supuestas intimaciones fiscales por correo o WhatsApp; ingresá siempre tipeando el portal oficial del organismo tributario.",
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+  ],
+  "status": "en-investigacion",
+  "sources": [
+    {
+      "title": "ANCI investiga posible filtración de datos personales del Presidente Kast, el expresidente Boric y ministros de Estado - El Gong - Chile",
+      "publisher": "El Gong - Chile - El Gong es un medio de comunicación con 25 años de trayectoria",
+      "url": "https://elgong.cl/anci-investiga-posible-filtracion-de-datos-personales-del-presidente-kast-el-expresidente-boric-y-ministros-de-estado/",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Filtración de datos de Kast: ANCI investiga a hackers que difundieron datos de ministros y de Boric",
+      "publisher": "Central Noticia",
+      "url": "https://www.centralnoticia.cl/nacional/2026/12/29/filtracion-de-datos-de-kast/443008/",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Crisis del Mapocho: investigan presunta filtración de datos personales de Kast, Boric y ministros de Gobierno",
+      "publisher": "ADN Radio",
+      "url": "https://www.adnradio.cl/2026/12/29/hackers-vinculan-supuesta-filtracion-de-datos-de-kast-boric-y-cuatro-ministros-con-la-contaminacion-del-rio-mapocho/",
+      "date": "2026-12-29"
+    }
+  ]
+}
