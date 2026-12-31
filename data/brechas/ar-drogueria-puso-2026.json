@@ -1,0 +1,33 @@
+{
+  "id": "ar-drogueria-puso-2026",
+  "entity": "droguería puso",
+  "entitySlug": "drogueria-puso",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "tecnologia",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-28",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "identidad",
+    "contacto"
+  ],
+  "summary": "La compañía suspendió sus servicios web y advirtió sobre posibles demoras en los despachos a farmacias de todo el país.",
+  "details": "La compañía suspendió sus servicios web y advirtió sobre posibles demoras en los despachos a farmacias de todo el país.",
+  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "recommendations": [
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas.",
+    "Extremá la cautela frente a correos, SMS o mensajes de WhatsApp que mencionen a la entidad afectada para inducir pagos o robos de credenciales."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Un ciberataque a una droguería puso en jaque la distribución de medicamentos",
+      "publisher": "Punto Biz",
+      "url": "https://puntobiz.com.ar/negocios/hackeada-drogueria-que-abastece-a-10-000-farmacias-desactivo-sus-sistemas-20261228160900",
+      "date": "2026-12-28"
+    }
+  ]
+}
