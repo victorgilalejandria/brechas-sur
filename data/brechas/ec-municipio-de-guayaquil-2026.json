@@ -1,0 +1,31 @@
+{
+  "id": "ec-municipio-de-guayaquil-2026",
+  "entity": "Municipio de Guayaquil",
+  "entitySlug": "municipio-de-guayaquil",
+  "entityType": "publico",
+  "country": "EC",
+  "sector": "estado",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-30",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "identidad"
+  ],
+  "summary": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores",
+  "details": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores El Municipio de Guayaquil desmintió un ataque informático a sus sistemas. Imagen editada con IA El Municipio de Guayaquil descartó que sus sistemas informáticos hayan sido vulnerados y negó que exista una filtración de datos personales. Así lo informó este miércoles 30 de diciembre de 2026, en respuesta a rumores que circulaban en redes sociales sobre un supuesto ataque cibernético a la institución.",
+  "officialResponse": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores",
+  "recommendations": [
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Municipio de Guayaquil descarta ataque informático y filtración de datos personales",
+      "publisher": "Diario Extra",
+      "url": "https://www.extra.ec/noticia/guayaquil/municipio-guayaquil-descarta-ataque-informatico-filtracion-datos-personales-172335.html",
+      "date": "2026-12-30"
+    }
+  ]
+}
