@@ -1,0 +1,31 @@
+{
+  "id": "ar-horas-de-ano-nuevo-2026",
+  "entity": "horas de Año Nuevo",
+  "entitySlug": "horas-de-ano-nuevo",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-30",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "bancarios"
+  ],
+  "summary": "El episodio involucró el uso de agentes de inteligencia artificial. Es la segunda vez en pocos días. Antes de Navidad, la compañía mantuvo inhabilitada su plataforma de ventas online durante cuatro jornadas",
+  "details": "El episodio involucró el uso de agentes de inteligencia artificial. Es la segunda vez en pocos días. Antes de Navidad, la compañía mantuvo inhabilitada su plataforma de ventas online durante cuatro jornadas A menos de dos semanas del incidente informático que obligó a suspender sus ventas online durante tres días, la cadena de supermercados Coto volvió a ser blanco de un intento de ciberataque . El episodio se registró este miércoles por la mañana, en vísperas de Año Nuevo, otro de los momentos de mayor actividad comercial para las empresas de consumo masivo.",
+  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "recommendations": [
+    "Revisá los últimos movimientos de tus cuentas y tarjetas, activá alertas push y desconocé de inmediato cualquier consumo no autorizado."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Alerta en el supermercadismo: una importante cadena volvió a ser blanco de un intento de ciberataque a horas de Año Nuevo",
+      "publisher": "infobae",
+      "url": "https://www.infobae.com/economia/2026/12/30/alerta-en-el-supermercadismo-una-importante-cadena-volvio-a-ser-blanco-de-un-intento-de-ciberataque-a-horas-de-ano-nuevo/",
+      "date": "2026-12-30"
+    }
+  ]
+}
