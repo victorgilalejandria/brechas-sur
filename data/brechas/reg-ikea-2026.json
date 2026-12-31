@@ -1,0 +1,38 @@
+{
+  "id": "reg-ikea-2026",
+  "entity": "IKEA",
+  "entitySlug": "ikea",
+  "entityType": "privado",
+  "country": "REG",
+  "affectedCountries": [
+    "CL",
+    "CO"
+  ],
+  "sector": "retail",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-25",
+  "risk": "medio",
+  "vector": "cadena-suministro",
+  "supplyChainProvider": "Proveedor externo de gestión de reseñas y valoraciones de productos",
+  "affectedCountLabel": "Clientes que recibieron solicitudes de valoración por compras realizadas en 2024 o años previos",
+  "exposedData": [
+    "contacto",
+    "documentos"
+  ],
+  "summary": "La cadena minorista IKEA notificó a clientes sobre un acceso no autorizado en un proveedor externo encargado de gestionar reseñas de productos, incidente que expuso nombres o alias, direcciones de correo electrónico y referencias de pedidos.",
+  "details": "A fines de diciembre de 2026 IKEA comunicó una brecha de seguridad originada en los sistemas de un proveedor tercero contratado para recopilar opiniones y valoraciones de compras realizadas en 2024 y años anteriores. Desde esa infraestructura externa actores no autorizados descargaron nombres o alias utilizados al publicar reseñas, correos electrónicos y detalles de los pedidos asociados, sin que se reportara exposición de contraseñas ni datos de tarjetas de pago.",
+  "officialResponse": "IKEA informó que el proveedor externo contuvo el incidente e implementó controles adicionales de seguridad, inició una investigación junto a especialistas en ciberseguridad y advirtió a sus clientes desconfiar de correos o enlaces inesperados sobre pedidos, reembolsos, garantías o entregas.",
+  "recommendations": [
+    "Desconfiá de correos electrónicos, SMS o mensajes de WhatsApp inesperados que mencionen pedidos anteriores, reembolsos, garantías o entregas de IKEA e incluyan enlaces o archivos adjuntos.",
+    "Ante cualquier duda sobre una compra, ingresá directamente tipeando el dominio oficial de IKEA en tu país sin hacer clic en enlaces recibidos por correo."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Ikea anuncia brecha de seguridad en la que se expusieron datos personales de clientes, incluyendo nombres y correos electrónicos",
+      "publisher": "Uruguay Al Día",
+      "url": "https://uruguayaldia.com.uy/ikea-anuncia-brecha-de-seguridad-en-la-que-se-expusieron-datos-personales-de-clientes-incluyendo-nombres-y-correos-electronicos/",
+      "date": "2026-12-25"
+    }
+  ]
+}

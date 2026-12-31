@@ -1,0 +1,37 @@
+{
+  "id": "cl-workmate-itv-sucal-2026",
+  "entity": "Workmate SpA e ITV SpA (plataforma SUCAL — Codelco)",
+  "entitySlug": "workmate-itv-sucal",
+  "entityType": "proveedor",
+  "country": "CL",
+  "sector": "energia",
+  "incidentDate": "2026-12-24",
+  "disclosureDate": "2026-12-28",
+  "risk": "alto",
+  "vector": "ransomware",
+  "supplyChainProvider": "Workmate SpA / ITV SpA (SUCAL)",
+  "threatActor": "Ammit",
+  "affectedCountLabel": "59,6 GB presuntamente sustraídos del sistema de acreditación laboral SUCAL",
+  "exposedData": [
+    "identidad",
+    "laborales",
+    "documentos",
+    "contacto"
+  ],
+  "summary": "El grupo de ransomware Ammit se atribuyó la extracción de 59,6 GB de información perteneciente a las empresas chilenas Workmate SpA e ITV SpA, desarrolladoras y operadoras de la plataforma de acreditación laboral SUCAL utilizada por Codelco.",
+  "details": "El 24 de diciembre de 2026 el grupo de ransomware Ammit incluyó en su portal de extorsión a las firmas chilenas Workmate SpA e ITV SpA, responsables de desarrollar y operar el Sistema Único de Control y Acreditación Laboral (SUCAL) empleado para la gestión y validación de personal contratista en operaciones de Codelco. Los atacantes afirmaron haber exfiltrado 59,6 GB de documentación y difundieron capturas con muestras de archivos laborales y registros de acreditación vinculados a la cadena de suministro minera.",
+  "officialResponse": "Sin comunicado público detallado de las empresas operadoras ni de Codelco al momento de difusión del reporte; se actualizará cuando las entidades o la ANCI informen conclusiones oficiales.",
+  "recommendations": [
+    "Para trabajadores y empresas contratistas acreditadas en SUCAL: desconfiá de correos o mensajes de WhatsApp que invoquen renovaciones urgentes de pases o credenciales laborales mediante enlaces externos o archivos adjuntos.",
+    "Revisá periódicamente tus reportes comerciales y cambiá las contraseñas utilizadas en portales de acreditación laboral si las repetías en correo personal o servicios bancarios."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Ransomware Ammit reclama robo de 59,6 GB a Workmate SpA e ITV SpA, operadoras de plataforma SUCAL usada por Codelco",
+      "publisher": "Security-CHU",
+      "url": "https://www.security-chu.com/2026/12/ransomware-ammit-reclama-robo-de-59GB-en-Chile.html",
+      "date": "2026-12-28"
+    }
+  ]
+}

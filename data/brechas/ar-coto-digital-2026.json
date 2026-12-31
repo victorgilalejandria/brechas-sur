@@ -9,20 +9,33 @@
   "disclosureDate": "2026-12-20",
   "risk": "medio",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Plataforma de e-commerce suspendida preventivamente en semana de Navidad; sucursales físicas y entregas previas operativas",
+  "affectedCountLabel": "Plataforma de e-commerce suspendida preventivamente antes de Navidad y nuevo intento de intrusión reportado el 30/12; sin robo de tarjetas reportado",
   "exposedData": [
     "contacto",
     "credenciales"
   ],
-  "summary": "La cadena de supermercados Coto bloqueó preventivamente su tienda online Coto Digital en la previa de Navidad tras detectar actividades inusuales que comprometían su seguridad informática, garantizando la entrega de compras ya programadas y la atención normal en sucursales.",
-  "details": "Tras los primeros reportes de fallas el sábado 19 de diciembre de 2026, el domingo 20 por la noche la compañía emitió un aviso oficial pausando temporalmente las ventas en Coto Digital al detectar indicios que ponían en riesgo la seguridad informática de la plataforma. Durante la semana previa a Nochebuena y Navidad el canal de comercio electrónico permaneció bloqueado mientras se auditaban los sistemas, aunque las sucursales físicas y líneas de cajas operaron con normalidad y la empresa confirmó que los pedidos online abonados con anterioridad se entregarían según lo planificado. El episodio coincidió con un intento de intrusión paralelo neutralizado por la cadena La Anónima en una terminal de sus frigoríficos.",
-  "officialResponse": "Coto informó en su sitio web y redes sociales la activación preventiva de sus protocolos de protección informática, habilitó una línea oficial de consultas por WhatsApp para clientes con compras en curso y confirmó el cumplimiento del cronograma de entregas previas a Navidad mientras avanzaban las tareas de restablecimiento.",
+  "summary": "La cadena de supermercados Coto bloqueó preventivamente su tienda online Coto Digital antes de Navidad tras detectar actividades inusuales en sus sistemas y, días después de restablecer el servicio, enfrentó un nuevo intento de ciberataque en vísperas de Año Nuevo.",
+  "details": "Tras los primeros reportes de fallas el sábado 19 de diciembre de 2026, el domingo 20 por la noche la compañía pausó temporalmente las ventas en Coto Digital al detectar indicios que ponían en riesgo la seguridad informática de la plataforma, manteniendo operativas sus sucursales físicas y el cronograma de entregas previas hasta restablecer el canal web el 23 de diciembre. Una semana más tarde, en la mañana del miércoles 30 de diciembre, la empresa volvió a ser blanco de un intento de intrusión que empleó agentes automatizados de inteligencia artificial contra sistemas heredados, episodio en el que se descartó preliminarmente la sustracción de datos de usuarios o tarjetas.",
+  "officialResponse": "Durante la contingencia navideña Coto comunicó la activación preventiva de sus protocolos de protección informática, habilitó una línea oficial de consultas por WhatsApp y restableció Coto Digital el 23 de diciembre; ante el nuevo episodio del 30 de diciembre publicó un aviso de alta demanda festiva en su web sin reportar afectación a datos de clientes.",
   "recommendations": [
-    "Si tenés cuenta en Coto Digital, cambiá tu contraseña en cuanto el servicio esté operativo —especialmente si la reutilizabas en otros comercios o correo electrónico.",
-    "Desconfiá de correos, llamadas o cuentas de WhatsApp no verificadas que aleguen problemas con pedidos navideños para pedirte volver a ingresar datos de tarjeta o códigos bancarios en enlaces externos."
+    "Si tenés cuenta en Coto Digital, cambiá tu contraseña —especialmente si la reutilizabas en otros comercios o correo electrónico— y revisá los movimientos de tus medios de pago asociados.",
+    "Desconfiá de correos, llamadas o cuentas de WhatsApp no verificadas que aleguen demoras en pedidos festivos para pedirte volver a ingresar datos de tarjeta o códigos bancarios en enlaces externos."
   ],
   "status": "confirmado",
   "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Reportan nuevo intento de ciberataque con agentes de IA contra sistemas de Coto en vísperas de Año Nuevo",
+      "summary": "A una semana de haber restablecido Coto Digital el 23 de diciembre, en la mañana del miércoles 30 la cadena enfrentó un nuevo intento de intrusión que utilizó agentes automatizados de inteligencia artificial dirigidos contra infraestructura informática heredada. El portal exhibió un cartel atribuido al alto volumen de pedidos por las fiestas y fuentes cercanas a la empresa descartaron preliminarmente el robo de datos personales o de tarjetas de crédito.",
+      "sources": [
+        {
+          "title": "Alerta en el supermercadismo: una importante cadena volvió a ser blanco de un intento de ciberataque a horas de Año Nuevo",
+          "publisher": "Infobae",
+          "url": "https://www.infobae.com/economia/2026/12/30/alerta-en-el-supermercadismo-una-importante-cadena-volvio-a-ser-blanco-de-un-intento-de-ciberataque-a-horas-de-ano-nuevo/",
+          "date": "2026-12-30"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "title": "Coto garantiza la entrega de pedidos navideños previos mientras mantiene pausadas las ventas online",
@@ -61,6 +74,12 @@
       "publisher": "La Nación",
       "url": "https://www.lanacion.com.ar/tecnologia/que-se-sabe-de-los-supuestos-ciberataques-a-los-supermercados-coto-y-la-anonima-en-la-argentina-nid22122026/",
       "date": "2026-12-22"
+    },
+    {
+      "title": "Alerta en el supermercadismo: una importante cadena volvió a ser blanco de un intento de ciberataque a horas de Año Nuevo",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/economia/2026/12/30/alerta-en-el-supermercadismo-una-importante-cadena-volvio-a-ser-blanco-de-un-intento-de-ciberataque-a-horas-de-ano-nuevo/",
+      "date": "2026-12-30"
     }
   ]
 }

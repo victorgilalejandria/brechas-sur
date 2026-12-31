@@ -145,6 +145,9 @@ jobs:
           git add -A -- "${BREACH_FILE}"
           if [ -n "${OLD_BREACH_FILE}" ]; then
             git add -A -- "${OLD_BREACH_FILE}"
+            if [ -f public/_redirects ]; then
+              git add -- public/_redirects
+            fi
           fi
           if git diff --cached --quiet; then
             echo "Sin cambios nuevos para commitear."

@@ -1,0 +1,38 @@
+{
+  "id": "ar-ministerio-defensa-ejercito-2026",
+  "entity": "Ministerio de Defensa y Ejército Argentino",
+  "entitySlug": "ministerio-defensa-ejercito",
+  "entityType": "publico",
+  "country": "AR",
+  "sector": "seguridad",
+  "incidentDate": "2026-12-16",
+  "disclosureDate": "2026-12-29",
+  "risk": "critico",
+  "vector": "credenciales",
+  "threatActor": "Angel_Batista / DownSec",
+  "affectedCountLabel": "~20 GB extraídos desde 5 casillas institucionales según informe interno (atacantes alegan 144.000 registros de personal)",
+  "affectedRecordsApprox": 144000,
+  "exposedData": [
+    "credenciales",
+    "laborales",
+    "documentos",
+    "contacto"
+  ],
+  "summary": "Un informe interno consignado por la prensa registró una intrusión mediante credenciales válidas en el portal remoto del Ejército Argentino que comprometió casillas oficiales del Ministerio de Defensa y de altos mandos militares, con transferencia de unos 20 GB de correo institucional.",
+  "details": "Según un reporte interno difundido el 29 de diciembre de 2026, el primer acceso indebido se produjo el 16 de diciembre sobre la cuenta institucional de un alto mando militar y se extendió entre el 23 y el 24 de diciembre a otras casillas oficiales a través del portal de acceso remoto por VPN del Ejército, utilizando credenciales válidas desde una dirección IP radicada en Francia. Entre las cuentas alcanzadas se mencionaron las vinculadas al ministro de Defensa, Carlos Presti; al jefe del Ejército, Oscar Zarich; al titular de Casa Militar, Sebastián Ibáñez; y al subjefe del Estado Mayor Conjunto, Héctor César Tornero, desde cinco de las cuales se transfirieron unos 20 GB del servidor de correo. En paralelo, los actores Angel_Batista y Kevin «DownSec» Wiart se atribuyeron en redes haber filtrado 19 GB con 144.000 registros de personal.",
+  "officialResponse": "Como medida de contención interna, la fuerza deshabilitó las siete cuentas utilizadas y cerró el portal de acceso remoto por VPN; al momento de difusión periodística ni el Ministerio de Defensa ni el Ejército Argentino habían emitido un comunicado público confirmando el contenido exacto de los archivos sustraídos.",
+  "recommendations": [
+    "Para personal militar y civil de Defensa: rotá de inmediato tus contraseñas institucionales y personales reutilizadas, verificá sesiones activas y habilitá segundo factor de autenticación (2FA) fuera de banda.",
+    "Verificá por canales internos alternativos cualquier correo o directiva urgente proveniente de casillas oficiales o de RR. HH. que solicite credenciales, apertura de adjuntos o transferencias.",
+    "Extremá la cautela frente a mensajes por WhatsApp, SMS o correo que citen datos de legajo o destino militar para inducir engaños dirigidos."
+  ],
+  "status": "reivindicado",
+  "sources": [
+    {
+      "title": "Nuevo ciberataque en el Gobierno: hackearon las cuentas de Presti y el Ministerio de Defensa",
+      "publisher": "El Intransigente",
+      "url": "https://elintransigente.com/2026/12/29/nuevo-ciberataque-gobierno-hackearon-cuentas-presti-ministerio-defensa/",
+      "date": "2026-12-29"
+    }
+  ]
+}

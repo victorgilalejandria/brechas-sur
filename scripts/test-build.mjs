@@ -43,6 +43,7 @@ const requiredRoutes = [
   'datos/brechas.json',
   'datos/brechas.csv',
   '_headers',
+  '_redirects',
   'theme-init.js',
 ];
 

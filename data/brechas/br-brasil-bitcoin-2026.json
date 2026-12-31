@@ -1,0 +1,47 @@
+{
+  "id": "br-brasil-bitcoin-2026",
+  "entity": "Brasil Bitcoin",
+  "entitySlug": "brasil-bitcoin",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12-29",
+  "disclosureDate": "2026-12-29",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Salidas sospechosas estimadas en ~US$ 6,7 millones en 15 redes blockchain (impacto en cuentas y datos bajo evaluación)",
+  "exposedData": [
+    "bancarios",
+    "credenciales",
+    "contacto"
+  ],
+  "summary": "La plataforma brasileña de intercambio de criptomonedas Brasil Bitcoin confirmó un incidente de seguridad en sus billeteras de criptoactivos y suspendió preventivamente el acceso al servicio, mientras firmas de análisis en blockchain estimaron salidas irregulares por unos US$ 6,7 millones.",
+  "details": "En la mañana del 29 de diciembre de 2026, Brasil Bitcoin detectó un incidente de seguridad que afectó a billeteras digitales (hot wallets) de la plataforma y suspendió de manera preventiva el acceso de usuarios y las operaciones. Firmas especializadas en monitoreo on-chain como Scam Sniffer, SlowMist y Bitquery identificaron transferencias atípicas distribuidas en unas 15 redes blockchain —entre ellas Bitcoin, Ethereum y Tron— por un valor estimado de US$ 6,7 millones (alrededor de R$ 38,1 millones), cifra aún no confirmada oficialmente por la empresa. Al momento del comunicado inicial, la compañía indicó que investigaba el alcance del ataque y no había precisado si hubo afectación directa a saldos individuales o a datos personales de clientes.",
+  "officialResponse": "En un comunicado oficial emitido el 29 de diciembre de 2026, Brasil Bitcoin informó que identificó un incidente de seguridad en billeteras de criptoactivos, suspendió temporalmente el acceso a la plataforma como medida preventiva e inició el rastreo de los fondos junto a empresas del sector y autoridades competentes, comprometiendo actualizaciones exclusivamente por sus canales oficiales.",
+  "recommendations": [
+    "Desconfiá de correos, SMS, perfiles en redes o mensajes de WhatsApp y Telegram que ofrezcan «recuperación prioritaria de fondos», migración de billeteras o soporte técnico fuera de los canales oficiales de Brasil Bitcoin.",
+    "Una vez restablecido el acceso a la plataforma, cambiá tu contraseña, revocá llaves API activas, verificá tus direcciones de retiro autorizadas y asegurá el segundo factor de autenticación (2FA) por aplicación.",
+    "Revisá tus cuentas bancarias y llaves Pix vinculadas en Registrato (Banco Central do Brasil) y activá alertas ante cualquier movimiento o intento de acceso no reconocido."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Brasil Bitcoin suspende acesso à plataforma após ataque hacker",
+      "publisher": "Times Brasil | CNBC",
+      "url": "https://timesbrasil.com.br/cripto-brasil/brasil-bitcoin-suspende-acesso-a-plataforma-apos-ataque-hacker/",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Hack da Brasil Bitcoin: US$ 6,7 milhões drenados em 15 blockchains",
+      "publisher": "Cointelegraph Brasil",
+      "url": "https://cointelegraph.com.br/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Brasil Bitcoin confirmó un hackeo y cerró el acceso: estiman un robo de u$s6,7 millones",
+      "publisher": "iProUP",
+      "url": "https://www.iproup.com/economia-digital/74352-hackeo-brasil-bitcoin-exchange-fondos-clientes-diciembre-2026",
+      "date": "2026-12-29"
+    }
+  ]
+}

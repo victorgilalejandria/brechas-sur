@@ -7,19 +7,21 @@
   "sector": "estado",
   "incidentDate": "2026-12",
   "disclosureDate": "2026-12-30",
-  "risk": "alto",
+  "risk": "medio",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "affectedCountLabel": "Registros difundidos en redes sociales; la Alcaldía negó intrusión y los atribuyó a nóminas públicas de servidores municipales",
   "exposedData": [
-    "identidad"
+    "identidad",
+    "laborales"
   ],
-  "summary": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores",
-  "details": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores El Municipio de Guayaquil desmintió un ataque informático a sus sistemas. Imagen editada con IA El Municipio de Guayaquil descartó que sus sistemas informáticos hayan sido vulnerados y negó que exista una filtración de datos personales. Así lo informó este miércoles 30 de diciembre de 2026, en respuesta a rumores que circulaban en redes sociales sobre un supuesto ataque cibernético a la institución.",
-  "officialResponse": "La Alcaldía aseguró que sus sistemas no fueron vulnerados y que la información difundida en redes sociales corresponde a datos públicos de servidores",
+  "summary": "Tras la circulación en redes sociales de publicaciones que alegaban un ciberataque y filtración de datos en el Municipio de Guayaquil, la Alcaldía negó una vulneración de sus sistemas y sostuvo que los archivos correspondían a información pública de servidores municipales.",
+  "details": "El miércoles 30 de diciembre de 2026 comenzaron a difundirse en redes sociales denuncias sobre un presunto ataque informático con exposición de registros vinculados al Municipio de Guayaquil. Horas más tarde, la administración municipal salió al cruce de las versiones asegurando que su infraestructura tecnológica y el portal institucional no registraron accesos indebidos y que los listados exhibidos correspondían únicamente a datos de carácter público de funcionarios municipales, sin que se anunciara una auditoría técnica independiente.",
+  "officialResponse": "En un comunicado oficial emitido el 30 de diciembre de 2026, la Alcaldía de Guayaquil afirmó: «No se ha registrado ningún acceso indebido al portal institucional www.guayaquil.gob.ec ni filtración de datos personales», atribuyendo la información difundida en redes a registros públicos de servidores municipales.",
   "recommendations": [
-    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+    "Para servidores municipales y ciudadanía de Guayaquil: desconfiá de correos, llamadas o mensajes de WhatsApp que invoquen trámites municipales o datos laborales para solicitar claves o pagos fuera de www.guayaquil.gob.ec.",
+    "Revisá periódicamente tus reportes crediticios y mantené contraseñas únicas con segundo factor de autenticación en tu correo y servicios estatales."
   ],
-  "status": "confirmado",
+  "status": "reivindicado",
   "sources": [
     {
       "title": "Municipio de Guayaquil descarta ataque informático y filtración de datos personales",

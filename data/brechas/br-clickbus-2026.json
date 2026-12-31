@@ -4,31 +4,29 @@
   "entitySlug": "clickbus",
   "entityType": "privado",
   "country": "BR",
-  "sector": "finanzas",
+  "sector": "turismo",
   "incidentDate": "2026-12",
   "disclosureDate": "2026-12-30",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "affectedCountLabel": "Datos cadastrales de clientes expuestos; pasajes emitidos y embarques operativos",
   "exposedData": [
-    "bancarios",
-    "credenciales",
     "identidad",
+    "credenciales",
     "contacto"
   ],
-  "summary": "A ClickBus, uma das maiores plataformas de venda de passagens rodoviárias pela internet no Brasil, confirmou ter sofrido um ataque cibernético que resultou",
-  "details": "A ClickBus, uma das maiores plataformas de venda de passagens rodoviárias pela internet no Brasil, confirmou ter sofrido um ataque cibernético que resultou Segundo a companhia, passagens já compradas continuam válidas normalmente e não há indício, até o momento, de que o incidente tenha afetado a emissão ou o embarque dos passageiros. A ClickBus afirma estar apurando a extensão do vazamento e reforça que qualquer comunicação oficial sobre o caso partirá apenas dos canais próprios da empresa.",
-  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "summary": "ClickBus, una de las principales plataformas de venta online de pasajes de ómnibus de larga distancia en Brasil, confirmó un acceso no autorizado a parte de su base de datos con exposición de información cadastral de clientes.",
+  "details": "El 30 de diciembre de 2026 trascendió que ClickBus sufrió un ataque informático que permitió el acceso indebido a registros cadastrales de personas usuarias de su sitio web y aplicación móvil en pleno pico de viajes de fin de año. La empresa indicó que los pasajes ya adquiridos continúan siendo válidos y que el incidente no alteró la emisión de boletos ni el embarque de pasajeros, aunque recomendó a sus clientes cambiar preventivamente su contraseña ante el riesgo de estafas telefónicas, por WhatsApp o vía Pix que suplanten al soporte de la plataforma.",
+  "officialResponse": "ClickBus confirmó el incidente de seguridad, informó que evalúa la extensión total de los registros alcanzados, orientó a las personas usuarias a modificar su contraseña en el sitio y la app oficial y remarcó que toda comunicación legítima se realizará exclusivamente por sus canales propios.",
   "recommendations": [
-    "Revisá los últimos movimientos de tus cuentas y tarjetas, activá alertas push y desconocé de inmediato cualquier consumo no autorizado.",
-    "Cambiá de inmediato tu contraseña en el servicio afectado y en cualquier otro sitio donde la hayas reutilizado, y activá verificación en dos pasos (2FA).",
-    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+    "Cambiá de inmediato tu contraseña en la aplicación y el sitio web de ClickBus —y en cualquier otro servicio donde la hayas reutilizado— y activá la verificación en dos pasos cuando esté disponible.",
+    "Desconfiá de llamadas, SMS o mensajes de WhatsApp que mencionen reservas reales de pasajes para exigir pagos adicionales vía Pix o el reenvío de códigos de confirmación."
   ],
   "status": "confirmado",
   "sources": [
     {
-      "title": "ClickBus confirma ataque hacker e vazamento de dados de clientes no fim de ano - Tecnologia",
-      "publisher": "H1 Portal do Holanda",
+      "title": "ClickBus confirma ataque hacker e vazamento de dados de clientes no fim de ano",
+      "publisher": "Portal do Holanda",
       "url": "https://www.portaldoholanda.com.br/tecnologia/clickbus-confirma-ataque-hacker-e-vazamento-de-dados-de-clientes-no-fim-de-ano",
       "date": "2026-12-30"
     }

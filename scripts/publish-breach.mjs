@@ -108,7 +108,7 @@ const COUNTRY_SIGNALS = [
 
 const SECTOR_SIGNALS = [
   ['salud', /\b(hospital|clinica|salud|saude|obra social|prepaga|isapre|fonasa|eps|farmacia|medic[oa]|paciente|laboratorio|pami|plan de salud)\b/i],
-  ['finanzas', /\b(banco|bank|fintech|billetera|tarjeta|cartao|cartoes|pix|credito|seguro|seguridade|aseguradora|cooperativa|bolsa|financiera|cbu|bcra|bcu|sbs|pagamentos|pagos)\b/i],
+  ['finanzas', /\b(banco|bank|fintech|billetera|carteiras? digitais|cripto\w*|bitcoin|blockchain|exchange|corretora|tarjeta|cartao|cartoes|pix|credito|seguro|seguridade|aseguradora|cooperativa|bolsa|financiera|cbu|bcra|bcu|sbs|pagamentos|pagos)\b/i],
   ['educacion', /\b(universidad|universidade|facultad|utn|escuela|colegio|educacion|educacao|jardin\w* infantil|rectorado|alumnos|estudiantes)\b/i],
   ['telecomunicaciones', /\b(telecom|telefonica|operadora|telefonia|isp|imei|usim|antel|claro|movistar|personal|vivo|tim|entel|tigo|viva|nuevatel|cnt)\b/i],
   ['turismo', /\b(aerolinea|linha aerea|linhas aereas|vuelos|voos|viajes|turismo|hotel|pasajeros|passageiros|despegar|\bgol\b)\b/i],
@@ -254,9 +254,14 @@ function getMetaContent(html, attrName, attrVal) {
 }
 
 function extractReadableParagraphs(html) {
+  const articleBlocks = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)]
+    .map((m) => m[1])
+    .sort((a, b) => b.length - a.length);
+  const longestArticle = articleBlocks.find((b) => b.length >= 400);
   const articleBlock =
-    (html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) || [])[1] ||
+    longestArticle ||
     (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] ||
+    articleBlocks[0] ||
     html;
 
   const cleaned = articleBlock
@@ -267,20 +272,30 @@ function extractReadableParagraphs(html) {
     .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<aside[\s\S]*?<\/aside>/gi, ' ');
 
-  const paras = [];
+  const noiseRe =
+    /cookies|suscrib|iniciar sesion|derechos reservados|copyright|newsletter|publicidad|seguinos en|actives javascript|enable javascript|habilitar javascript/i;
+
+  const punctuated = [];
+  const fallback = [];
   for (const m of cleaned.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const txt = decodeEntities(m[1].replace(/<[^>]+>/g, ' '));
-    if (
-      txt.length >= 60 &&
-      !/cookies|suscrib|iniciar sesion|derechos reservados|copyright|newsletter|publicidad|seguinos en|actives javascript|enable javascript|habilitar javascript/i.test(
-        normalizeAscii(txt)
-      )
-    ) {
-      paras.push(txt);
+    const inner = m[1].trim();
+    const txt = decodeEntities(inner.replace(/<[^>]+>/g, ' '));
+    if (txt.length < 60 || noiseRe.test(normalizeAscii(txt))) continue;
+
+    // Ignorar tarjetas/tickers cuyo <p> es íntegramente un enlace a otra noticia
+    const withoutAnchors = decodeEntities(
+      inner.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, ' ').replace(/<[^>]+>/g, ' ')
+    );
+    if (withoutAnchors.length < Math.floor(txt.length * 0.25)) continue;
+
+    if (/[.!?»”"]\s*$/.test(txt)) {
+      punctuated.push(txt);
+      if (punctuated.length >= 8) break;
+    } else if (fallback.length < 8) {
+      fallback.push(txt);
     }
-    if (paras.length >= 8) break;
   }
-  return paras;
+  return punctuated.length > 0 ? punctuated : fallback;
 }
 
 async function fetchSourcePage(urlStr, fallbackDate) {
@@ -416,32 +431,92 @@ function cleanSnippet(str, maxLen) {
   return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-]+$/, '') + '…';
 }
 
-function inferEntityFromTitle(title) {
+function cleanEntityCandidate(raw) {
+  return (raw || '')
+    .replace(/^(?:la|el|los|las|un|una|o|a)\s+/i, '')
+    .replace(
+      /^(?:(?:corretora|exchange|plataforma|empresa|compañ[ií]a|companhia|firma|operadora|cadena)(?:\s+(?:de|da|do)\s+[a-záéíóúñãõç]+)?|fabricante\s+de\s+[a-záéíóúñãõç]+)\s+(?=[A-ZÁÉÍÓÚÑ])/,
+      ''
+    )
+    .replace(
+      /\s+(?:en|de|del|da|do)\s+(?:Argentina|Brasil|Chile|Colombia|Per[uú]|Uruguay|Paraguay|Ecuador|Bolivia|Venezuela)$/i,
+      ''
+    )
+    .trim();
+}
+
+function isValidEntityCandidate(candidate) {
+  if (!candidate || candidate.length < 2 || candidate.length > 70) return false;
+  // Exigir mayúscula inicial real (evita capturar frases como "horas de Año Nuevo" por flag /i)
+  if (!/^[A-ZÁÉÍÓÚÑ]/.test(candidate)) return false;
+  const norm = normalizeAscii(candidate);
+  const badExact = new Set([
+    'ransomware',
+    'malware',
+    'phishing',
+    'ciberataque',
+    'hackeo',
+    'datos',
+    'dados',
+    'alerta',
+    'urgente',
+  ]);
+  if (badExact.has(norm)) return false;
+  if (
+    /^(?:horas|dias|semanas|meses|visperas|fines|principios|mediados|raiz|traves|pesar|partir)\s+de\b/.test(
+      norm
+    )
+  ) {
+    return false;
+  }
+  if (/^(?:importante|conocida|reconocida|gran|otra)\s+(?:cadena|empresa|firma|entidad|compania)\b/.test(norm)) {
+    return false;
+  }
+  return true;
+}
+
+function inferEntityFromTitle(title, bodyText = '') {
   const clean = (title || '').replace(/[“”"'‘’]/g, '').trim();
+  const actionVerbs =
+    '(?:sufri[oó]|sufren?|sofreu|sofrem?|confirm[aó]|confirmou|admite|admiti[oó]|admitiu|reporta|report[oó]|reportou|denuncia|denunci[oó]|denunciou|comunica|comunic[oó]|comunicou|alerta|alert[oó]|alertou|informa|inform[oó]|informou|anuncia|anunci[oó]|anunciou|revela|revel[oó]|revelou|descarta|descart[oó]|descartou|desmiente|desminti[oó]|niega|neg[oó]|nega|negou|restablece|restableci[oó]|restaura|restaur[oó]|apag[aó]|suspende|suspenden|suspendi[oó]|suspendeu|interrumpe|interrumpi[oó]|interrompe|interrompeu|paraliza|paralisou|paralisa|bloquea|bloque[oó]|bloqueou|cierra|cerr[oó]|fecha|fechou|reconoce|reconoci[oó]|reconhece|reconheceu|detecta|detect[oó]|detectou|identifica|identific[oó]|identificou|registra|registr[oó]|registrou|enfrenta|enfrent[oó]|enfrentou|fue\\s+blanco|volvi[oó]\\s+a\\s+ser\\s+blanco)';
   const patterns = [
-    // "La UTN sufrió un ciberataque..." / "GOL confirma ataque..." / "Ikea anuncia brecha..."
-    /^(?:la |el |los |las |o |a )?([A-ZÁÉÍÓÚÑ][^:,;–—-]{1,55}?)\s+(?:sufri[oó]|sofreu|sofre|confirm[aó]|confirmou|admiti[oó]|admitiu|report[aó]|denunci[aó]|comunic[aó]|comunicou|alert[aó]|inform[aó]|informou|anuncia|anunci[oó]|anunciou|revel[aó]|revelou|descart[aó]|restableci[oó]|restaur[oó]|apag[oó]|suspendi[oó]|reconoci[oó])(?=\s|$|[.,:;?!])/i,
+    // "Ransomware Ammit reclama robo de 59,6 GB a Workmate SpA e ITV SpA..."
+    /^(?:el\s+|la\s+)?(?:ransomware|grupo(?:\s+de\s+ransomware)?|hackers?|atacantes?)\s+[^:,;–—-]{1,40}?\s+(?:reclama|reivindica|afirma|asegura|atribuye|se\s+atribuye|alega)\b[^:;–—.?!]*?\b(?:a\s+la\s+|al\s+|a\s+|contra\s+la\s+|contra\s+el\s+|contra\s+|en\s+la\s+|en\s+el\s+|en\s+)([A-ZÁÉÍÓÚÑ][^:,;–—.?!(]{2,55}?)(?:[.,:;?!]|$)/i,
+    // "La UTN sufrió un ciberataque..." / "Brasil Bitcoin suspende acesso..." / "GOL confirma ataque..."
+    new RegExp(`^(?:la |el |los |las |o |a )?([A-ZÁÉÍÓÚÑ][^:,;–—-]{1,55}?)\\s+${actionVerbs}(?=\\s|$|[.,:;?!])`, 'i'),
     // "Ciberataque a Banco Caja Social y Colmena..." / "Ataque hacker à Caixa..."
     /\b(?:ciberataque|ataque cibern[eé]tico|ataque hacker|hackeo|filtraci[oó]n de datos|brecha de (?:datos|seguridad)|vazamento de dados|incidente de segur(?:idad|an[cç]a))\s+(?:a la |al |a |contra la |contra el |contra |en la |en el |en |de la |del |de |à |ao |da |do |na |no )([A-ZÁÉÍÓÚÑ][^:,;–—.?!(]{2,55}?)(?:\s+(?:expuso|exp[oõ]e|oblig[oó]|dej[oó]|alcanz[oó]|afect[oó]|demorou|activa|genera|mantiene|revela|provoc[oó]|y |en |por |tras |ap[oó]s )|[.,:;?!]|$)/i,
     // "BC comunica vazamento de dados de ... da Neon Pagamentos"
     /\b(?:clientes|usu[aá]rios|chaves pix|dados|datos)\s+(?:da |do |de la |del |de )([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ0-9 .&-]{2,45}?)(?:[.,:;?!]|$)/i,
   ];
 
-  const badEntities = new Set(['ransomware', 'malware', 'phishing', 'ciberataque', 'hackeo', 'datos', 'dados']);
-
   for (const re of patterns) {
     const m = clean.match(re);
     if (m && m[1]) {
-      const candidate = m[1]
-        .replace(/^(la|el|los|las|un|una|o|a)\s+/i, '')
-        .replace(/\s+(en|de|del|da|do)\s+(Argentina|Brasil|Chile|Colombia|Per[uú]|Uruguay|Paraguay|Ecuador|Bolivia|Venezuela)$/i, '')
-        .trim();
-      if (candidate.length >= 2 && candidate.length <= 70 && !badEntities.has(normalizeAscii(candidate))) {
+      const candidate = cleanEntityCandidate(m[1]);
+      if (isValidEntityCandidate(candidate)) {
         return candidate;
       }
     }
   }
-  return clean.split(/\s+/).slice(0, 5).join(' ').replace(/[:.,;]+$/, '');
+
+  // Respaldo sobre el cuerpo cuando el titular usa clickbait ("una importante cadena...", "un banco...")
+  if (bodyText) {
+    const bodyClean = bodyText.replace(/[“”"'‘’]/g, ' ');
+    const bodyRe = new RegExp(
+      `(?:cadena(?:\\s+de\\s+[a-záéíóúñ]+)?|corretora(?:\\s+de\\s+[a-záéíóúñãõç]+)?|empresa|compañ[ií]a|companhia|plataforma|banco|fintech|organismo)\\s+([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ0-9.&-]*(?:\\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ0-9.&-]*){0,3})\\s+${actionVerbs}`,
+      'i'
+    );
+    const bm = bodyClean.match(bodyRe);
+    if (bm && bm[1]) {
+      const candidate = cleanEntityCandidate(bm[1]);
+      if (isValidEntityCandidate(candidate)) {
+        return candidate;
+      }
+    }
+  }
+
+  return cleanEntityCandidate(clean.split(/\s+/).slice(0, 5).join(' ').replace(/[:.,;]+$/, ''));
 }
 
 function inferAffectedNumbers(text) {
@@ -488,7 +563,10 @@ function inferFromHeuristics(pages) {
   const normTitle = normalizeAscii(combinedTitle);
 
   const country = inferCountry(pages);
-  const entity = inferEntityFromTitle(primary.source.title);
+  const entity = inferEntityFromTitle(
+    primary.source.title,
+    `${primary.description || ''} ${primary.paragraphs.slice(0, 3).join(' ')}`
+  );
 
   // Sector
   let sector = 'tecnologia';

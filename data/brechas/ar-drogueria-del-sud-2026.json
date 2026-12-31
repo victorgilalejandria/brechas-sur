@@ -1,0 +1,60 @@
+{
+  "id": "ar-drogueria-del-sud-2026",
+  "entity": "Droguería del Sud",
+  "entitySlug": "drogueria-del-sud",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "salud",
+  "incidentDate": "2026-12-28",
+  "disclosureDate": "2026-12-28",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Plataforma digital de pedidos (+10.500 farmacias abastecidas) suspendida preventivamente; sin filtración de datos reportada",
+  "exposedData": [
+    "credenciales",
+    "contacto"
+  ],
+  "summary": "La distribuidora farmacéutica Droguería del Sud, que abastece a más de 10.500 farmacias y centros de salud en la Argentina, suspendió preventivamente sus servicios web y su software de gestión tras detectar actividad inusual en sus sistemas informáticos.",
+  "details": "El 28 de diciembre de 2026, Droguería del Sud activó protocolos de contención y deshabilitó de manera preventiva el acceso a su plataforma digital de pedidos al detectar indicios que comprometían su seguridad informática. Dado que la firma concentra cerca de una cuarta parte de la distribución nacional de medicamentos y procesa unos 40.000 pedidos diarios, la contingencia generó alertas en farmacias por posibles demoras logísticas de fin de año. Al día siguiente, tras aplicar medidas de mitigación junto a especialistas, la empresa inició la normalización gradual de sus servicios web y comunicó que no había detectado acceso no autorizado a información confidencial.",
+  "officialResponse": "Droguería del Sud informó que activó protocolos preventivos de seguridad informática ante actividad inusual, descartó preliminarmente accesos no autorizados a información confidencial o filtración de datos e inició el 29 de diciembre el restablecimiento progresivo de sus plataformas web y despachos.",
+  "recommendations": [
+    "Para farmacias, droguerías y clientes comerciales: verificá por canales telefónicos habituales cualquier aviso de cambio de CBU, facturación urgente o enlaces de acceso alternativo antes de realizar pagos o ingresar credenciales.",
+    "Actualizá las contraseñas de acceso al portal de pedidos una vez normalizado el servicio y evitá reutilizarlas en correo electrónico o banca empresarial."
+  ],
+  "status": "confirmado",
+  "updates": [
+    {
+      "date": "2026-12-29",
+      "title": "Droguería del Sud inicia la reanudación gradual de sus servicios web y operatoria logística",
+      "summary": "Tras las tareas de contención ejecutadas junto a equipos de ciberseguridad, la distribuidora comenzó a restablecer de forma progresiva su plataforma web de pedidos para farmacias y señaló que no se habían detectado accesos indebidos a información confidencial.",
+      "sources": [
+        {
+          "title": "Droguería del Sud reanuda sus servicios web luego de sufrir un incidente informático",
+          "publisher": "La Nación",
+          "url": "https://www.lanacion.com.ar/tecnologia/drogueria-del-sud-sufrio-un-incidente-informatico-y-suspendio-sus-servicios-web-nid29122026/",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Un ciberataque a una droguería puso en jaque la distribución de medicamentos",
+      "publisher": "Punto Biz",
+      "url": "https://puntobiz.com.ar/negocios/hackeada-drogueria-que-abastece-a-10-000-farmacias-desactivo-sus-sistemas-20261228160900",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Hackearon a la empresa que vende remedios a 10.000 farmacias en Argentina",
+      "publisher": "iProfesional",
+      "url": "https://www.iprofesional.com/negocios/473521-hackearon-a-empresa-drogueria-del-sud-que-vende-remedios-a-10000-farmacias-en-argentina",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Droguería del Sud reanuda sus servicios web luego de sufrir un incidente informático",
+      "publisher": "La Nación",
+      "url": "https://www.lanacion.com.ar/tecnologia/drogueria-del-sud-sufrio-un-incidente-informatico-y-suspendio-sus-servicios-web-nid29122026/",
+      "date": "2026-12-29"
+    }
+  ]
+}

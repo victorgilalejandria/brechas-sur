@@ -926,8 +926,23 @@ async function main() {
     console.log(JSON.stringify(finalRecord, null, 2));
   } else {
     fs.writeFileSync(targetFile, JSON.stringify(finalRecord, null, 2) + '\n', 'utf-8');
-    if (renamed && fs.existsSync(originalFile)) {
-      fs.unlinkSync(originalFile);
+    if (renamed) {
+      if (fs.existsSync(originalFile)) {
+        fs.unlinkSync(originalFile);
+      }
+      const redirectsPath = path.resolve(process.cwd(), 'public', '_redirects');
+      const existingRedirects = fs.existsSync(redirectsPath)
+        ? fs.readFileSync(redirectsPath, 'utf-8')
+        : '# Redirecciones permanentes de fichas renombradas\n';
+      const ruleNoSlash = `/brecha/${originalId} /brecha/${targetId}/ 301`;
+      const ruleSlash = `/brecha/${originalId}/ /brecha/${targetId}/ 301`;
+      const missingRules = [ruleNoSlash, ruleSlash].filter(
+        (r) => !existingRedirects.split(/\r?\n/).some((line) => line.trim() === r)
+      );
+      if (missingRules.length > 0) {
+        const prefix = existingRedirects.endsWith('\n') ? existingRedirects : `${existingRedirects}\n`;
+        fs.writeFileSync(redirectsPath, `${prefix}${missingRules.join('\n')}\n`, 'utf-8');
+      }
     }
     console.log(
       `\nOK (${renamed ? 'renamed+updated' : 'updated'}): data/brechas/${targetId}.json`

@@ -1,37 +1,39 @@
 {
   "id": "cl-anglo-american-2026",
-  "entity": "Anglo American",
-  "entitySlug": "anglo-american",
-  "entityType": "publico",
+  "entity": "Anglo American Chile",
+  "entitySlug": "anglo-american-chile",
+  "entityType": "privado",
   "country": "CL",
-  "sector": "estado",
-  "incidentDate": "2026-12",
+  "sector": "energia",
+  "incidentDate": "2026-12-21",
   "disclosureDate": "2026-12-23",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "threatActor": "Korruptex",
+  "affectedCountLabel": "~15 GB difundidos en dos archivos (~11.211 documentos internos y de empresas contratistas bajo investigación)",
   "exposedData": [
-    "fiscales",
-    "documentos"
+    "laborales",
+    "documentos",
+    "contacto"
   ],
-  "summary": "La fiscal Ana María Aldana, advierte que “investigamos un presunto ciberataque a la empresa Anglo American, además de la situación en la laguna del Club de Golf Los Leones”.",
-  "details": "La fiscal Ana María Aldana, advierte que “investigamos un presunto ciberataque a la empresa Anglo American, además de la situación en la laguna del Club de Golf Los Leones”. Durante horas de esta tarde, Ana María Aldana, fiscal medioambiental de la región del Biobío, confirmó la creación de una comitiva especial de fiscales y expertos que investigarán los derrames de la minera Los Bronces al cauce del río Mapocho . El pasado martes, el Club de Golf Los Leones confirmó la muerte de cisnes, patos silvestres y peces en su laguna , la que era abastecida con aguas provenientes de la afluente del río contaminado.",
-  "officialResponse": "24 Horas informó que Anglo American confirmó haber sido alertada por la Agencia Nacional de Ciberseguridad (ANCI) sobre un evento de ciberseguridad y que se encuentra investigando el caso. Hasta el momento la empresa no ha confirmado oficialmente el alcance ni la autenticidad del material publicado.",
+  "summary": "El actor Korruptex difundió unos 15 GB de documentación presuntamente vinculada a Anglo American Chile y empresas contratistas, motivando una alerta de la Agencia Nacional de Ciberseguridad (ANCI) y la apertura de una investigación del Ministerio Público.",
+  "details": "Entre el 21 y la noche del 22 de diciembre de 2026 el actor identificado como Korruptex publicó dos paquetes comprimidos de aproximadamente 2 GB (2.998 archivos) y 13 GB (8.213 archivos) con contratos de responsabilidad, registros de asistencia, correos electrónicos y listas de verificación donde figuran Anglo American y firmas contratistas como Tandem, Soldesp, Transversal Capacitaciones y Pucará S.A. El 23 de diciembre el Ministerio Público confirmó la apertura de una investigación penal sobre el presunto ciberataque en paralelo a indagatorias ambientales vinculadas a la operación minera Los Bronces.",
+  "officialResponse": "Anglo American confirmó haber sido alertada por la Agencia Nacional de Ciberseguridad (ANCI) acerca del evento y señaló que inició una investigación interna para verificar el origen y alcance del material difundido, mientras la Fiscalía abrió diligencias penales sobre el incidente.",
   "recommendations": [
-    "No abras adjuntos ni enlaces de supuestas intimaciones fiscales por correo o WhatsApp; ingresá siempre tipeando el portal oficial del organismo tributario.",
-    "Desconfiá de comunicaciones que citen números de expediente, contratos o trámites reales para exigir pagos urgentes o abrir archivos adjuntos."
+    "Para personal propio y de empresas contratistas vinculadas a Anglo American: extremá la precaución ante correos o mensajes que citen contratos, listas de asistencia o auditorías reales para inducir la apertura de adjuntos o el ingreso de credenciales.",
+    "Verificá por canales internos alternativos cualquier solicitud urgente de cambio de cuentas de pago o envío de documentación operativa."
   ],
-  "status": "reivindicado",
+  "status": "en-investigacion",
   "sources": [
     {
       "title": "Fiscalía abre investigación por muerte de animales en club de golf y presunto ciberataque a Anglo American",
-      "publisher": "https://www.facebook.com/teletrece",
+      "publisher": "Teletrece (T13)",
       "url": "https://www.t13.cl/noticia/nacional/fiscalia-abre-investigacion-por-muerte-animales-club-golf-presunto-ciberataque-23-12-2026",
       "date": "2026-12-23"
     },
     {
       "title": "Korruptex publica presunta filtración de documentos de Anglo American Chile",
-      "publisher": "Security-chu",
+      "publisher": "Security-CHU",
       "url": "https://www.security-chu.com/2026/12/Korruptex-filtra-informacion-Anglo-American-Chile.html",
       "date": "2026-12-23"
     }

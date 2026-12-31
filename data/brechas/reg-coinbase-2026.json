@@ -16,17 +16,17 @@
   "disclosureDate": "2026-12-25",
   "risk": "bajo",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Reservas corporativas (~US$86 millones estimados), sin afectación de saldos ni datos personales de usuarios",
+  "affectedCountLabel": "Reservas corporativas (~US$ 84–86 millones estimados), sin afectación de saldos ni datos personales de usuarios",
   "exposedData": [
     "identidad",
     "contacto"
   ],
-  "summary": "Un ciberataque a Coinbase en Navidad habría ocasionado pérdidas por US$86 millones. La plataforma aseguró que los fondos de sus clientes están a salvo.",
-  "details": "Un ciberataque a Coinbase en Navidad habría ocasionado pérdidas por US$86 millones. La plataforma aseguró que los fondos de sus clientes están a salvo. Un ciberataque a Coinbase, una de las mayores plataformas de intercambio de criptomonedas del mundo, permitió la sustracción de fondos corporativos por un monto estimado en US$86 millones durante la mañana del 25 de diciembre. El incidente fue confirmado por el jefe de seguridad de la compañía, Jeff Lunglhofer, quien informó que los atacantes aprovecharon una vulnerabilidad en el sistema encargado de procesar los depósitos.",
+  "summary": "La plataforma de intercambio de criptomonedas Coinbase confirmó un incidente de seguridad ocurrido en Navidad por una vulnerabilidad en su sistema de procesamiento de depósitos que permitió sustraer entre US$ 80 y 86 millones de reservas corporativas, sin afectar fondos ni datos de clientes.",
+  "details": "Durante la mañana del 25 de diciembre de 2026 atacantes explotaron una falla en el sistema encargado de validar y procesar depósitos de Coinbase, logrando retirar criptoactivos de billeteras corporativas por un monto estimado entre US$ 80 y US$ 86 millones según reportes especializados. El jefe de seguridad de la compañía, Jeff Lunglhofer, confirmó que la vulnerabilidad fue parchada el mismo día y remarcó que ni las cuentas ni la información personal de los usuarios sufrieron impacto, aunque incidentes de alto perfil suelen ser aprovechados en campañas externas de phishing que simulan alertas de seguridad.",
   "officialResponse": "El jefe de seguridad de Coinbase, Jeff Lunglhofer, confirmó que la vulnerabilidad fue corregida el mismo 25 de diciembre, aseguró que las cuentas, saldos y datos de los clientes no resultaron afectados e informó que trabajan en el rastreo y recuperación de los fondos corporativos.",
   "recommendations": [
-    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas.",
-    "Extremá la cautela frente a correos, SMS o mensajes de WhatsApp que mencionen a la entidad afectada para inducir pagos o robos de credenciales."
+    "Desconfiá de correos, SMS o llamados que invoquen el incidente de Navidad en Coinbase para pedirte «verificar tu billetera», mover fondos a direcciones seguras o compartir códigos 2FA.",
+    "Mantené activo el segundo factor de autenticación mediante passkeys o aplicación autenticadora en tu cuenta."
   ],
   "status": "confirmado",
   "sources": [
@@ -38,13 +38,13 @@
     },
     {
       "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
-      "publisher": "Therecord",
+      "publisher": "The Record",
       "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
       "date": "2026-12-28"
     },
     {
-      "title": "Coinbase confirms christmas day exploit after 80 million in crypto withdrawals",
-      "publisher": "Bleepingcomputer",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "publisher": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
       "date": "2026-12-25"
     }

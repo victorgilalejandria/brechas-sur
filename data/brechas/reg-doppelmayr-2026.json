@@ -1,0 +1,44 @@
+{
+  "id": "reg-doppelmayr-2026",
+  "entity": "Doppelmayr",
+  "entitySlug": "doppelmayr",
+  "entityType": "proveedor",
+  "country": "REG",
+  "affectedCountries": [
+    "AR",
+    "BO",
+    "CL",
+    "CO",
+    "EC",
+    "PE",
+    "VE"
+  ],
+  "sector": "turismo",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-23",
+  "risk": "medio",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Datos personales, laborales y comerciales copiados de un servidor web corporativo; sistemas operativos de teleféricos no afectados",
+  "exposedData": [
+    "identidad",
+    "laborales",
+    "contacto",
+    "documentos"
+  ],
+  "summary": "El grupo austríaco Doppelmayr, fabricante e integrador de teleféricos urbanos y turísticos con operaciones en múltiples países de Sudamérica, confirmó un ciberataque sobre uno de sus servidores web con sustracción de datos personales, laborales y de pedidos.",
+  "details": "A mediados de diciembre de 2026 atacantes accedieron a un servidor web corporativo de Doppelmayr —proveedor de sistemas de transporte por cable en Bolivia, Colombia, Chile, Ecuador, Argentina, Perú y Venezuela— y copiaron registros que incluyen nombres, correos electrónicos, teléfonos, direcciones postales, fechas de nacimiento, cargo laboral, empresa, dirección IP, además del contenido de pedidos, mensajes y archivos adjuntos. Según informó la radiotelevisión pública austríaca ORF el 23 de diciembre, la compañía descartó cualquier intrusión sobre los sistemas de control operativo de teleféricos o infraestructuras de clientes.",
+  "officialResponse": "Doppelmayr confirmó el incidente sobre su servidor web, descartó afectación a los sistemas de control y seguridad de las instalaciones de transporte por cable e instó a clientes, proveedores y contactos a extremar precauciones frente a facturas falsas, intentos de phishing o solicitudes inusuales de pago.",
+  "recommendations": [
+    "Para operadores locales, municipios y proveedores vinculados a proyectos de transporte por cable: verificá por vías telefónicas conocidas cualquier factura, cambio de cuenta bancaria o archivo adjunto recibido en nombre de Doppelmayr.",
+    "Desconfiá de correos inesperados que citen pedidos o mensajes reales para solicitar credenciales o pagos urgentes."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "El fabricante de teleféricos Doppelmayr sufre un ciberataque con filtración de datos",
+      "publisher": "Infobae (EFE)",
+      "url": "https://www.infobae.com/america/agencias/2026/12/23/el-fabricante-de-telefericos-doppelmayr-sufre-un-ciberataque-con-filtracion-de-datos/",
+      "date": "2026-12-23"
+    }
+  ]
+}
