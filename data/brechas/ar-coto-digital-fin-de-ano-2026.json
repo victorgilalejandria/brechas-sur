@@ -1,0 +1,33 @@
+{
+  "id": "ar-coto-digital-fin-de-ano-2026",
+  "entity": "Coto (Coto Digital)",
+  "entitySlug": "coto-digital",
+  "entityType": "privado",
+  "country": "AR",
+  "sector": "retail",
+  "incidentDate": "2026-12-30",
+  "disclosureDate": "2026-12-30",
+  "risk": "bajo",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Intento de intrusión contra sistemas heredados en vísperas de Año Nuevo; robo de datos de usuarios y tarjetas descartado preliminarmente",
+  "exposedData": [
+    "contacto",
+    "credenciales"
+  ],
+  "summary": "A una semana de haber restablecido su tienda online tras el incidente previo a Navidad, la cadena de supermercados Coto fue blanco el 30 de diciembre de un nuevo intento de ciberataque ejecutado mediante agentes de inteligencia artificial contra sistemas informáticos heredados.",
+  "details": "En la mañana del miércoles 30 de diciembre de 2026, en pleno pico comercial de vísperas de Año Nuevo, Coto registró un segundo episodio informático distinto del ocurrido el 19 de diciembre. Según reportó Infobae, en esta ocasión los atacantes emplearon agentes automatizados de inteligencia artificial para intentar vulnerar infraestructura informática antigua con menores controles de protección que los entornos modernos, sin que se estableciera vínculo confirmado con el incidente navideño. Si bien el sitio web exhibió avisos atribuidos al elevado volumen de pedidos festivos, fuentes vinculadas a la compañía descartaron preliminarmente la sustracción de información personal o datos de tarjetas de crédito de usuarios.",
+  "officialResponse": "A diferencia del bloqueo preventivo comunicado antes de Navidad, la empresa no emitió un parte público sobre el incidente en su portal —donde mostró un cartel alusivo a la alta demanda de pedidos por las fiestas—, mientras fuentes cercanas a la firma descartaron preliminarmente el robo de datos de clientes.",
+  "recommendations": [
+    "Mantené una contraseña única en Coto Digital —distinta de la que usás en tu correo o homebanking— y revisá periódicamente los consumos de tus tarjetas asociadas.",
+    "Desconfiá de mensajes por WhatsApp, SMS o correo que aleguen demoras en pedidos de Año Nuevo para solicitarte datos de tarjetas o códigos de validación en enlaces externos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Alerta en el supermercadismo: una importante cadena volvió a ser blanco de un intento de ciberataque a horas de Año Nuevo",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/economia/2026/12/30/alerta-en-el-supermercadismo-una-importante-cadena-volvio-a-ser-blanco-de-un-intento-de-ciberataque-a-horas-de-ano-nuevo/",
+      "date": "2026-12-30"
+    }
+  ]
+}
