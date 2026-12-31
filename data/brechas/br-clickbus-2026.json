@@ -1,0 +1,36 @@
+{
+  "id": "br-clickbus-2026",
+  "entity": "ClickBus",
+  "entitySlug": "clickbus",
+  "entityType": "privado",
+  "country": "BR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12",
+  "disclosureDate": "2026-12-30",
+  "risk": "alto",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Alcance bajo evaluación pública",
+  "exposedData": [
+    "bancarios",
+    "credenciales",
+    "identidad",
+    "contacto"
+  ],
+  "summary": "A ClickBus, uma das maiores plataformas de venda de passagens rodoviárias pela internet no Brasil, confirmou ter sofrido um ataque cibernético que resultou",
+  "details": "A ClickBus, uma das maiores plataformas de venda de passagens rodoviárias pela internet no Brasil, confirmou ter sofrido um ataque cibernético que resultou Segundo a companhia, passagens já compradas continuam válidas normalmente e não há indício, até o momento, de que o incidente tenha afetado a emissão ou o embarque dos passageiros. A ClickBus afirma estar apurando a extensão do vazamento e reforça que qualquer comunicação oficial sobre o caso partirá apenas dos canais próprios da empresa.",
+  "officialResponse": "Sin comunicado oficial detallado al momento de publicación; se actualizará cuando la entidad o el regulador publiquen nueva información.",
+  "recommendations": [
+    "Revisá los últimos movimientos de tus cuentas y tarjetas, activá alertas push y desconocé de inmediato cualquier consumo no autorizado.",
+    "Cambiá de inmediato tu contraseña en el servicio afectado y en cualquier otro sitio donde la hayas reutilizado, y activá verificación en dos pasos (2FA).",
+    "Revisá periódicamente tu informe crediticio y activá alertas ante altas no solicitadas de cuentas, tarjetas o líneas telefónicas."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "ClickBus confirma ataque hacker e vazamento de dados de clientes no fim de ano - Tecnologia",
+      "publisher": "H1 Portal do Holanda",
+      "url": "https://www.portaldoholanda.com.br/tecnologia/clickbus-confirma-ataque-hacker-e-vazamento-de-dados-de-clientes-no-fim-de-ano",
+      "date": "2026-12-30"
+    }
+  ]
+}
