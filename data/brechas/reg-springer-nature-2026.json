@@ -1,0 +1,47 @@
+{
+  "id": "reg-springer-nature-2026",
+  "entity": "Springer Nature",
+  "entitySlug": "springer-nature",
+  "entityType": "privado",
+  "country": "REG",
+  "affectedCountries": [
+    "AR",
+    "BR",
+    "CL",
+    "CO",
+    "PE",
+    "UY"
+  ],
+  "sector": "educacion",
+  "incidentDate": "2026-12-24",
+  "disclosureDate": "2026-12-28",
+  "risk": "bajo",
+  "vector": "acceso-no-autorizado",
+  "affectedCountLabel": "Desconexión preventiva de Nature.com, SpringerLink, BioMed Central y SNAPP (435 instituciones del convenio CAPES en Brasil y universidades de la región afectadas); sin evidencia de fuga de datos",
+  "exposedData": [
+    "credenciales",
+    "contacto"
+  ],
+  "summary": "La editorial científica Springer Nature desconectó preventivamente Nature.com, SpringerLink, BioMed Central y el sistema editorial SNAPP tras detectar un incidente de ciberseguridad el 24 de diciembre de 2026, interrumpiendo el acceso académico en universidades de Sudamérica —incluidas 435 instituciones brasileñas conveniadas a CAPES— sin hallar indicios de afectación a datos de usuarios.",
+  "details": "Identificado el jueves 24 de diciembre de 2026, el incidente llevó a Springer Nature a apagar de manera preventiva múltiples sistemas y plataformas —entre ellas Nature.com, SpringerLink, BioMed Central y la plataforma de envío y revisión por pares SNAPP, utilizada por más de un millar de revistas científicas— mientras especialistas internos y externos investigaban su alcance. En Sudamérica, el apagón dejó temporalmente sin acceso a más de 500.000 artículos científicos y libros académicos a investigadores y universidades de la región, trabando en Brasil la operatoria del convenio con la CAPES que brinda acceso institucional gratuito a 435 universidades y centros de investigación. Hacia fines de diciembre la compañía inició una reapertura gradual y sostuvo que sus evaluaciones preliminares no arrojaron evidencias de alteración del registro científico ni compromiso de datos de clientes.",
+  "officialResponse": "Springer Nature informó el 27 de diciembre que desconectó de forma inmediata y preventiva varios sistemas al detectar un incidente el 24 de diciembre para resguardar la información científica, señaló que por el momento no existían indicios de afectación a datos de clientes o registros publicados y anunció prórrogas editoriales junto con un restablecimiento paulatino de las plataformas.",
+  "recommendations": [
+    "Para investigadores, autores, revisores y bibliotecarios universitarios: desconfiá de correos que simulen notificaciones editoriales urgentes de Nature, SpringerLink, SNAPP o del Portal de Periódicos de CAPES solicitando volver a ingresar credenciales institucionales en enlaces externos.",
+    "Una vez normalizado el acceso, renová tu contraseña en cuentas editoriales de Springer Nature si la reutilizabas en tu correo académico u otros repositorios científicos."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Nature y SpringerLink siguen fuera de línea por un ciberataque a su editorial desde el 24 de diciembre",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/tecno/2026/12/28/nature-y-springerlink-siguen-fuera-de-linea-por-un-ciberataque-a-su-editorial-desde-el-24-de-diciembre/",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Ciberataque tira site da Nature do ar e trava acordo com o Brasil",
+      "publisher": "TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/12/29/ciberataque-tira-site-nature-ar-trava-acordo-brasil",
+      "date": "2026-12-29"
+    }
+  ]
+}

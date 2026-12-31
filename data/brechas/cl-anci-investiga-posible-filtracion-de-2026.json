@@ -9,21 +9,40 @@
   "disclosureDate": "2026-12-29",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Antecedentes personales de autoridades y exautoridades bajo peritaje del CSIRT Nacional",
+  "affectedCountLabel": "Antecedentes personales de autoridades y exautoridades bajo peritaje del CSIRT Nacional; ANCI citada al Congreso",
   "exposedData": [
     "identidad",
     "fiscales",
     "contacto"
   ],
-  "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación a través del CSIRT Nacional tras la difusión en internet de supuestos datos personales del presidente José Antonio Kast, del expresidente Gabriel Boric y de ministros de Estado.",
-  "details": "A fines de diciembre de 2026, agrupaciones hacktivistas difundieron en internet presuntos antecedentes personales del presidente José Antonio Kast, del exmandatario Gabriel Boric y de integrantes del gabinete —entre ellos la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el ministro de Minería, Daniel Mas; y la ministra de Salud, May Chomalí—, vinculando la publicación a modo de presión con la emergencia ambiental por contaminación en el río Mapocho. A través del CSIRT Nacional, la ANCI activó indagatorias junto a organismos públicos para determinar si la información proviene de una intrusión reciente a sistemas institucionales, de la recopilación cruzada de filtraciones históricas («efecto mosaico») o de fuentes abiertas.",
-  "officialResponse": "La ANCI confirmó la apertura de indagatorias técnicas a través del CSIRT Nacional en coordinación con otras instituciones públicas mientras monitorea nuevas amenazas de filtración y verifica el origen exacto de los datos difundidos.",
+  "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación a través del CSIRT Nacional tras la difusión en internet de supuestos datos personales del presidente José Antonio Kast, del expresidente Gabriel Boric y de ministros de Estado, episodio que derivó en su citación ante el Congreso.",
+  "details": "A fines de diciembre de 2026, agrupaciones hacktivistas difundieron en internet presuntos antecedentes personales del presidente José Antonio Kast, del exmandatario Gabriel Boric y de integrantes del gabinete —entre ellos la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el ministro de Minería, Daniel Mas; y la ministra de Salud, May Chomalí—, vinculando la publicación a modo de presión con la emergencia ambiental por contaminación en el río Mapocho asociada a la operación minera de Anglo American. Según reportó BioBioChile, las amenazas de nuevas divulgaciones también aludieron a partidos políticos y a altos mandos de Carabineros y la PDI. A través del CSIRT Nacional, la ANCI activó indagatorias para determinar si los antecedentes provienen de una intrusión reciente, de la recopilación cruzada de filtraciones históricas («efecto mosaico») o de fuentes abiertas, mientras el 30 de diciembre la Comisión de Economía de la Cámara de Diputados anunció la citación formal de la dirección de la agencia.",
+  "officialResponse": "La ANCI confirmó la apertura de indagatorias técnicas a través del CSIRT Nacional en coordinación con otras instituciones públicas para verificar el origen de los datos difundidos y monitorear nuevas amenazas; el 30 de diciembre el presidente de la Comisión de Economía de la Cámara de Diputados, Felipe Ross, anunció la citación formal de la dirección de la ANCI al Congreso para auditar vulnerabilidades estatales y cumplimiento de estándares en sectores críticos.",
   "recommendations": [
     "No abras adjuntos ni enlaces de supuestas intimaciones fiscales o notificaciones oficiales por correo o WhatsApp; ingresá siempre tipeando el portal institucional.",
     "Revisá periódicamente tus reportes comerciales y activá segundo factor de autenticación (2FA) por aplicación en cuentas estatales, correo y servicios financieros."
   ],
   "status": "en-investigacion",
   "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Comisión de Economía de la Cámara cita a la ANCI al Congreso; amenazas aluden también a Anglo American y policías",
+      "summary": "El presidente de la Comisión de Economía de la Cámara de Diputados, Felipe Ross, anunció la citación formal de la dirección de la ANCI al Congreso para exponer un diagnóstico de vulnerabilidades en sistemas del Estado, servicios esenciales y cumplimiento de estándares en el aparato público y financiero. En paralelo, cobertura de BioBioChile detalló que las advertencias hacktivistas vinculadas a la crisis ambiental del río Mapocho incluyeron menciones a Anglo American, partidos políticos y altos mandos de Carabineros y la PDI.",
+      "sources": [
+        {
+          "title": "Tras filtración de datos del Presidente Kast y del expresidente Boric: Presidente de la Comisión de Economía Felipe Ross cita a la ANCI",
+          "publisher": "G5noticias",
+          "url": "https://g5noticias.cl/2026/12/30/tras-filtracion-de-datos-del-presidente-kast-y-del-expresidente-boric-presidente-de-la-comision-de-economia-felipe-ross-cita-a-la-anci/",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Indagan filtración de datos personales de Kast y Boric: también involucran a Anglo American y policías",
+          "publisher": "BioBioChile",
+          "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/indagan-filtracion-de-datos-personales-de-kast-y-boric-tambien-involucran-a-anglo-american-y-policias.shtml",
+          "date": "2026-12-30"
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "title": "ANCI y CSIRT Nacional indagan origen de los datos difundidos ante nuevas amenazas de filtración",
@@ -61,6 +80,18 @@
       "title": "ANCI investiga posible filtración de datos personales del Presidente Kast, el expresidente Boric y ministros de Estado",
       "publisher": "El Gong",
       "url": "https://elgong.cl/anci-investiga-posible-filtracion-de-datos-personales-del-presidente-kast-el-expresidente-boric-y-ministros-de-estado/",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Indagan filtración de datos personales de Kast y Boric: también involucran a Anglo American y policías",
+      "publisher": "BioBioChile",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/indagan-filtracion-de-datos-personales-de-kast-y-boric-tambien-involucran-a-anglo-american-y-policias.shtml",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Tras filtración de datos del Presidente Kast y del expresidente Boric: Presidente de la Comisión de Economía Felipe Ross cita a la ANCI",
+      "publisher": "G5noticias",
+      "url": "https://g5noticias.cl/2026/12/30/tras-filtracion-de-datos-del-presidente-kast-y-del-expresidente-boric-presidente-de-la-comision-de-economia-felipe-ross-cita-a-la-anci/",
       "date": "2026-12-30"
     }
   ]

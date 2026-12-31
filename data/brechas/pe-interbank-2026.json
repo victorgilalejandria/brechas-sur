@@ -9,21 +9,45 @@
   "disclosureDate": "2026-12-23",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Interrupción masiva de canales digitales y cajeros durante dos días",
-  "exposedData": ["bancarios", "credenciales"],
-  "summary": "Interbank apagó sus canales digitales y cajeros en Perú durante dos días tras detectar un ciberataque potenciado por IA (Artex) orientado a comprometer llaves criptográficas transaccionales.",
-  "details": "El 20 de diciembre de 2026 el banco suspendió masivamente sus servicios electrónicos, comunicándolo inicialmente como un mantenimiento de emergencia. Ante el Congreso, la Superintendencia de Banca, Seguros y AFP (SBS) reveló que se trató de un ataque de alta velocidad vinculado a la herramienta de IA Artex con el objetivo de alcanzar llaves que controlan operaciones agregadas, lo que obligó a apagar plataformas para rotar credenciales críticas. El BCRP cuestionó la falta de activación oportuna del protocolo de alertas y evalúa sanciones administrativas, en paralelo a indagaciones de Indecopi.",
-  "officialResponse": "Interbank reconoció públicamente el intento de ciberataque el 23 de diciembre, admitió que debió informar con mayor celeridad, aseguró la protección de fondos y anunció la devolución automática de comisiones e intereses moratorios derivados de la caída.",
+  "affectedCountLabel": "Interrupción masiva de canales digitales y cajeros del 20 al 22/12; auditoría de la SBS y rectificación ante la SMV",
+  "exposedData": [
+    "bancarios",
+    "credenciales"
+  ],
+  "summary": "Interbank apagó sus canales digitales y cajeros en Perú durante más de dos jornadas desde el 20 de diciembre de 2026 para contener un intento de ciberataque potenciado por IA contra credenciales operativas internas, rectificando luego ante la SMV su versión inicial de mantenimiento.",
+  "details": "Alrededor de las 13:30 del domingo 20 de diciembre de 2026 el banco suspendió masivamente sus servicios electrónicos, comunicándolo inicialmente a clientes y al mercado (el 22 de diciembre) como trabajos preventivos de refuerzo tecnológico. Ante el Congreso el 23 de diciembre, la Superintendencia de Banca, Seguros y AFP (SBS) reveló que se trató de un ataque de alta velocidad vinculado a herramientas de IA (Artex) orientado a comprometer credenciales y llaves internas de gestión operativa —disponiendo una auditoría forense externa—, mientras el BCRP cuestionó la falta de activación del protocolo de alertas (evaluando multas de hasta 65 UIT, S/ 357.500) e Indecopi abrió investigación preliminar. Tras un oficio de requerimiento de la Superintendencia del Mercado de Valores (SMV) del 24 de diciembre por respuestas parciales y demoras frente a inversionistas, Interbank rectificó formalmente el 29 de diciembre que el apagón fue una medida de emergencia ante el ciberataque y precisó que las transferencias interbancarias y el CVV dinámico recién se restablecieron el martes 22.",
+  "officialResponse": "Interbank reconoció públicamente el intento de ciberataque el 23 de diciembre y el 29 de diciembre presentó una rectificación formal ante la SMV detallando la cronología real de recuperación entre el 20 y el 22 de diciembre, asegurando la integridad de saldos y alcancías digitales y confirmando la devolución automática en 72 horas de comisiones e intereses moratorios generados durante la interrupción.",
   "recommendations": [
     "Verificá los estados de cuenta y devoluciones automáticas de comisiones o intereses en la aplicación oficial de Interbank.",
     "Cambiá tu clave web si sospechás actividad inusual y desconfiá de llamadas o mensajes que ofrezcan «reembolsos» o «desbloqueos» pidiendo códigos OTP."
   ],
   "status": "confirmado",
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Interbank rectifica ante la SMV que suspendió sus canales por emergencia frente a intento de ciberataque con IA",
+      "summary": "Luego de que la Superintendencia del Mercado de Valores (SMV) observara en un oficio del 24 de diciembre que el banco había respondido de forma incompleta a su requerimiento y notificado a clientes más de 20 horas antes que al mercado, Interbank formalizó el 29 de diciembre que el cierre iniciado el domingo 20 a las 13:30 fue una medida de emergencia para contener un intento de ciberataque con IA y no un mantenimiento preventivo. La entidad corrigió además que las transferencias interbancarias y la visualización del CVV dinámico recién volvieron a operar el martes 22, descartó diferencias en saldos y ratificó la ejecución de reembolsos automáticos de comisiones e intereses.",
+      "sources": [
+        {
+          "title": "Interbank rectifica ante la SMV y confirma que suspendió sus servicios para contener un intento de ciberataque",
+          "publisher": "Revista Gan@Más",
+          "url": "https://revistaganamas.com.pe/interbank-rectifica-ante-la-smv-y-confirma-que-suspendio-sus-servicios-para-contener-un-intento-de-ciberataque/",
+          "date": "2026-12-30"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Interbank admite que recibió un intento de ciberataque: decidió apagar sus canales para reforzar sus sistemas",
       "publisher": "Forbes Perú",
       "url": "https://forbes.pe/negocios/2026-12-23/interbank-admite-que-recibio-un-intento-de-ciberataque-decidio-apagar-sus-canales-para-reforzar-sus-sistemas/",
+      "date": "2026-12-23"
+    },
+    {
+      "title": "Interbank: intento de ciberataque obligó a suspender sus canales de atención",
+      "publisher": "Diario Correo",
+      "url": "https://diariocorreo.pe/economia/interbank-intento-de-ciberataque-obligo-a-suspender-sus-canales-de-atencion-noticia/",
       "date": "2026-12-23"
     },
     {
@@ -33,10 +57,10 @@
       "date": "2026-12-24"
     },
     {
-      "title": "Interbank: intento de ciberataque obligó a suspender sus canales de atención",
-      "publisher": "Diario Correo",
-      "url": "https://diariocorreo.pe/economia/interbank-intento-de-ciberataque-obligo-a-suspender-sus-canales-de-atencion-noticia/",
-      "date": "2026-12-23"
+      "title": "Interbank rectifica ante la SMV y confirma que suspendió sus servicios para contener un intento de ciberataque",
+      "publisher": "Revista Gan@Más",
+      "url": "https://revistaganamas.com.pe/interbank-rectifica-ante-la-smv-y-confirma-que-suspendio-sus-servicios-para-contener-un-intento-de-ciberataque/",
+      "date": "2026-12-30"
     }
   ]
 }

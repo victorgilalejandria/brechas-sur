@@ -10,15 +10,15 @@
   "risk": "alto",
   "vector": "acceso-no-autorizado",
   "threatActor": "GordonFreeman1 (reivindicación no verificada)",
-  "affectedCountLabel": "Servicios registrales suspendidos a nivel nacional y consular; SPDP investiga tras negativa oficial de filtración",
+  "affectedCountLabel": "Servicios registrales suspendidos a nivel nacional y consular; SPDP inspecciona organismo que ya acumulaba 14 medidas correctivas",
   "exposedData": [
     "identidad",
     "biometricos",
     "credenciales"
   ],
-  "summary": "Un ciberataque contra la infraestructura tecnológica del Registro Civil del Ecuador (DIGERCIC) el 26 de diciembre de 2026 obligó a suspender la emisión de cédulas, pasaportes y la Agencia Virtual; mientras el organismo y el COCIBER descartaron filtraciones, la Superintendencia de Protección de Datos abrió una investigación propia.",
-  "details": "El sábado 26 de diciembre de 2026 un ataque cibernético impactó las plataformas del Registro Civil, paralizando la emisión de cédulas y pasaportes en agencias del país y consulados en el exterior, inhabilitando la Agencia Virtual y generando demoras colaterales en servicios de validación de identidad, firma electrónica e inscripciones. Tras una alerta en Daily Dark Web —clasificada como afirmación no verificada («Unverified Claim»)— en la que el alias GordonFreeman1 se atribuyó la sustracción de datos civiles de más de 23 millones de personas, 16,7 millones de imágenes faciales y 166,7 millones de huellas dactilares, especialistas del organismo y del Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) descartaron indicios de extracción o duplicación de bases. Sin embargo, el 29 y 30 de diciembre la Superintendencia de Protección de Datos Personales (SPDP) inició su propia investigación de oficio y especialistas académicos y forenses reclamaron públicamente un peritaje independiente ante la ausencia de informes técnicos detallados.",
-  "officialResponse": "El Registro Civil informó mediante comunicados en redes sociales que la evaluación conjunta con el COCIBER no halló evidencias de vulneración ni copia de datos personales, prorrogó la validez de cédulas vencidas hasta el 31 de enero de 2027 y presentó denuncia ante la Fiscalía General del Estado. En paralelo, la Superintendencia de Protección de Datos Personales (SPDP) abrió una actuación independiente para verificar el alcance real del incidente.",
+  "summary": "Un ciberataque contra la infraestructura tecnológica del Registro Civil del Ecuador (DIGERCIC) el 26 de diciembre de 2026 obligó a suspender la emisión de cédulas, pasaportes y la Agencia Virtual; mientras el organismo y el COCIBER descartaron filtraciones, la Superintendencia de Protección de Datos inspeccionó la entidad.",
+  "details": "El sábado 26 de diciembre de 2026 un ataque cibernético impactó las plataformas del Registro Civil, paralizando la emisión de cédulas y pasaportes en agencias del país y consulados en el exterior, inhabilitando la Agencia Virtual y generando demoras colaterales en servicios de validación de identidad, firma electrónica e inscripciones. Tras una alerta en Daily Dark Web —clasificada como afirmación no verificada («Unverified Claim»)— en la que el alias GordonFreeman1 se atribuyó la sustracción de datos civiles de más de 23 millones de personas, 16,7 millones de imágenes faciales y 166,7 millones de huellas dactilares, especialistas del organismo y del Comando de Ciberdefensa de las Fuerzas Armadas (COCIBER) descartaron indicios de extracción o duplicación de bases. Entre el 29 y el 31 de diciembre la Superintendencia de Protección de Datos Personales (SPDP) abrió actuación de oficio e inspeccionó al Registro Civil —entidad que ya enfrentaba un proceso sancionatorio y 14 medidas correctivas ordenadas desde mayo de 2026 por presuntas vulnerabilidades biométricas—, mientras especialistas reclamaron un peritaje forense independiente.",
+  "officialResponse": "El Registro Civil informó mediante comunicados en redes sociales que la evaluación conjunta con el COCIBER no halló evidencias de vulneración ni copia de datos personales, prorrogó la validez de cédulas vencidas hasta el 31 de enero de 2027 y presentó denuncia ante la Fiscalía General del Estado. En paralelo, la Superintendencia de Protección de Datos Personales (SPDP) ejecutó una inspección oficial en la institución, que ya acumulaba 14 medidas correctivas previas del ente regulador.",
   "recommendations": [
     "Si tenés cuenta en la Agencia Virtual del Registro Civil o servicios estatales ecuatorianos vinculados, renová tu contraseña apenas se restablezca el portal y evitá reutilizarla en correo o banca en línea.",
     "Desconfiá de mensajes, llamadas o supuestos tramitadores que ofrezcan turnos urgentes de cedulación, pasaportes o validación de firma electrónica fuera de los canales oficiales durante la contingencia.",
@@ -26,6 +26,19 @@
   ],
   "status": "en-investigacion",
   "updates": [
+    {
+      "date": "2026-12-31",
+      "title": "La SPDP inspecciona al Registro Civil tras el ciberataque; la entidad ya tenía 14 medidas correctivas previas",
+      "summary": "La Superintendencia de Protección de Datos Personales (SPDP) realizó una inspección al Registro Civil a raíz del ataque que paralizó servicios durante el feriado navideño. Según reveló Diario Extra, antes del episodio del 26 de diciembre el organismo ya enfrentaba un proceso sancionatorio y arrastraba 14 medidas correctivas impuestas por la SPDP tras una investigación iniciada en mayo de 2026 por una presunta filtración de datos biométricos.",
+      "sources": [
+        {
+          "title": "Registro Civil bajo inspección tras ciberataque: ya tenía 14 medidas correctivas",
+          "publisher": "Diario Extra",
+          "url": "https://www.extra.ec/noticia/ecuador/registro-civil-inspeccion-ciberataque-tenia-14-medidas-correctivas-172378.html",
+          "date": "2026-12-31"
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "La Superintendencia de Protección de Datos abre investigación propia y especialistas exigen auditoría forense",
@@ -88,6 +101,12 @@
       "publisher": "Ecuavisa",
       "url": "https://www.ecuavisa.com/seguridad/registro-civil-no-explica-ciberataque-y-solo-informa-mediante-redes-ecuador-20261229-0064.html",
       "date": "2026-12-30"
+    },
+    {
+      "title": "Registro Civil bajo inspección tras ciberataque: ya tenía 14 medidas correctivas",
+      "publisher": "Diario Extra",
+      "url": "https://www.extra.ec/noticia/ecuador/registro-civil-inspeccion-ciberataque-tenia-14-medidas-correctivas-172378.html",
+      "date": "2026-12-31"
     }
   ]
 }

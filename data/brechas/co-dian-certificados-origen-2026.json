@@ -9,30 +9,38 @@
   "disclosureDate": "2026-12-29",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Servicios aduaneros de Certificados de Origen afectados y en contingencia manual; eventual extracción de datos bajo peritaje forense",
+  "affectedCountLabel": "Servicios de Certificados de Origen en contingencia manual; reivindicación no verificada sobre ~20,8 millones de ciudadanos bajo peritaje",
   "exposedData": [
+    "identidad",
     "fiscales",
     "credenciales",
+    "contacto",
     "documentos"
   ],
-  "summary": "La DIAN de Colombia confirmó mediante el Comunicado de Prensa n.° 156 que fue víctima de un ciberataque detectado a fines de diciembre de 2026 que afectó la plataforma aduanera de Certificados de Origen, obligando a aislar el servicio y activar trámites manuales de contingencia.",
-  "details": "Detectado inicialmente el 27 de diciembre de 2026 sobre el portal de Certificados de Origen y el Sistema Informático de Origen (SIE), el ataque obligó a aislar el servicio afectado, bloquear direcciones y accesos irregulares, rotar credenciales y endurecer reglas en bases de datos y servidores en coordinación con ColCERT, la Policía Nacional y la Fiscalía General de la Nación. El 30 de diciembre la DIAN oficializó la confirmación del ciberataque y habilitó un procedimiento manual en sus direcciones seccionales para la presentación de Declaraciones Juramentadas y emisión de Certificados de Origen de exportadores e importadores, mientras también se reportó suspensión preventiva en la página de agendamiento de citas. Aunque circularon versiones preliminares sobre una presunta sustracción de archivos institucionales, el organismo indicó que aún no cuenta con evidencia concluyente de fuga de información y mantiene la investigación forense abierta.",
-  "officialResponse": "Mediante el Comunicado de Prensa n.° 156 del 30 de diciembre de 2026, el director general encargado de la DIAN informó la activación de protocolos junto a ColCERT, denuncias penales ante las autoridades competentes y el plan de contingencia manual para operaciones de comercio exterior, señalando que continúa la auditoría forense sobre sistemas con obsolescencia heredada.",
+  "summary": "La DIAN de Colombia confirmó mediante el Comunicado de Prensa n.° 156 que fue víctima de un ciberataque detectado a fines de diciembre de 2026 que afectó la plataforma aduanera de Certificados de Origen, mientras investiga junto a ColCERT una alerta sobre presunta exposición de datos de contribuyentes.",
+  "details": "Detectado inicialmente entre el 27 y el 28 de diciembre de 2026 sobre el portal de Certificados de Origen y el Sistema Informático de Origen (SIE), el ataque obligó a aislar el servicio afectado, bloquear accesos irregulares, rotar credenciales y endurecer controles en bases de datos y servidores en coordinación con ColCERT, la Policía Nacional y la Fiscalía General de la Nación. En paralelo, una alerta de la plataforma de inteligencia de amenazas ThreatMon identificó en un foro clandestino una publicación en la que un actor aseguró poseer registros de aproximadamente 20,8 millones de ciudadanos (números de identificación, nombres, teléfonos, correos electrónicos, direcciones y fechas de nacimiento) además de 5.233 cuentas internas del dominio dian.loc con credenciales cifradas. El 30 de diciembre la DIAN oficializó la confirmación del ciberataque, activó trámites manuales en direcciones seccionales para Declaraciones Juramentadas y Certificados de Origen —con suspensión preventiva del portal de citas— e indicó que aún no cuenta con evidencia técnica concluyente de extracción masiva de datos.",
+  "officialResponse": "Mediante el Comunicado de Prensa n.° 156 del 30 de diciembre de 2026, el director general encargado de la DIAN informó la activación de protocolos junto a ColCERT, denuncias penales ante las autoridades competentes y el plan de contingencia manual para operaciones de comercio exterior, señalando que continúa la verificación forense para determinar si existió sustracción real de datos de contribuyentes.",
   "recommendations": [
     "Si operás en comercio exterior ante la DIAN, tramitá Certificados de Origen y Declaraciones Juramentadas únicamente por los canales seccionales oficiales definidos en la contingencia y desconfiá de intermediarios o enlaces externos.",
-    "Rotá las credenciales vinculadas a portales aduaneros o tributarios en cuanto se restablezcan los sistemas digitales y verificá cualquier comunicación escribiendo directamente dian.gov.co."
+    "Rotá las credenciales vinculadas a portales aduaneros o tributarios en cuanto se restablezcan los sistemas digitales, no abras supuestas notificaciones fiscales por correo o WhatsApp y verificá siempre ingresando manualmente a dian.gov.co."
   ],
   "status": "confirmado",
   "updates": [
     {
       "date": "2026-12-30",
-      "title": "DIAN oficializa el ciberataque en su Comunicado n.° 156 y activa contingencia manual para comercio exterior",
-      "summary": "Tras las alertas técnicas iniciales del 27 al 29 de diciembre, la DIAN emitió el Comunicado de Prensa n.° 156 confirmando el ciberataque sobre los servicios aduaneros de Certificados de Origen, detalló el aislamiento de servidores y rotación de credenciales junto a ColCERT, y puso en marcha trámites manuales en direcciones seccionales mientras continúa el análisis forense sobre una eventual extracción de datos.",
+      "title": "DIAN oficializa el ataque en su Comunicado n.° 156 y perita junto a ColCERT alerta sobre 20,8 millones de registros",
+      "summary": "Tras difundirse reportes basados en una alerta de ThreatMon sobre la presunta oferta en foros clandestinos de datos personales de ~20,8 millones de ciudadanos y 5.233 cuentas internas del dominio dian.loc, la DIAN emitió el Comunicado de Prensa n.° 156 confirmando el ciberataque sobre los servicios de Certificados de Origen, detalló el aislamiento de servidores y rotación de credenciales junto a ColCERT, puso en marcha trámites manuales en direcciones seccionales y sostuvo que aún no existe evidencia concluyente que confirme una extracción masiva.",
       "sources": [
         {
           "title": "Comunicado de Prensa No. 156: DIAN informa acciones frente a incidente de ciberseguridad en certificados de origen",
           "publisher": "DIAN Colombia",
           "url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-156-2026.aspx",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Ciberataque habría expuesto datos de 20,8 millones de contribuyentes en sistemas de la Dian",
+          "publisher": "Zona Cero",
+          "url": "https://zonacero.com/generales/ciberataque-habria-expuesto-datos-de-208-millones-de-contribuyentes-en-sistemas-de-la",
           "date": "2026-12-30"
         },
         {
@@ -67,6 +75,12 @@
       "title": "Por ataque informático, la Dian anunció que activó un plan de contingencia",
       "publisher": "Infobae",
       "url": "https://www.infobae.com/colombia/2026/12/30/po-ataque-informatico-la-dian-anuncio-que-activo-un-plan-de-contingencia-el-compromiso-es-que-este-mejor-preparada/",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "Ciberataque habría expuesto datos de 20,8 millones de contribuyentes en sistemas de la Dian",
+      "publisher": "Zona Cero",
+      "url": "https://zonacero.com/generales/ciberataque-habria-expuesto-datos-de-208-millones-de-contribuyentes-en-sistemas-de-la",
       "date": "2026-12-30"
     }
   ]

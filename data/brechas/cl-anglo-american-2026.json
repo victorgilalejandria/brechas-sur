@@ -17,13 +17,34 @@
     "contacto"
   ],
   "summary": "El actor Korruptex difundió unos 15 GB de documentación presuntamente vinculada a Anglo American Chile y empresas contratistas, motivando una alerta de la Agencia Nacional de Ciberseguridad (ANCI) y la apertura de una investigación del Ministerio Público.",
-  "details": "Entre el 21 y la noche del 22 de diciembre de 2026 el actor identificado como Korruptex publicó dos paquetes comprimidos de aproximadamente 2 GB (2.998 archivos) y 13 GB (8.213 archivos) con contratos de responsabilidad, registros de asistencia, correos electrónicos y listas de verificación donde figuran Anglo American y firmas contratistas como Tandem, Soldesp, Transversal Capacitaciones y Pucará S.A. El 23 de diciembre el Ministerio Público confirmó la apertura de una investigación penal sobre el presunto ciberataque en paralelo a indagatorias ambientales vinculadas a la operación minera Los Bronces.",
-  "officialResponse": "Anglo American confirmó haber sido alertada por la Agencia Nacional de Ciberseguridad (ANCI) acerca del evento y señaló que inició una investigación interna para verificar el origen y alcance del material difundido, mientras la Fiscalía abrió diligencias penales sobre el incidente.",
+  "details": "Entre el 21 y la noche del 22 de diciembre de 2026 el actor identificado como Korruptex publicó dos paquetes comprimidos de aproximadamente 2 GB (2.998 archivos) y 13 GB (8.213 archivos) con contratos de responsabilidad, registros de asistencia, correos electrónicos y listas de verificación donde figuran Anglo American y firmas contratistas como Tandem, Soldesp, Transversal Capacitaciones y Pucará S.A. El 23 de diciembre el Ministerio Público confirmó la apertura de una investigación penal sobre el presunto ciberataque en paralelo a indagatorias ambientales vinculadas a la operación minera Los Bronces, y el 30 de diciembre las alertas sobre la compañía fueron incluidas entre los antecedentes que motivaron la citación parlamentaria de la ANCI ante la Comisión de Economía de la Cámara de Diputados.",
+  "officialResponse": "Anglo American confirmó haber sido alertada por la Agencia Nacional de Ciberseguridad (ANCI) acerca del evento y señaló que inició una investigación interna para verificar el origen y alcance del material difundido, mientras la Fiscalía abrió diligencias penales sobre el incidente y la Comisión de Economía de la Cámara citó a la ANCI para evaluar incidentes en sectores estratégicos.",
   "recommendations": [
     "Para personal propio y de empresas contratistas vinculadas a Anglo American: extremá la precaución ante correos o mensajes que citen contratos, listas de asistencia o auditorías reales para inducir la apertura de adjuntos o el ingreso de credenciales.",
     "Verificá por canales internos alternativos cualquier solicitud urgente de cambio de cuentas de pago o envío de documentación operativa."
   ],
   "status": "en-investigacion",
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Alertas sobre Anglo American se suman a citación parlamentaria a la ANCI en medio de crisis del río Mapocho",
+      "summary": "A raíz de nuevas publicaciones hacktivistas vinculadas a la emergencia ambiental del río Mapocho —que involucraron datos de autoridades nacionales y aludieron a Anglo American—, la presidencia de la Comisión de Economía de la Cámara de Diputados anunció la citación de la dirección de la ANCI al Congreso para fiscalizar incidentes informáticos tanto en el Estado como en sectores productivos estratégicos.",
+      "sources": [
+        {
+          "title": "Indagan filtración de datos personales de Kast y Boric: también involucran a Anglo American y policías",
+          "publisher": "BioBioChile",
+          "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/indagan-filtracion-de-datos-personales-de-kast-y-boric-tambien-involucran-a-anglo-american-y-policias.shtml",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Tras filtración de datos del Presidente Kast y del expresidente Boric: Presidente de la Comisión de Economía Felipe Ross cita a la ANCI",
+          "publisher": "G5noticias",
+          "url": "https://g5noticias.cl/2026/12/30/tras-filtracion-de-datos-del-presidente-kast-y-del-expresidente-boric-presidente-de-la-comision-de-economia-felipe-ross-cita-a-la-anci/",
+          "date": "2026-12-30"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Fiscalía abre investigación por muerte de animales en club de golf y presunto ciberataque a Anglo American",
@@ -36,6 +57,12 @@
       "publisher": "Security-CHU",
       "url": "https://www.security-chu.com/2026/12/Korruptex-filtra-informacion-Anglo-American-Chile.html",
       "date": "2026-12-23"
+    },
+    {
+      "title": "Indagan filtración de datos personales de Kast y Boric: también involucran a Anglo American y policías",
+      "publisher": "BioBioChile",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/indagan-filtracion-de-datos-personales-de-kast-y-boric-tambien-involucran-a-anglo-american-y-policias.shtml",
+      "date": "2026-12-30"
     }
   ]
 }

@@ -9,14 +9,14 @@
   "disclosureDate": "2026-12-29",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Salidas sospechosas estimadas en ~US$ 6,7 millones en 15 redes blockchain (impacto en cuentas y datos bajo evaluación)",
+  "affectedCountLabel": "Salidas sospechosas por ~US$ 6,57–6,7 millones (~29,04 BTC y ~3.300 ETH; ~39% de reservas de BTC declaradas) con acceso suspendido",
   "exposedData": [
     "bancarios",
     "credenciales",
     "contacto"
   ],
-  "summary": "La plataforma brasileña de intercambio de criptomonedas Brasil Bitcoin confirmó un incidente de seguridad en sus billeteras de criptoactivos y suspendió preventivamente el acceso al servicio, mientras firmas de análisis en blockchain estimaron salidas irregulares por unos US$ 6,7 millones.",
-  "details": "En la mañana del 29 de diciembre de 2026, Brasil Bitcoin detectó un incidente de seguridad que afectó a billeteras digitales (hot wallets) de la plataforma y suspendió de manera preventiva el acceso de usuarios y las operaciones. Firmas especializadas en monitoreo on-chain como Scam Sniffer, SlowMist y Bitquery identificaron transferencias atípicas distribuidas en unas 15 redes blockchain —entre ellas Bitcoin, Ethereum y Tron— por un valor estimado de US$ 6,7 millones (alrededor de R$ 38,1 millones), cifra aún no confirmada oficialmente por la empresa. Al momento del comunicado inicial, la compañía indicó que investigaba el alcance del ataque y no había precisado si hubo afectación directa a saldos individuales o a datos personales de clientes.",
+  "summary": "La plataforma brasileña de intercambio de criptomonedas Brasil Bitcoin confirmó un incidente de seguridad en sus billeteras de criptoactivos y suspendió preventivamente el acceso al servicio, mientras análisis en blockchain rastrearon el desvío de ~29 BTC y ~3.300 ETH (~US$ 6,57–6,7 millones).",
+  "details": "En la madrugada del 29 de diciembre de 2026 (alrededor de las 05:15, hora de Brasilia), Brasil Bitcoin sufrió extracciones no autorizadas desde sus billeteras calientes (hot wallets) y suspendió de manera preventiva el acceso de usuarios y los retiros. Firmas de monitoreo on-chain como Scam Sniffer, SlowMist y Bitquery alertaron inicialmente sobre transferencias atípicas en hasta 15 redes blockchain por unos US$ 6,7 millones (~R$ 38 millones). Un relevamiento técnico posterior del analista Luiz Souza (C.I.F.R.A.), difundido por BitNotícias, rastreó la consolidación de los activos mediante puentes y servicios de conversión hacia siete direcciones vinculadas al atacante con 29,04 BTC —equivalentes a cerca del 39% de las reservas de Bitcoin divulgadas previamente por la corredora en su informe de transparencia de diciembre— y 3.300,49 ETH (~US$ 6,57 millones). Al cierre del año la plataforma continuaba suspendida sin fecha confirmada de reapertura ni precisiones oficiales sobre eventual impacto en saldos individuales o datos personales.",
   "officialResponse": "En un comunicado oficial emitido el 29 de diciembre de 2026, Brasil Bitcoin informó que identificó un incidente de seguridad en billeteras de criptoactivos, suspendió temporalmente el acceso a la plataforma como medida preventiva e inició el rastreo de los fondos junto a empresas del sector y autoridades competentes, comprometiendo actualizaciones exclusivamente por sus canales oficiales.",
   "recommendations": [
     "Desconfiá de correos, SMS, perfiles en redes o mensajes de WhatsApp y Telegram que ofrezcan «recuperación prioritaria de fondos», migración de billeteras o soporte técnico fuera de los canales oficiales de Brasil Bitcoin.",
@@ -24,6 +24,27 @@
     "Revisá tus cuentas bancarias y llaves Pix vinculadas en Registrato (Banco Central do Brasil) y activá alertas ante cualquier movimiento o intento de acceso no reconocido."
   ],
   "status": "confirmado",
+  "updates": [
+    {
+      "date": "2026-12-29",
+      "title": "Rastreo on-chain identifica el desvío de ~29 BTC (~39% de reservas declaradas) y ~3.300 ETH",
+      "summary": "Un relevamiento técnico independiente de rastreo en blockchain (C.I.F.R.A. / BitNotícias) precisó que las extracciones se iniciaron alrededor de las 05:15 (hora de Brasilia) en múltiples redes y fueron convertidas y concentradas en siete direcciones atribuidas al atacante con 29,04 BTC —cerca del 39% de las reservas de Bitcoin publicadas por la empresa a comienzos de diciembre— y 3.300,49 ETH (~US$ 6,57–6,7 millones o ~R$ 37–38 millones), mientras la plataforma permanecía inaccesible por contención preventiva.",
+      "sources": [
+        {
+          "title": "Ataque hacker na Brasil Bitcoin: análise revela para onde foi os 29 BTC e 3.300 ETH roubados",
+          "publisher": "BitNotícias",
+          "url": "https://bitnoticias.com.br/noticias/brasil-bitcoin-25-recargas-ataque-hacker/",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
+          "publisher": "Livecoins",
+          "url": "https://livecoins.com.br/possivel-ataque-hacker-contra-corretora-brasil-bitcoin-leva-r-38-milhoes-em-cripto-da-empresa/",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Brasil Bitcoin suspende acesso à plataforma após ataque hacker",
@@ -41,6 +62,18 @@
       "title": "Brasil Bitcoin confirmó un hackeo y cerró el acceso: estiman un robo de u$s6,7 millones",
       "publisher": "iProUP",
       "url": "https://www.iproup.com/economia-digital/74352-hackeo-brasil-bitcoin-exchange-fondos-clientes-diciembre-2026",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Possível ataque hacker contra corretora Brasil Bitcoin leva R$ 38 milhões em cripto da empresa",
+      "publisher": "Livecoins",
+      "url": "https://livecoins.com.br/possivel-ataque-hacker-contra-corretora-brasil-bitcoin-leva-r-38-milhoes-em-cripto-da-empresa/",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Ataque hacker na Brasil Bitcoin: análise revela para onde foi os 29 BTC e 3.300 ETH roubados",
+      "publisher": "BitNotícias",
+      "url": "https://bitnoticias.com.br/noticias/brasil-bitcoin-25-recargas-ataque-hacker/",
       "date": "2026-12-29"
     }
   ]
