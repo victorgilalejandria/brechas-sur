@@ -9,21 +9,40 @@
   "disclosureDate": "2026-12-21",
   "risk": "alto",
   "vector": "acceso-no-autorizado",
-  "affectedCountLabel": "Rehabilitación parcial en Redpagos y transferencias comunes; app sin normalizar al cierre del mes bajo actuaciones reservadas del BCU",
+  "affectedCountLabel": "App restablecida el 31/12 solo para consultar saldos y movimientos (con cambio obligatorio de clave); envío de transferencias aún sin fecha",
   "exposedData": [
     "credenciales",
     "contacto",
     "bancarios"
   ],
-  "summary": "La emisora de dinero electrónico MiDinero sufrió un ciberataque que obligó a aislar sus plataformas del sistema financiero desde el 20 de diciembre de 2026, manteniendo afectada la app móvil durante Navidad y fin de año bajo monitoreo y actuaciones reservadas del Banco Central del Uruguay.",
-  "details": "El incidente comenzó el domingo 20 de diciembre de 2026 en la plataforma operada por Findarin S.A. (vinculada a Redpagos y al grupo Prosegur) y fue reportado formalmente al Banco Central del Uruguay (BCU) el lunes 21 de diciembre. Como medida de contención, se cortaron preventivamente las comunicaciones con el resto del sistema financiero, dejando fuera de servicio la app móvil, el sitio web, las transferencias e inicialmente el pago de facturas en locales de Redpagos, aunque las compras con tarjeta física, retiros en cajeros (Banred y Redpagos) y saldos permanecieron resguardados. El 26 de diciembre se rehabilitaron los pagos de facturas y recargas sin costo en locales de Redpagos, la recepción de transferencias comunes (con demoras de hasta 24 horas hábiles) y las prestaciones del BPS, pero la app y las transferencias instantáneas continuaron sin normalizarse tras superar diez días de contingencia, mientras el BCU y las instituciones financieras emitieron el 30 de diciembre un compromiso conjunto de refuerzo en ciberseguridad.",
-  "officialResponse": "MiDinero confirmó el ciberataque, aseguró que los saldos de las cuentas permanecieron intactos y emitió alertas antifraude recordando que nunca solicita PIN, claves ni códigos por enlaces. El presidente del BCU, Guillermo Tolosa, afirmó que los cortafuegos evitaron cualquier contagio al resto del sistema financiero mientras el regulador sustancia actuaciones reservadas para exigir garantías técnicas antes de la reconexión total; el 30 de diciembre el BCU y las entidades del sistema financiero firmaron un comunicado conjunto reforzando la coordinación ante ciberamenazas potenciadas por IA.",
+  "summary": "La emisora de dinero electrónico MiDinero sufrió un ciberataque que obligó a aislar sus plataformas del sistema financiero desde el 20 de diciembre de 2026; tras once días de contingencia, el 31 de diciembre restableció parcialmente su app para consultar saldos y movimientos mientras continúan las actuaciones reservadas del BCU.",
+  "details": "El incidente comenzó el domingo 20 de diciembre de 2026 en la plataforma operada por Findarin S.A. (vinculada a Redpagos y al grupo Prosegur) y fue reportado formalmente al Banco Central del Uruguay (BCU) el lunes 21 de diciembre. Como medida de contención, se cortaron preventivamente las comunicaciones con el resto del sistema financiero, dejando fuera de servicio la app móvil, el sitio web, las transferencias e inicialmente el pago de facturas en locales de Redpagos, aunque las compras con tarjeta física, retiros en cajeros (Banred y Redpagos) y saldos permanecieron resguardados. El 26 de diciembre se rehabilitaron los pagos de facturas y recargas sin costo en locales de Redpagos, la recepción de transferencias comunes (con demoras de hasta 24 horas hábiles) y las prestaciones del BPS. El 30 de diciembre el BCU y las instituciones financieras emitieron un compromiso conjunto de refuerzo en ciberseguridad y, el 31 de diciembre, MiDinero restableció finalmente el acceso a su aplicación móvil —exigiendo definir una nueva contraseña mediante «¿Olvidaste tu contraseña?»— para consultar saldos y movimientos, aunque el envío de dinero y transferencias salientes continuaba sin fecha confirmada de restablecimiento total al inicio de 2027.",
+  "officialResponse": "MiDinero confirmó el ciberataque, aseguró que los saldos de las cuentas permanecieron intactos, rehabilitó el 31 de diciembre el acceso parcial a la app con restablecimiento obligatorio de contraseña y reiteró alertas antifraude recordando que nunca solicita PIN, claves ni códigos por enlaces. El presidente del BCU, Guillermo Tolosa, afirmó que los cortafuegos evitaron cualquier contagio al resto del sistema financiero mientras el regulador sustancia actuaciones reservadas; el 30 de diciembre el BCU y las entidades financieras firmaron un comunicado conjunto reforzando la coordinación ante ciberamenazas potenciadas por IA.",
   "recommendations": [
-    "Cambiá tu contraseña de MiDinero en cuanto la app y la web estén plenamente restablecidas, y no la reutilices en otros servicios.",
+    "Al volver a ingresar a la app oficial de MiDinero, generá una contraseña nueva y única desde la opción «¿Olvidaste tu contraseña?» y no la reutilices en otros servicios.",
     "Desconfiá de enlaces por SMS, correo o WhatsApp que ofrezcan «rehabilitar» tu cuenta, destrabar transferencias o cobrar aguinaldos y prestaciones fuera de los canales oficiales: MiDinero no pide PIN ni códigos."
   ],
   "status": "confirmado",
   "updates": [
+    {
+      "date": "2026-12-31",
+      "title": "MiDinero restablece el acceso a su aplicación móvil para consultar saldos y movimientos",
+      "summary": "Tras once días fuera de línea, MiDinero rehabilitó el acceso a su aplicación móvil permitiendo a los usuarios consultar saldos y movimientos mediante un restablecimiento obligatorio de contraseña desde la opción «¿Olvidaste tu contraseña?». Sin embargo, el envío de transferencias y otras operaciones continuaban deshabilitados sin fecha confirmada de normalización completa al comenzar enero de 2027, mientras la firma reiteró advertencias contra estafas de suplantación.",
+      "sources": [
+        {
+          "title": "Midinero restableció el acceso a su aplicación tras el ciberataque: cómo volver a ingresar",
+          "publisher": "Telenoche",
+          "url": "https://www.telenoche.com.uy/nacionales/midinero-restablecio-el-acceso-su-aplicacion-el-ciberataque-como-volver-ingresar-n5409288",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "MiDinero: volvió la aplicación, pero solo para ver saldo y movimientos; enviar dinero sigue sin fecha",
+          "publisher": "Nación UY",
+          "url": "https://nacion.com.uy/redaccion/midinero-volvio-aplicacion-solo-saldo-movimientos-como-entrar-que-falta-datos-personales-diciembre-2026",
+          "date": "2027-01-01"
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "A diez días del ataque persiste afectación en la app y el BCU suscribe compromiso conjunto de ciberseguridad",
@@ -136,6 +155,18 @@
       "publisher": "El País Uruguay",
       "url": "https://www.elpais.com.uy/negocios/noticias/uruguay-no-es-ajeno-el-bcu-e-instituciones-firman-compromiso-con-proteger-a-usuarios-tras-hackeo-a-midinero",
       "date": "2026-12-30"
+    },
+    {
+      "title": "Midinero restableció el acceso a su aplicación tras el ciberataque: cómo volver a ingresar",
+      "publisher": "Telenoche",
+      "url": "https://www.telenoche.com.uy/nacionales/midinero-restablecio-el-acceso-su-aplicacion-el-ciberataque-como-volver-ingresar-n5409288",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "MiDinero: volvió la aplicación, pero solo para ver saldo y movimientos; enviar dinero sigue sin fecha",
+      "publisher": "Nación UY",
+      "url": "https://nacion.com.uy/redaccion/midinero-volvio-aplicacion-solo-saldo-movimientos-como-entrar-que-falta-datos-personales-diciembre-2026",
+      "date": "2027-01-01"
     }
   ]
 }

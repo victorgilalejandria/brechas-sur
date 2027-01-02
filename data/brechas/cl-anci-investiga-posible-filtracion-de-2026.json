@@ -16,7 +16,7 @@
     "contacto"
   ],
   "summary": "La Agencia Nacional de Ciberseguridad (ANCI) inició una investigación a través del CSIRT Nacional tras la difusión en internet de supuestos datos personales del presidente José Antonio Kast, del expresidente Gabriel Boric y de ministros de Estado, episodio que derivó en su citación ante el Congreso.",
-  "details": "A fines de diciembre de 2026, agrupaciones hacktivistas difundieron en internet presuntos antecedentes personales del presidente José Antonio Kast, del exmandatario Gabriel Boric y de integrantes del gabinete —entre ellos la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el ministro de Minería, Daniel Mas; y la ministra de Salud, May Chomalí—, vinculando la publicación a modo de presión con la emergencia ambiental por contaminación en el río Mapocho asociada a la operación minera de Anglo American. Según reportó BioBioChile, las amenazas de nuevas divulgaciones también aludieron a partidos políticos y a altos mandos de Carabineros y la PDI. A través del CSIRT Nacional, la ANCI activó indagatorias para determinar si los antecedentes provienen de una intrusión reciente, de la recopilación cruzada de filtraciones históricas («efecto mosaico») o de fuentes abiertas, mientras el 30 de diciembre la Comisión de Economía de la Cámara de Diputados anunció la citación formal de la dirección de la agencia.",
+  "details": "A fines de diciembre de 2026, agrupaciones hacktivistas difundieron en internet presuntos antecedentes personales del presidente José Antonio Kast, del exmandatario Gabriel Boric y de integrantes del gabinete —entre ellos la ministra de Medio Ambiente, Francisca Toledo; el ministro de Hacienda, Jorge Quiroz; el ministro de Minería, Daniel Mas; y la ministra de Salud, May Chomalí—, junto con documentos vinculados al partido oficialista Unión Demócrata Independiente (UDI), vinculando la publicación a modo de presión con la emergencia ambiental por contaminación en el río Mapocho asociada a la operación minera de Anglo American y exigiendo la salida de secretarios de Estado. Según reportó BioBioChile, las amenazas de nuevas divulgaciones también aludieron a partidos políticos y a altos mandos de Carabineros y la PDI. A través del CSIRT Nacional, la ANCI activó indagatorias para determinar si los antecedentes provienen de una intrusión reciente, de la recopilación cruzada de filtraciones históricas («efecto mosaico») o de fuentes abiertas, mientras el 30 de diciembre la Comisión de Economía de la Cámara de Diputados anunció la citación formal de la dirección de la agencia.",
   "officialResponse": "La ANCI confirmó la apertura de indagatorias técnicas a través del CSIRT Nacional en coordinación con otras instituciones públicas para verificar el origen de los datos difundidos y monitorear nuevas amenazas; el 30 de diciembre el presidente de la Comisión de Economía de la Cámara de Diputados, Felipe Ross, anunció la citación formal de la dirección de la ANCI al Congreso para auditar vulnerabilidades estatales y cumplimiento de estándares en sectores críticos.",
   "recommendations": [
     "No abras adjuntos ni enlaces de supuestas intimaciones fiscales o notificaciones oficiales por correo o WhatsApp; ingresá siempre tipeando el portal institucional.",
@@ -24,6 +24,19 @@
   ],
   "status": "en-investigacion",
   "updates": [
+    {
+      "date": "2026-12-31",
+      "title": "Repercusión regional: difunden también documentos atribuidos a la UDI mientras sigue peritaje del CSIRT",
+      "summary": "La cobertura internacional sobre la investigación abierta por la ANCI y el CSIRT Nacional precisó que, junto con los presuntos datos personales del presidente Kast, el expresidente Boric y cuatro ministros, se difundieron documentos vinculados al partido oficialista Unión Demócrata Independiente (UDI) acompañados de exigencias de renuncia de secretarios de Estado por la crisis ambiental del río Mapocho, sin confirmarse aún si el origen corresponde a una intrusión reciente o a bases previas.",
+      "sources": [
+        {
+          "title": "La Agencia de Ciberseguridad chilena investiga una filtración de datos personales del presidente Kast y varios ministros",
+          "publisher": "Infobae",
+          "url": "https://www.infobae.com/america/america-latina/2026/12/31/la-agencia-de-ciberseguridad-chilena-investiga-una-filtracion-de-datos-personales-del-presidente-kast-y-varios-ministros/",
+          "date": "2026-12-31"
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "Comisión de Economía de la Cámara cita a la ANCI al Congreso; amenazas aluden también a Anglo American y policías",
@@ -93,6 +106,12 @@
       "publisher": "G5noticias",
       "url": "https://g5noticias.cl/2026/12/30/tras-filtracion-de-datos-del-presidente-kast-y-del-expresidente-boric-presidente-de-la-comision-de-economia-felipe-ross-cita-a-la-anci/",
       "date": "2026-12-30"
+    },
+    {
+      "title": "La Agencia de Ciberseguridad chilena investiga una filtración de datos personales del presidente Kast y varios ministros",
+      "publisher": "Infobae",
+      "url": "https://www.infobae.com/america/america-latina/2026/12/31/la-agencia-de-ciberseguridad-chilena-investiga-una-filtracion-de-datos-personales-del-presidente-kast-y-varios-ministros/",
+      "date": "2026-12-31"
     }
   ]
 }

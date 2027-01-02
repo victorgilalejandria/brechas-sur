@@ -1,0 +1,66 @@
+{
+  "id": "ar-prisma-medios-de-pago-2026",
+  "entity": "Prisma Medios de Pago",
+  "entitySlug": "prisma-medios-de-pago",
+  "entityType": "proveedor",
+  "country": "AR",
+  "sector": "finanzas",
+  "incidentDate": "2026-12-30",
+  "disclosureDate": "2026-12-31",
+  "risk": "critico",
+  "vector": "acceso-no-autorizado",
+  "supplyChainProvider": "Prisma Medios de Pago",
+  "affectedCountLabel": "Cerca de un millón de tarjetas de crédito y débito (Visa, Mastercard y American Express) estimadas por el sector; bloqueos preventivos y reimpresión masiva",
+  "affectedRecordsApprox": 1000000,
+  "exposedData": [
+    "bancarios",
+    "identidad"
+  ],
+  "summary": "La procesadora Prisma Medios de Pago confirmó un acceso no autorizado que comprometió datos de tarjetas de crédito y débito (Visa, Mastercard y American Express) de múltiples bancos argentinos —estimado por el sector en cerca de un millón de plásticos—, disparando bloqueos preventivos de compras online y reimpresiones gratuitas.",
+  "details": "El miércoles 30 de diciembre de 2026 Prisma Medios de Pago detectó un acceso no autorizado sobre sus sistemas de procesamiento y emisión de tarjetas, notificando de inmediato al Banco Central de la República Argentina (BCRA) y a las entidades emisoras; el episodio trascendió públicamente el 31 de diciembre en plena víspera de Año Nuevo y temporada de vacaciones. Aunque ni Prisma ni el BCRA divulgaron una cifra oficial consolidada, fuentes del sector financiero estimaron preliminarmente alrededor de un millón de plásticos potencialmente comprometidos de las redes Visa, Mastercard y American Express en múltiples bancos —entre ellos Banco Nación, Santander, Banco Provincia, ICBC y entidades del Grupo Petersen— así como fintechs. Como respuesta inmediata, los bancos restringieron preventivamente las compras por internet (e-commerce) o bloquearon plásticos alcanzados e iniciaron su reposición sin costo, mientras los pagos presenciales, contactless y billeteras tokenizadas (como MODO, Apple Pay o Google Wallet) continuaron operando en la mayoría de los casos con menor exposición, y la red de terminales Payway no reportó fallas en cobros presenciales.",
+  "officialResponse": "Prisma Medios de Pago reconoció públicamente que «alguna información de algunas tarjetas se vio comprometida debido a un acceso no autorizado», notificó al BCRA y a las entidades emisoras, y señaló que trabaja junto a especialistas en gestión de riesgos y ciberseguridad para contener el impacto mientras los bancos coordinan bloqueos preventivos y la reimpresión gratuita de los plásticos afectados.",
+  "recommendations": [
+    "Ingresá únicamente desde la app oficial o el homebanking de tu banco para verificar si tu tarjeta fue bloqueada preventivamente o si corresponde la emisión de un nuevo plástico.",
+    "Revisá con frecuencia los consumos pendientes y el resumen de tu tarjeta y desconocé de inmediato cualquier compra online no autorizada ante tu banco emisor.",
+    "Desconfiá de llamados, WhatsApp, SMS o correos que invoquen el hackeo a Prisma para «coordinar el reemplazo de tarjeta» o pedirte códigos OTP, CVV o claves de homebanking: ante dudas, llamá únicamente al número impreso al dorso de tu tarjeta."
+  ],
+  "status": "confirmado",
+  "sources": [
+    {
+      "title": "Hackean a Prisma: miles de tarjetas Visa y Mastercard crédito afectadas",
+      "publisher": "iProfesional",
+      "url": "https://www.iprofesional.com/finanzas/473888-hackean-a-prisma-miles-de-tarjetas-de-credito-afectadas-en-argentina",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Ciberataque a Prisma: cerca de un millón de tarjetas podrían estar comprometidas",
+      "publisher": "Diario Río Negro",
+      "url": "https://www.rionegro.com.ar/economia/hackeo-a-prisma-y-visa-que-pagos-siguen-seguros-y-cuales-estan-en-riesgo-4855324/",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Tarjetas de crédito: hackearon a una importante empresa y varias fueron bloqueadas por seguridad",
+      "publisher": "Página/12",
+      "url": "https://www.pagina12.com.ar/2026/12/31/tarjetas-de-credito-hackearon-a-una-importante-empresa-y-varias-fueron-bloqueadas-por-seguridad/",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Qué se sabe del hackeo que obligó a bloquear miles de tarjetas de crédito en la Argentina",
+      "publisher": "La Nación",
+      "url": "https://www.lanacion.com.ar/economia/que-se-sabe-del-hackeo-que-obligo-a-bloquear-miles-de-tarjetas-de-credito-en-la-argentina-nid01012027/",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "Ciberataque a Prisma: qué se sabe del hackeo que puso en alerta al sistema financiero",
+      "publisher": "Ámbito",
+      "url": "https://www.ambito.com/finanzas/ciberataque-prisma-que-se-sabe-del-hackeo-que-puso-alerta-al-sistema-financiero-n6361718",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "Hackeo a la empresa que procesa pagos de Visa, Mastercard y American Express: paso a paso, qué hacer si bloquearon tu tarjeta",
+      "publisher": "Clarín",
+      "url": "https://www.clarin.com/economia/hackeo-empresa-procesa-pagos-visa-mastercard-american-express-paso-paso-hacer-bloquearon-tarjeta_0_VgSbreI7Cm.html",
+      "date": "2027-01-01"
+    }
+  ]
+}
