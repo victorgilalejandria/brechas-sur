@@ -29,3 +29,15 @@
    npm run build
    npm test
    ```
+
+## Editorial & Issue Review Rules
+
+When reviewing monitor issues (`Radar de brechas — Sudamérica`) for new breaches or updates:
+
+1. **Unchecked Items Only (`[ ]`):** Skip items already marked `[x]` — they are already verified/handled. Only review unchecked (`[ ]`) items.
+2. **Present Triage Before Writing or Publishing:** Before creating/editing records or committing/pushing, show the user a concise breakdown of proposed new records, proposed updates to existing records, and rejected/out-of-scope items, and wait for confirmation.
+3. **Strict Regional Scope (South America):**
+   - Include incidents directly affecting South American (`AR`, `BR`, `CL`, `CO`, `PE`, `UY`, `PY`, `EC`, `BO`, `VE`) governments, banks/payment processors, local companies/subsidiaries, or regional infrastructure/providers.
+   - Reject non-South American incidents (e.g., Spain, Portugal, USA, France, Central America) even when republished by regional media.
+   - Reject generic global tech, AI, or crypto platform incidents whose only tie is having global users in the region. Reserve `REG` for incidents with a direct, material regional tie (local subsidiaries/stores, regional public infrastructure, or specific regional institutional agreements).
+4. **No Redundant or Low-Signal Entries:** Do not split out minor/contained side-incidents that add nothing material to an already-published record, and skip opinion/analysis pieces that add no new verified incident facts.
